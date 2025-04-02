@@ -1,14 +1,19 @@
-### CI/CD Setup
-[GitHub Actions](#github-actions) | [C++ Workflow](#c-workflow)
+## CI/CD Setup
 
-### <a name="github-actions"></a> GitHub Actions
+<details>
+<summary><strong>GitHub Actions</strong></summary>
+
+**GitHub Actions**  
 Learn how to set up a self-hosted runner for a C# WPF project.
 
 [Read More](#)
+</details>
 
----
+<details>
+<summary><strong>C++ Workflow</strong></summary>
 
-### <a name="c-workflow"></a> C++ Workflow
+**C++ Workflow**  
 How to resolve Visual Studio C++ build component errors.
 
 [Read More](#)
+</details>
