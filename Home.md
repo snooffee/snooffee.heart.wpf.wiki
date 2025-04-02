@@ -4,7 +4,6 @@
     display: flex;
     border-bottom: 2px solid #ccc;
 }
-
 .tab {
     padding: 10px 20px;
     cursor: pointer;
@@ -12,34 +11,33 @@
     border-bottom: none;
     background-color: #f1f1f1;
     font-weight: bold;
+    text-decoration: none;
+    color: black;
 }
-
-.tab.active {
+.tab:hover, .tab.active {
     background-color: white;
     border-top: 2px solid #0078D7;
 }
-
 .tab-content {
     display: none;
     padding: 15px;
     border: 1px solid #ccc;
 }
-
-.tab-content.active {
+.tab-content:target {
     display: block;
 }
 </style>
 
-<!-- Tab Menu -->
+<!-- Tabs -->
 <div class="tabs">
-    <div class="tab active" onclick="showTab(event, 'tab1')">CI/CD Setup</div>
-    <div class="tab" onclick="showTab(event, 'tab2')">GitHub Actions</div>
-    <div class="tab" onclick="showTab(event, 'tab3')">C++ Workflow</div>
+    <a href="#tab1" class="tab">CI/CD Setup</a>
+    <a href="#tab2" class="tab">GitHub Actions</a>
+    <a href="#tab3" class="tab">C++ Workflow</a>
 </div>
 
 <!-- Tab Content -->
-<div id="tab1" class="tab-content active">
-    <h2>CI/CD with GitHub Actions</h2>
+<div id="tab1" class="tab-content">
+    <h2>CI/CD Setup</h2>
     <p>Learn how to set up a self-hosted runner for a C# WPF project.</p>
     <a href="/your-repo/wiki/CI-CD-Setup">Read More</a>
 </div>
@@ -55,18 +53,3 @@
     <p>How to resolve Visual Studio C++ build component errors.</p>
     <a href="/your-repo/wiki/C++-Workflow-Issues">Read More</a>
 </div>
-
-<script>
-function showTab(event, tabId) {
-    var tabs = document.querySelectorAll('.tab');
-    var contents = document.querySelectorAll('.tab-content');
-
-    tabs.forEach(tab => tab.classList.remove('active'));
-    contents.forEach(content => content.classList.remove('active'));
-
-    event.currentTarget.classList.add('active');
-    document.getElementById(tabId).classList.add('active');
-}
-</script>
-
-
