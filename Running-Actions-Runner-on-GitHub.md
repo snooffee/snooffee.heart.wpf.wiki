@@ -71,7 +71,3 @@ jobs:
 
 ---
 
-If your build or tests still rely on VS Developer tools in a **very specific path**, we can adjust, but for most cases this works perfectly.
-
-
-
