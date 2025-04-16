@@ -458,3 +458,230 @@ dotnet ef database update
 ---
 
 
+### **Step 2: Add Message Parsing or Filtering Logic for Real-Time Updates**
+
+Now, let's implement message parsing or filtering logic for WebSockets.
+
+#### 2.1 Create the `WebSocketManager.cs` at your WPF project to Parse Messages
+
+In your `WebSocketManager` class, you can parse and filter incoming messages.
+
+Here's an updated version of `WebSocketManager.cs` to handle different message types:
+
+```csharp
+
+    public class WebSocketManager
+    {
+        public async Task HandleWebSocket(HttpContext context)
+        {
+            if (context.WebSockets.IsWebSocketRequest)
+            {
+                var webSocket = await context.WebSockets.AcceptWebSocketAsync();
+                await ProcessMessages(webSocket);
+            }
+            else
+            {
+                context.Response.StatusCode = 400;
+            }
+        }
+
+        private async Task ProcessMessages(System.Net.WebSockets.WebSocket webSocket)
+        {
+            var buffer = new byte[1024 * 4];
+            while (webSocket.State == System.Net.WebSockets.WebSocketState.Open)
+            {
+                var result = await webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), System.Threading.CancellationToken.None);
+
+                if (result.MessageType == System.Net.WebSockets.WebSocketMessageType.Text)
+                {
+                    var message = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                    var parsedMessage = ParseMessage(message);
+                    await webSocket.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(parsedMessage)),
+                        System.Net.WebSockets.WebSocketMessageType.Text, true, System.Threading.CancellationToken.None);
+                }
+            }
+        }
+
+        private string ParseMessage(string message)
+        {
+            // Example of filtering or parsing logic
+            if (message.Contains("command1"))
+            {
+                return "Command 1 received and processed";
+            }
+            else if (message.Contains("command2"))
+            {
+                return "Command 2 received and processed";
+            }
+            return "Unknown command";
+        }
+    }
+```
+
+This basic filter looks for `command1` and `command2` in the incoming message and sends a response based on the parsed data.
+
+---
+
+### **Step 3: Write a WPF Client that Connects to the WebSocket Server**
+
+Now, let's create a simple WPF client that connects to your WebSocket server.
+
+#### 3.1 Set up WPF Project
+Create a WPF project in Visual Studio or using the command line:
+
+```bash
+dotnet new wpf -n WebSocketClient
+cd WebSocketClient
+```
+
+#### 3.2 Install WebSocket Client Package
+To use WebSockets in a WPF project, you'll need to install the WebSocket client package:
+
+```bash
+dotnet add package System.Net.WebSockets.Client
+```
+
+#### 3.3 Create WebSocket Client Code
+
+In your WPF project, create a `WebSocketClient.cs` to manage WebSocket connections.
+
+```csharp
+using System;
+using System.Net.WebSockets;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace WebSocketClient
+{
+    public class WebSocketClient
+    {
+        private ClientWebSocket _webSocket;
+
+        public async Task ConnectAsync(string uri)
+        {
+            _webSocket = new ClientWebSocket();
+            await _webSocket.ConnectAsync(new Uri(uri), CancellationToken.None);
+            await ReceiveMessagesAsync();
+        }
+
+        public async Task SendMessageAsync(string message)
+        {
+            var buffer = Encoding.UTF8.GetBytes(message);
+            await _webSocket.SendAsync(new ArraySegment<byte>(buffer), WebSocketMessageType.Text, true, CancellationToken.None);
+        }
+
+        private async Task ReceiveMessagesAsync()
+        {
+            var buffer = new byte[1024 * 4];
+            while (_webSocket.State == WebSocketState.Open)
+            {
+                var result = await _webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
+                var message = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                Console.WriteLine("Received message: " + message);
+            }
+        }
+    }
+}
+```
+
+#### 3.4 Connect to WebSocket from WPF UI
+
+In your WPF `MainWindow.xaml.cs`, you can connect to the WebSocket server:
+
+```csharp
+using System;
+using System.Windows;
+using WebSocketClient;
+
+namespace WebSocketClientApp
+{
+    public partial class MainWindow : Window
+    {
+        private WebSocketClient _webSocketClient;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            _webSocketClient = new WebSocketClient();
+        }
+
+        private async void ButtonConnect_Click(object sender, RoutedEventArgs e)
+        {
+            await _webSocketClient.ConnectAsync("ws://localhost:5287/ws");
+        }
+
+        private async void ButtonSendMessage_Click(object sender, RoutedEventArgs e)
+        {
+            await _webSocketClient.SendMessageAsync("command1");
+        }
+    }
+}
+```
+
+#### 3.5 WPF UI (XAML)
+
+Design your WPF UI in `MainWindow.xaml` to allow users to send and receive messages:
+
+```xml
+<Window x:Class="WebSocketClientApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WebSocket Client" Height="200" Width="300">
+    <Grid>
+        <Button Name="ButtonConnect" Content="Connect" Width="100" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10" Click="ButtonConnect_Click"/>
+        <Button Name="ButtonSendMessage" Content="Send Message" Width="100" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,50,0,0" Click="ButtonSendMessage_Click"/>
+    </Grid>
+</Window>
+```
+
+---
+
+### **Step 4: Test the Setup**
+
+1. **Run the Web API Server**: Run your Web API project with `dotnet run` to ensure the WebSocket server is listening on the correct port (e.g., `ws://localhost:5287/ws`).
+   
+2. **Run the WPF Client**: Launch the WPF application, and click **Connect** to establish a connection with the WebSocket server. Then, click **Send Message** to send a test message.
+
+You should see the messages being sent and received in both the WebSocket server and the WPF client.
+
+---
+
+### 🔍 Where `Console.WriteLine(...)` goes in a WPF app:
+- It goes to the **Output Window** in **Visual Studio**, if you're running the app from there.
+
+---
+
+### ✅ To See It:
+
+1. **Run your WPF app from Visual Studio.**
+2. Go to **`View` > `Output`** or press `Ctrl + Alt + O`.
+3. Make sure the **dropdown** at the top of the Output window is set to **"Debug"**.
+4. You'll see the messages printed there like:
+   ```
+   Received message: command1
+   ```
+
+---
+
+### ⚠️ If You're Running Outside Visual Studio (e.g., `dotnet run`):
+You won’t see the output, because WPF apps don’t show a console window by default.
+
+If you really want to see a console **popup alongside the WPF window**, you can do either of these:
+
+#### Option 1: Change Output Type (Temporary)
+1. In your WPF `.csproj`, change this line:
+
+   ```xml
+   <OutputType>WinExe</OutputType>
+   ```
+
+   to:
+
+   ```xml
+   <OutputType>Exe</OutputType>
+   ```
+
+2. Then when you run the app, a **console window** will open along with your WPF window.
+
+---
