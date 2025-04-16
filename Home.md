@@ -23,6 +23,21 @@
 
 ---
 
+### ✅ Reopen PowerShell as Administrator in the Same Folder:
+
+```powershell
+Start-Process powershell -Verb runAs -ArgumentList "-NoExit", "-Command Set-Location -LiteralPath '$((Get-Location).Path)'"
+```
+
+---
+
+### 🔍 What this does:
+- `-Verb runAs` — runs PowerShell **as Administrator**
+- `-NoExit` — keeps the new window open
+- `-Command Set-Location -LiteralPath ...` — tells the new PowerShell window to **change directory to your current one**
+
+---
+
 ### Merge main into production and solve conflict 
 ```bash
 git checkout production
