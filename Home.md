@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-17 | [Build Full Working .NET 6+ Web API + WebSocket Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Build-Full-Working-.NET-6+-Web-API-WebSocket-Server) |
 | 2025-04-17 | [Central Web API Architecture](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Central-Web-API-Architecture) |
 | 2025-04-17 | [🔌 WPF App Startup: Asynchronous Database Connection for Fast & Smooth User Experience](https://github.com/heartlanguage2024/heartlanguage2024/wiki/WPF-App-Startup-Asynchronous-Database-Connection-for-Fast-User-Experience) |
 | 2025-04-16 | [Running Actions-Runner on GitHub](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Running-Actions-Runner-on-GitHub) |
