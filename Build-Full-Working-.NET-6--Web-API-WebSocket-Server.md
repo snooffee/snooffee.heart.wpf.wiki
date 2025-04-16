@@ -1,6 +1,6 @@
 ##### HOME
 
-- Create the Server(#create_the_server)
+- [Create the Server](#create_the_server)
 - WebSocket endpoint at `/ws`
 - SQLite integration (optional — we’ll stub it)
 - Ready for **Azure App Service** deployment
