@@ -1,7 +1,7 @@
 ##### HOME
 
 - [Create the Server](#create_the_server)
-- WebSocket endpoint at `/ws`
+- [Azure App Service Deployment](#azure_app_service_deployment)
 - SQLite integration (optional — we’ll stub it)
 - Ready for **Azure App Service** deployment
 
@@ -182,6 +182,7 @@ You can test WebSocket using browser dev tools or tools like [[WebSocket King](h
 
 ---
 
+##### Azure App Service Deployment
 ## ☁️ Azure App Service Deployment (Quick Summary)
 
 1. **Create App Service** in Azure Portal:
