@@ -349,3 +349,112 @@ namespace EnvSetupServer.Services
 
 ---
 
+# **NEXT: Add SQLite Database with a Sample Table (EnvSettings)**
+
+#### 1.1 Install SQLite NuGet Package
+First, install the SQLite package via NuGet for your Web API project:
+
+```bash
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+```
+
+#### 1.2 Create DbContext for SQLite
+In your `Services` folder, create a new class `AppDbContext.cs` to manage the SQLite connection and the `EnvSettings` table.
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+
+namespace CadSetupServer.Services
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+        public DbSet<EnvSettings> EnvSettings { get; set; }
+    }
+
+    public class EnvSettings
+    {
+        public int Id { get; set; }
+        public string Key { get; set; }
+        public string Value { get; set; }
+    }
+}
+```
+
+#### 1.3 Configure DbContext in `Program.cs`
+Next, you need to configure the SQLite database in the `Program.cs` file.
+
+```csharp
+using CadSetupServer.Services;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Register the DbContext to use SQLite
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=envsettings.db")); // The database file path
+
+builder.Services.AddSingleton<CadSetupServer.Services.WebSocketManager>();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// Enable WebSockets
+app.UseWebSockets();
+
+app.MapControllers();
+
+// WebSocket endpoint
+app.Map("/ws", async context =>
+{
+    var wsManager = context.RequestServices.GetRequiredService<CadSetupServer.Services.WebSocketManager>();
+    await wsManager.HandleWebSocket(context);
+});
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.Run();
+
+```
+
+---
+
+### ✅ Install necessary packages
+
+Run the following command to install the missing package:
+
+```bash
+dotnet add package Swashbuckle.AspNetCore
+```
+
+```bash
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+```
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+```bash
+dotnet add package Microsoft.EntityFrameworkCore.Design
+```
+
+Then run the migration command again:
+
+```bash
+dotnet ef migrations add InitialCreate
+```
+
+And after that, update your database with:
+
+```bash
+dotnet ef database update
+```
+
+---
+
+
