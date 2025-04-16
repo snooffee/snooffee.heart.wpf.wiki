@@ -1,15 +1,15 @@
 ##### HOME
 
 - [Create the Server](#create_the_server)
+- [Create SQLite Database with migration](#create_sqlite_database)
+- [Add_Message_Parsing_Real_Time_Updates](#add_message_parsing_real_time_updates)
+- [Create_WPF_Client_Connects_to_WebSocket_Server](#create_wpf_client_connects_to_websocket_server)
 - [Azure App Service Deployment](#azure_app_service_deployment)
-- SQLite integration (optional — we’ll stub it)
-- Ready for **Azure App Service** deployment
 
 ---
 
-
-
 ## Create_the_Server
+##### [home](#home)
 
 ### 📁 Folder Structure
 
@@ -175,50 +175,13 @@ Let me know if you want full DB setup too.
 dotnet run
 ```
 
-- Web API: `http://localhost:5000/api/health`
-- WebSocket: `ws://localhost:5000/ws`
+- Web API: `http://localhost:5287/api/health`
+- WebSocket: `ws://localhost:5287/ws`
 
 You can test WebSocket using browser dev tools or tools like [[WebSocket King](https://websocketking.com/)](https://websocketking.com/).
 
 ---
 
-##### Azure_App_Service_Deployment
-## ☁️ Azure App Service Deployment (Quick Summary)
-
-1. **Create App Service** in Azure Portal:
-   - Runtime: .NET 6 or 7
-   - Region: Nearby
-   - SKU: B1 (Basic) for low cost
-
-2. **Enable WebSockets** in Azure Portal:
-   - Go to your App Service → *Configuration* → *General Settings*
-   - Set **WebSockets = On**
-
-3. **Publish from Visual Studio**:
-   - Right-click project → Publish → Azure → App Service
-
-Or set up **GitHub Actions** for CI/CD.
-
----
-
-## ✅ Summary
-
-You now have:
-- A full working Web API in .NET
-- WebSocket support with real-time broadcast
-- Azure-ready configuration
-
----
-
-Great! 🎉 Your Web API + WebSocket server is up and running on:
-
-```
-http://localhost:5287
-```
-
-Let’s walk through **how to test both the Web API and WebSocket** parts of your server.
-
----
 
 ## ✅ 1. Test the Web API
 Since you have Swagger set up (`app.UseSwagger();`), do this:
@@ -297,58 +260,11 @@ Received: <your echo or message from server>
 4. Click **Connect**
 5. Send a message like `"Hello Server"` and check the server's reply
 
----
-
-## 📦 What's next?
-If you haven’t already, your `WebSocketManager` should handle incoming connections. Here's a minimal version:
-
-```csharp
-// Services/WebSocketManager.cs
-using Microsoft.AspNetCore.Http;
-using System.Net.WebSockets;
-using System.Text;
-
-namespace EnvSetupServer.Services
-{
-    public class WebSocketManager
-    {
-        public async Task HandleWebSocket(HttpContext context)
-        {
-            if (context.WebSockets.IsWebSocketRequest)
-            {
-                var webSocket = await context.WebSockets.AcceptWebSocketAsync();
-                var buffer = new byte[1024 * 4];
-
-                while (webSocket.State == WebSocketState.Open)
-                {
-                    var result = await webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
-
-                    if (result.MessageType == WebSocketMessageType.Text)
-                    {
-                        var message = Encoding.UTF8.GetString(buffer, 0, result.Count);
-                        Console.WriteLine($"Received: {message}");
-
-                        var responseMessage = Encoding.UTF8.GetBytes("Echo: " + message);
-                        await webSocket.SendAsync(new ArraySegment<byte>(responseMessage), WebSocketMessageType.Text, true, CancellationToken.None);
-                    }
-                    else if (result.MessageType == WebSocketMessageType.Close)
-                    {
-                        await webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Bye", CancellationToken.None);
-                    }
-                }
-            }
-            else
-            {
-                context.Response.StatusCode = 400;
-            }
-        }
-    }
-}
-```
 
 ---
 
-# **NEXT: Add SQLite Database with a Sample Table (EnvSettings)**
+##### [home](#home)
+## Create_SQLite_Database
 
 #### 1.1 Install SQLite NuGet Package
 First, install the SQLite package via NuGet for your Web API project:
@@ -456,8 +372,8 @@ dotnet ef database update
 
 ---
 
-
-### **Step 2: Add Message Parsing or Filtering Logic for Real-Time Updates**
+##### [home](#home)
+### Add_Message_Parsing_Real_Time_Updates
 
 Now, let's implement message parsing or filtering logic for WebSockets.
 
@@ -521,7 +437,8 @@ This basic filter looks for `command1` and `command2` in the incoming message an
 
 ---
 
-### **Step 3: Write a WPF Client that Connects to the WebSocket Server**
+##### [home](#home)
+### Create_WPF_Client_Connects_to_WebSocket_Server
 
 Now, let's create a simple WPF client that connects to your WebSocket server.
 
@@ -540,7 +457,7 @@ To use WebSockets in a WPF project, you'll need to install the WebSocket client 
 dotnet add package System.Net.WebSockets.Client
 ```
 
-#### 3.3 Create WebSocket Client Code
+#### Create WebSocket Client Code
 
 In your WPF project, create a `WebSocketClient.cs` to manage WebSocket connections.
 
@@ -584,7 +501,7 @@ namespace WebSocketClient
 }
 ```
 
-#### 3.4 Connect to WebSocket from WPF UI
+#### Connect to WebSocket from WPF UI
 
 In your WPF `MainWindow.xaml.cs`, you can connect to the WebSocket server:
 
@@ -618,7 +535,7 @@ namespace WebSocketClientApp
 }
 ```
 
-#### 3.5 WPF UI (XAML)
+#### WPF UI (XAML)
 
 Design your WPF UI in `MainWindow.xaml` to allow users to send and receive messages:
 
@@ -636,7 +553,7 @@ Design your WPF UI in `MainWindow.xaml` to allow users to send and receive messa
 
 ---
 
-### **Step 4: Test the Setup**
+### Test the Setup
 
 1. **Run the Web API Server**: Run your Web API project with `dotnet run` to ensure the WebSocket server is listening on the correct port (e.g., `ws://localhost:5287/ws`).
    
@@ -682,5 +599,34 @@ If you really want to see a console **popup alongside the WPF window**, you can 
    ```
 
 2. Then when you run the app, a **console window** will open along with your WPF window.
+
+---
+
+##### Azure_App_Service_Deployment
+##### [home](#home)
+## ☁️ Azure App Service Deployment (Quick Summary)
+
+1. **Create App Service** in Azure Portal:
+   - Runtime: .NET 6 or 7
+   - Region: Nearby
+   - SKU: B1 (Basic) for low cost
+
+2. **Enable WebSockets** in Azure Portal:
+   - Go to your App Service → *Configuration* → *General Settings*
+   - Set **WebSockets = On**
+
+3. **Publish from Visual Studio**:
+   - Right-click project → Publish → Azure → App Service
+
+Or set up **GitHub Actions** for CI/CD.
+
+---
+
+## ✅ Summary
+
+You now have:
+- A full working Web API in .NET
+- WebSocket support with real-time broadcast
+- Azure-ready configuration
 
 ---
