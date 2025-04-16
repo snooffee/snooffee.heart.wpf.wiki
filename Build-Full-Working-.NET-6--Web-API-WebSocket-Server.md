@@ -9,7 +9,7 @@
 
 
 
-## Create the Server
+## Create_the_Server
 
 ### 📁 Folder Structure
 
@@ -182,7 +182,7 @@ You can test WebSocket using browser dev tools or tools like [[WebSocket King](h
 
 ---
 
-##### Azure App Service Deployment
+##### Azure_App_Service_Deployment
 ## ☁️ Azure App Service Deployment (Quick Summary)
 
 1. **Create App Service** in Azure Portal:
