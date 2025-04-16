@@ -1,15 +1,17 @@
-# Build Full Working .NET 6+ Web API + WebSocket Server:
+##### HOME
 
-## ✅ Features We’ll Include
-
-- .NET Web API
+- Create the Server(#create_the_server)
 - WebSocket endpoint at `/ws`
 - SQLite integration (optional — we’ll stub it)
 - Ready for **Azure App Service** deployment
 
 ---
 
-## 📁 Final Folder Structure
+
+
+## Create the Server
+
+### 📁 Folder Structure
 
 ```
 CadSetupServer/
@@ -21,10 +23,6 @@ CadSetupServer/
 ├── Program.cs
 └── CadSetupServer.csproj
 ```
-
----
-
-## 🛠️ Step-by-Step: Create the Server
 
 ### 1. **Create a New Project**
 
