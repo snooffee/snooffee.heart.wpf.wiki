@@ -71,3 +71,75 @@ jobs:
 
 ---
 
+
+# `error C2018: unknown character '0x60'`
+
+If your app **builds and runs fine locally** but **fails during GitHub Actions with `error C2018: unknown character '0x60'`**, here's what's likely going on:
+
+---
+
+### 🧠 Root Cause (Why It Only Happens in GitHub Actions)
+
+When GitHub Actions runs your workflow, it:
+- Uses a different **default encoding** (often not UTF-8).
+- May treat some source files differently if they contain **non-ASCII characters** (like backticks, special punctuation, or multibyte symbols).
+- Uses a **stricter compiler version or settings** that might flag things your local compiler ignores.
+
+So the **backtick `\`` character** is being interpreted incorrectly — probably due to **file encoding mismatch**.
+
+---
+
+### ✅ Solutions
+
+#### ✅ 1. Make sure source files are saved in UTF-8
+GitHub runners expect UTF-8 encoding. To convert your files:
+
+- In **Visual Studio**:
+  - Open `OCControl.cpp`.
+  - Go to `File` → `Save As` → Click the dropdown on the Save button → `Save with Encoding...`
+  - Choose `UTF-8 (without BOM)` and save.
+
+- Or if you use **VS Code**:
+  - Open the file, then look at the bottom-right corner for the encoding (e.g., `UTF-8`).
+  - Click it, then choose `Reopen with Encoding → UTF-8`.
+  - Save the file again.
+
+---
+
+#### ✅ 2. Avoid using backticks in C++ source
+Even if your local environment allows it for some reason, it's not valid C++ syntax.
+- Double-check that line (2140) and **remove or replace any backticks**.
+
+---
+
+#### ✅ 3. Add a `.editorconfig` (optional but helpful)
+
+You can enforce UTF-8 encoding project-wide:
+
+```ini
+# .editorconfig
+root = true
+
+[*]
+charset = utf-8
+```
+
+This helps make sure all source files are encoded correctly in any environment.
+
+---
+
+### 🧪 Final Tip: Add a GitHub Action step to check encoding
+
+Add this step to print encoding info and help debug:
+
+```yaml
+- name: Check file encoding
+  run: |
+    file OCControl/OCControl.cpp
+    hexdump -C OCControl/OCControl.cpp | head -n 20
+  shell: bash
+```
+
+This can help you see if weird characters are sneaking in.
+
+---
