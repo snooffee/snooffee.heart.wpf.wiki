@@ -3,9 +3,10 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-04-18 | [✅ Web Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Web-Server) |
-| 2025-04-18 | [✅ Send JSON from WPF to WebSocket and Insert into SQLite table](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Send-JSON-from-WPF-to-WebSocket-and-Insert-into-SQLite-Table) |
-| 2025-04-18 | [✅ Create SQLite Table with SQLite CLI](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-SQLite-Table-with-SQLite-CLI) |
+| 2025-04-18 | [🎯 Dynamic Partition Markers Drawing on Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/DrawPartitionScale) |
+| 2025-04-18 | [🌐 Web Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Web-Server) |
+| 2025-04-18 | [🌐 Send JSON from WPF to WebSocket and Insert into SQLite table](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Send-JSON-from-WPF-to-WebSocket-and-Insert-into-SQLite-Table) |
+| 2025-04-18 | [🌐 Create SQLite Table with SQLite CLI](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-SQLite-Table-with-SQLite-CLI) |
 | 2025-04-17 | [Build Full Working .NET 6+ Web API + WebSocket Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Build-Full-Working-.NET-6+-Web-API-WebSocket-Server) |
 | 2025-04-17 | [Central Web API Architecture](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Central-Web-API-Architecture) |
 | 2025-04-17 | [🔌 WPF App Startup: Asynchronous Database Connection for Fast & Smooth User Experience](https://github.com/heartlanguage2024/heartlanguage2024/wiki/WPF-App-Startup-Asynchronous-Database-Connection-for-Fast-User-Experience) |
