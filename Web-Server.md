@@ -166,3 +166,91 @@ And that starts your **WebSocket server**, not the `dotnet` tool itself.
 | Typical Usage         | PHP/Python     | .NET Framework    | ASP.NET Core apps       |
 
 ---
+
+## 💡 What Is a Reverse Proxy?
+
+A **reverse proxy** is like a **middleman** that sits between the **outside world (clients)** and your **actual web app/server** (like Kestrel in .NET Core).
+
+Instead of clients connecting directly to your Kestrel app, they connect to something like:
+
+- **IIS**
+- **Nginx**
+- **Apache (in some setups)**
+
+…and then **that proxy server** passes the requests back to your Kestrel app **behind the scenes**.
+
+---
+
+## 📥 Without Reverse Proxy (Direct Access)
+
+```
+Browser (client)
+     │
+     ▼
+ Kestrel (.NET app runs on port 5000, 7070, etc.)
+```
+
+✅ This works fine for **local dev** and **small deployments**.
+
+---
+
+## 🧭 With Reverse Proxy (Production Setup)
+
+```
+Browser (client)
+     │
+     ▼
+Nginx / IIS (runs on port 80 or 443 - public web)
+     │
+     ▼
+Kestrel (.NET app runs on port 5000 or similar - private)
+```
+
+✅ This is **best practice in production**.
+
+---
+
+## 🛡️ Why Use a Reverse Proxy?
+
+| Benefit | Explanation |
+|--------|-------------|
+| **Security** | Your Kestrel app is not exposed directly to the internet. Nginx/IIS can handle SSL/TLS (HTTPS), filtering, etc. |
+| **Port 80/443** | Only admin/root users can bind to ports 80/443 directly. Kestrel runs on non-privileged ports like 5000. Nginx/IIS handles the public-facing ports. |
+| **Load balancing** | A reverse proxy can route traffic to multiple backend apps (scale-out). |
+| **Compression & Caching** | Nginx/IIS can compress static files, cache responses, or handle other optimizations. |
+| **WebSocket Upgrades** | They can correctly forward WebSocket requests (`Connection: Upgrade`) to your app. |
+
+---
+
+## 🔧 Do You *Need* It Now?
+
+For **your current dev setup (localhost testing with WebSocket + SQLite)**:
+
+**🟢 No — You Don’t Need a Reverse Proxy**
+
+Kestrel is perfectly fine to serve:
+
+```bash
+dotnet run
+# or runs on http://localhost:5000 or https://localhost:5001
+```
+
+---
+
+## 🔜 Later, in Production (example deployment)
+
+| Setup | Description |
+|-------|-------------|
+| 🧱 IIS | Host your `.NET` app as a background process and use IIS to forward requests |
+| 🪞 Nginx | Typical on Linux, acts as reverse proxy to your .NET app |
+| ☁️ Cloud | Azure, AWS, etc., often automatically set this up for you |
+
+---
+
+## 📝 TL;DR
+
+> A **reverse proxy** is like a shield that receives requests from clients, and passes them to your app running in the background.
+
+
+
+
