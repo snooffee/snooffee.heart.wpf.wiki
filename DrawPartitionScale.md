@@ -134,6 +134,38 @@ public void DrawPartitionScale(double lengthMax, double factor)
 }
 ```
 
+### 📦 Full Code (More Concised Version)
+
+```csharp
+public void DrawPartitionScale(double lengthMax, double factor)
+{
+    ClearEllipses();
+
+    for (double pos = (300 * factor) - 5; pos <= lengthMax * factor; pos += 600 * factor)
+        AddDotsAt(pos);
+}
+
+private void ClearEllipses() =>
+    beamCanvas.Children
+        .OfType<Ellipse>()
+        .ToList()
+        .ForEach(e => beamCanvas.Children.Remove(e));
+
+private void AddDotsAt(double x)
+{
+    AddDot(x, 65);   // Top
+    AddDot(x, 215);  // Bottom
+}
+
+private void AddDot(double x, double y)
+{
+    var dot = new Ellipse { Style = (Style)FindResource("EllipseStyle") };
+    Canvas.SetLeft(dot, x);
+    Canvas.SetTop(dot, y);
+    beamCanvas.Children.Add(dot);
+}
+```
+
 
 ### 🔚 Summary
 
@@ -143,4 +175,5 @@ public void DrawPartitionScale(double lengthMax, double factor)
 | 🎨 Styled Output   | Uses WPF `Style` for clean visuals        |
 | 🧹 Clean UI        | Old markers are removed before redrawing |
 | 📐 Scalable        | Supports scaling via `factor`            |
+
 
