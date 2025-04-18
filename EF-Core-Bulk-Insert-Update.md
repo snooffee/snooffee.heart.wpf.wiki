@@ -124,7 +124,7 @@ Imagine if you go to the library to pick 10,000 books.
 
 ---
 
-# ⚠️ Important Notice: Disabling Change Tracking in Entity Framework
+# ⚠️ Disabling Change Tracking in Entity Framework
 
 **Caution:** The following code disables the change tracking feature in Entity Framework (EF), which may lead to issues with correctly tracking and triggering updates to dependent or calculated properties (such as `SangiChohenText`). This can be problematic, especially if the property relies on navigation property changes or value propagation.
 
