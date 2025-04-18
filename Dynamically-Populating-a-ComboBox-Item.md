@@ -269,7 +269,208 @@ private async void CreateLengthComboBox(Point mousePosition)
 }
 ```
 
-### 📚 **Conclusion**
+### Concise Code
+```csharp
+private async void CreateLengthComboBox(Point mousePosition)
+{
+    try
+    {
+        CleanupPreviousComboBox();
+        InitializeComboBox(mousePosition);
 
-In this tutorial, we walked through the process of dynamically creating a ComboBox in WPF, loading data from both a database and a JSON file, filtering it, and adding a conditional first item. We also handled error cases effectively and ensured that the ComboBox is always cleanly set up.
+        double sangiLength = await GetSangiLengthAsync();
+        await _viewModel.LoadDataFromJsonToDataListAsync();
+
+        SetComboBoxItems(sangiLength);
+        BeamHelper._beamCanvas.Children.Add(lengthComboBox);
+    }
+    catch (Exception ex)
+    {
+        HandleComboBoxError(ex);
+    }
+}
+private void CleanupPreviousComboBox()
+{
+    if (lengthComboBox == null) return;
+
+    BeamHelper._beamCanvas.Children.Remove(lengthComboBox);
+    lengthComboBox = null;
+}
+
+private void InitializeComboBox(Point position)
+{
+    lengthComboBox = new ComboBox
+    {
+        Width = 60,
+        Height = 30,
+        DisplayMemberPath = "Title"
+    };
+
+    Canvas.SetLeft(lengthComboBox, position.X + 5);
+    Canvas.SetTop(lengthComboBox, position.Y - 50);
+    lengthComboBox.SelectionChanged += LengthComboBox_SelectionChanged;
+}
+
+private async Task<double> GetSangiLengthAsync()
+{
+    var result = await viewModelKihonbuzai.LoadDataFromDatabase<EnvKihonbuzaiModel>(x => x.Id == 1);
+    return result.FirstOrDefault()?.SangiSaicho ?? 0.0;
+}
+
+private void SetComboBoxItems(double sangiLength)
+{
+    var items = new List<EnvKoukanModel>();
+
+    if (IsValidLength(sangiLength))
+        items.Add(CreateSangiItem(sangiLength));
+
+    items.AddRange(GetFilteredDataList());
+    lengthComboBox.ItemsSource = items;
+}
+
+private bool IsValidLength(double length) => length < BeamHelper.LengthMax;
+
+private EnvKoukanModel CreateSangiItem(double length) => new()
+{
+    Title = "桟木",
+    Dim3 = length
+};
+
+private IEnumerable<EnvKoukanModel> GetFilteredDataList() =>
+    _viewModel.DataList.Where(d => IsValidLength(d.Dim3.Value));
+
+private void HandleComboBoxError(Exception ex)
+{
+    Debug.WriteLine(ex is ArgumentException
+        ? $"Canvas error: {ex.Message}"
+        : $"Error creating LengthComboBox: {ex.Message}");
+}
+```
+
+## ✅ Code Explanation
+
+```csharp
+private async void CreateLengthComboBox(Point mousePosition)
+{
+    try
+    {
+        CleanupPreviousComboBox();
+        InitializeComboBox(mousePosition);
+
+        double sangiLength = await GetSangiLengthAsync();
+        await _viewModel.LoadDataFromJsonToDataListAsync();
+
+        SetComboBoxItems(sangiLength);
+        BeamHelper._beamCanvas.Children.Add(lengthComboBox);
+    }
+    catch (Exception ex)
+    {
+        HandleComboBoxError(ex);
+    }
+}
+```
+
+---
+
+## 🧩 Breakdown (Helper Methods)
+
+### 🧹 Remove Previous ComboBox
+```csharp
+private void CleanupPreviousComboBox()
+{
+    if (lengthComboBox != null)
+    {
+        BeamHelper._beamCanvas.Children.Remove(lengthComboBox);
+        lengthComboBox = null;
+    }
+}
+```
+
+### 📦 Create and Position ComboBox
+```csharp
+private void InitializeComboBox(Point position)
+{
+    lengthComboBox = new ComboBox
+    {
+        Width = 60,
+        Height = 30,
+        DisplayMemberPath = "Title"
+    };
+
+    Canvas.SetLeft(lengthComboBox, position.X + 5);
+    Canvas.SetTop(lengthComboBox, position.Y - 50);
+    lengthComboBox.SelectionChanged += LengthComboBox_SelectionChanged;
+}
+```
+
+### 🔍 Load and Extract First Item (e.g., "桟木")
+```csharp
+private async Task<double> GetSangiLengthAsync()
+{
+    var result = await viewModelKihonbuzai
+        .LoadDataFromDatabase<EnvKihonbuzaiModel>(x => x.Id == 1);
+
+    return result.FirstOrDefault()?.SangiSaicho ?? 0.0;
+}
+```
+
+### 🧮 Prepare Data List for ComboBox
+```csharp
+private void SetComboBoxItems(double sangiLength)
+{
+    var items = new List<EnvKoukanModel>();
+
+    if (IsValidLength(sangiLength))
+        items.Add(CreateSangiItem(sangiLength));
+
+    items.AddRange(GetFilteredDataList());
+    lengthComboBox.ItemsSource = items;
+}
+```
+
+### ✅ Length Validation
+```csharp
+private bool IsValidLength(double length) => length < BeamHelper.LengthMax;
+```
+
+### 📄 Create Default First Item ("桟木")
+```csharp
+private EnvKoukanModel CreateSangiItem(double length) => new()
+{
+    Title = "桟木",
+    Dim3 = length
+};
+```
+
+### 📑 Filter JSON Data
+```csharp
+private IEnumerable<EnvKoukanModel> GetFilteredDataList() =>
+    _viewModel.DataList
+        .Where(d => d.Dim3.HasValue && IsValidLength(d.Dim3.Value));
+```
+
+### ⚠️ Handle Exceptions
+```csharp
+private void HandleComboBoxError(Exception ex)
+{
+    Debug.WriteLine(ex is ArgumentException
+        ? $"Canvas error: {ex.Message}"
+        : $"Error creating LengthComboBox: {ex.Message}");
+}
+```
+
+---
+
+## 📚 Conclusion
+
+By refactoring the logic into smaller, clearly-named methods, this implementation improves readability, maintainability, and scalability. It shows best practices for working with:
+
+- WPF `Canvas` elements
+- Asynchronous data loading (`async/await`)
+- Data validation and filtering
+- UI composition with conditional content
+
+This pattern can be reused for building more dynamic and responsive WPF interfaces.
+
+---
 
