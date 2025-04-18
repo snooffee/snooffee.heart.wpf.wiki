@@ -123,3 +123,18 @@ Imagine if you go to the library to pick 10,000 books.
 - You need per-record logic (logging, validation)
 
 ---
+
+# ⚠️ Important Notice: Disabling Change Tracking in Entity Framework
+
+**Caution:** The following code disables the change tracking feature in Entity Framework (EF), which may lead to issues with correctly tracking and triggering updates to dependent or calculated properties (such as `SangiChohenText`). This can be problematic, especially if the property relies on navigation property changes or value propagation.
+
+```csharp
+// Disable change tracking for improved performance during bulk operations
+dbContext.ChangeTracker.AutoDetectChangesEnabled = false;
+```
+
+**Key Considerations:**
+- 🛠️ **Performance vs. Accuracy:** While disabling change tracking can enhance performance for bulk operations, it may result in EF failing to detect changes in related entities. This can cause issues where updates to properties, such as those calculated from navigation properties, are not propagated or reflected correctly.
+- ⚠️ **Use with Caution:** Only use this approach when you're certain that no changes to dependent properties are required during the operation. Re-enable change tracking afterward if further updates to your entities are necessary.
+
+---
