@@ -266,7 +266,7 @@ public async void UpdateJsonFileWithConditions<T>(T selectedBeam, Dictionary<str
         }
 
         // Step 4: Apply conditions to find the item to update
-        var itemToUpdate = FindItemToUpdate(eitemList, conditions);
+        var itemToUpdate = FindItemToUpdate(eitemList as IEnumerable<object>, conditions); // Explicit cast to IEnumerable<object>
         if (itemToUpdate == null)
         {
             Console.WriteLine("Warning: No matching item found for update.");
@@ -277,7 +277,7 @@ public async void UpdateJsonFileWithConditions<T>(T selectedBeam, Dictionary<str
         UpdateItemProperties(itemToUpdate, updatedValues);
 
         // Step 6: Save the updated list back to the JSON file
-        await SaveUpdatedDataToFile(eitemList);
+        await SaveUpdatedDataToFile(eitemList as IEnumerable<object>); // Explicit cast to IEnumerable<object>
         Console.WriteLine("Update successful.");
     }
     catch (Exception ex)
@@ -348,15 +348,14 @@ private object DeserializeJsonDataToList(string jsonData, Type entityType)
 /// <param name="itemList">The list of items to search through.</param>
 /// <param name="conditions">The conditions for finding the item to update.</param>
 /// <returns>The item to update, or null if no matching item is found.</returns>
-private object FindItemToUpdate(IEnumerable itemList, Dictionary<string, object> conditions)
+private object FindItemToUpdate(IEnumerable<object> itemList, Dictionary<string, object> conditions)
 {
     try
     {
         var conditionKey = conditions.Keys.First();
         var conditionValue = conditions[conditionKey];
 
-        return itemList.Cast<object>()
-            .FirstOrDefault(item => GetItemId(item)?.ToString() == conditionValue?.ToString());
+        return itemList?.FirstOrDefault(item => GetItemId(item)?.ToString() == conditionValue?.ToString());
     }
     catch (Exception ex)
     {
@@ -382,11 +381,11 @@ private void UpdateItemProperties(object itemToUpdate, Dictionary<string, object
 /// Saves the updated item list back to the JSON file asynchronously.
 /// </summary>
 /// <param name="itemList">The updated list of items.</param>
-private async Task SaveUpdatedDataToFile(IEnumerable itemList)
+private async Task SaveUpdatedDataToFile(IEnumerable<object> itemList)
 {
     try
     {
-        AddtoJsonFile(itemList.Cast<object>().ToList());
+        AddtoJsonFile(itemList.ToList());
     }
     catch (Exception ex)
     {
