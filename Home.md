@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-21 | [🎯 Refactor SetComboBoxItems](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Refactor-SetComboBoxItems) |
 | 2025-04-21 | [🎯 Get Canvas Properties](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Get-Canvas-Properties) |
 | 2025-04-21 | [🎯 Pass data list to other class](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Pass-Data-to-Other-Class) |
 | 2025-04-21 | [🎯 Model add migration](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Model-add-migration) |
