@@ -3,6 +3,8 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-21 | [🎯 Model add migration](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Model-add-migration) |
+| 2025-04-21 | ✅ Manually Kill the Process / Task : `taskkill /PID 27088 /F`|
 | 2025-04-19 | [🎯 Dynamically Populating a ComboBox Item](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Dynamically-Populating-a-ComboBox-Item) |
 | 2025-04-18 | [🎯 Dynamic Partition Markers Drawing on Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/DrawPartitionScale) |
 | 2025-04-18 | [🌐 Web Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Web-Server) |
