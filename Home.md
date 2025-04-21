@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-21 | [🎯 Get Canvas Properties](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Get-Canvas-Properties) |
 | 2025-04-21 | [🎯 Pass data list to other class](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Pass-Data-to-Other-Class) |
 | 2025-04-21 | [🎯 Model add migration](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Model-add-migration) |
 | 2025-04-21 | [✅ Auto or Manually Kill the Process / Task : `taskkill /PID 27088 /F`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Clear-Task)|
