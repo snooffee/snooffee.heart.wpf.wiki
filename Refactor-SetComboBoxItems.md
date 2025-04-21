@@ -159,3 +159,241 @@ private void TryAddSangiItem(List<EnvKoukanModel> items, double sangiLength, dou
     }
 }
 ```
+
+---
+
+## Refactor the following code to make it more secure and concise as well
+```csharp
+public async void UpdateJsonFileWithConditions<T>(T selectedBeam, Dictionary<string, object> updatedValues, Dictionary<string, object> conditions) where T : class
+{
+    string jsonData = null;
+
+    using (var fileStream = new FileStream(tempJsonFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+    using (var reader = new StreamReader(fileStream))
+    {
+        jsonData = await reader.ReadToEndAsync();
+    }
+
+    if (string.IsNullOrWhiteSpace(jsonData))
+    {
+        Console.WriteLine("Warning: JSON file could not be read. No updates were made.");
+        return;
+    }
+
+    // Extract table name and get corresponding entity type
+    string tableName = ExtractTableNameFromFileName(tempJsonFile);
+    if (!AppDbConfig.TableMappings.TryGetValue(tableName, out Type entityType))
+    {
+        Console.WriteLine("Warning: Entity type not found for table name.");
+        return;
+    }
+
+    // Deserialize JSON data into a list of the correct entity type
+    var genericListType = typeof(List<>).MakeGenericType(entityType);
+    var eitemList = JsonConvert.DeserializeObject(jsonData, genericListType);
+
+    if (eitemList == null)
+    {
+        Console.WriteLine("Warning: JSON deserialization failed.");
+        return;
+    }
+
+    // Convert to IEnumerable
+    if (eitemList is IEnumerable itemList)
+    {
+        var conditionKey = conditions.Keys.First();
+        var conditionValue = conditions[conditionKey];
+
+        // Find the item matching the condition
+        var itemToUpdate = itemList.Cast<object>()
+            .FirstOrDefault(item => GetItemId(item)?.ToString() == conditionValue?.ToString());
+
+        if (itemToUpdate != null)
+        {
+            // Update item properties
+            foreach (var kvp in updatedValues)
+            {
+                SetPropertyValue(itemToUpdate, kvp.Key, kvp.Value);
+            }
+
+            // Save updated list back to the JSON file
+            AddtoJsonFile(itemList.Cast<object>().ToList());
+            Console.WriteLine("Update successful.");
+        }
+        else
+        {
+            Console.WriteLine("Warning: No matching item found for update.");
+        }
+    }
+}
+```
+## Improved code
+```csharp
+/// <summary>
+/// Updates a JSON file with specified conditions and updated values for the selected beam.
+/// The method first reads the JSON data, then searches for an item matching the provided condition, 
+/// and updates it with the specified values. Finally, the updated data is written back to the JSON file.
+/// </summary>
+/// <typeparam name="T">The type of the selected beam.</typeparam>
+/// <param name="selectedBeam">The selected beam object to update.</param>
+/// <param name="updatedValues">The dictionary of values to update.</param>
+/// <param name="conditions">The dictionary containing conditions for identifying the item to update.</param>
+public async void UpdateJsonFileWithConditions<T>(T selectedBeam, Dictionary<string, object> updatedValues, Dictionary<string, object> conditions) where T : class
+{
+    try
+    {
+        // Step 1: Read the JSON file data
+        string jsonData = await ReadJsonFileAsync();
+        if (string.IsNullOrWhiteSpace(jsonData))
+        {
+            Console.WriteLine("Warning: JSON file could not be read. No updates were made.");
+            return;
+        }
+
+        // Step 2: Extract table name and find corresponding entity type
+        if (!TryGetEntityTypeFromTableName(out Type entityType))
+        {
+            Console.WriteLine("Warning: Entity type not found for table name.");
+            return;
+        }
+
+        // Step 3: Deserialize JSON data to a list of the correct entity type
+        var eitemList = DeserializeJsonDataToList(jsonData, entityType);
+        if (eitemList == null)
+        {
+            Console.WriteLine("Warning: JSON deserialization failed.");
+            return;
+        }
+
+        // Step 4: Apply conditions to find the item to update
+        var itemToUpdate = FindItemToUpdate(eitemList, conditions);
+        if (itemToUpdate == null)
+        {
+            Console.WriteLine("Warning: No matching item found for update.");
+            return;
+        }
+
+        // Step 5: Update item properties
+        UpdateItemProperties(itemToUpdate, updatedValues);
+
+        // Step 6: Save the updated list back to the JSON file
+        await SaveUpdatedDataToFile(eitemList);
+        Console.WriteLine("Update successful.");
+    }
+    catch (Exception ex)
+    {
+        // Log the exception
+        Console.WriteLine($"Error: {ex.Message}");
+        // Optionally, show a user-friendly message
+        MessageBox.Show("An error occurred while updating the JSON file. Please try again later.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+}
+
+/// <summary>
+/// Reads the JSON file asynchronously.
+/// </summary>
+/// <returns>The content of the JSON file as a string.</returns>
+private async Task<string> ReadJsonFileAsync()
+{
+    try
+    {
+        using (var fileStream = new FileStream(tempJsonFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        using (var reader = new StreamReader(fileStream))
+        {
+            return await reader.ReadToEndAsync();
+        }
+    }
+    catch (IOException ex)
+    {
+        // Handle file access errors
+        Console.WriteLine($"Error reading file: {ex.Message}");
+        return null;
+    }
+}
+
+/// <summary>
+/// Attempts to extract the entity type from the table name derived from the file name.
+/// </summary>
+/// <param name="entityType">The entity type corresponding to the table name.</param>
+/// <returns>True if entity type is found, otherwise false.</returns>
+private bool TryGetEntityTypeFromTableName(out Type entityType)
+{
+    string tableName = ExtractTableNameFromFileName(tempJsonFile);
+    return AppDbConfig.TableMappings.TryGetValue(tableName, out entityType);
+}
+
+/// <summary>
+/// Deserializes JSON data into a list of entities of the specified type.
+/// </summary>
+/// <param name="jsonData">The raw JSON data to deserialize.</param>
+/// <param name="entityType">The type of the entities to deserialize into.</param>
+/// <returns>A list of entities, or null if deserialization fails.</returns>
+private object DeserializeJsonDataToList(string jsonData, Type entityType)
+{
+    try
+    {
+        var genericListType = typeof(List<>).MakeGenericType(entityType);
+        return JsonConvert.DeserializeObject(jsonData, genericListType);
+    }
+    catch (JsonException ex)
+    {
+        Console.WriteLine($"Error deserializing JSON: {ex.Message}");
+        return null;
+    }
+}
+
+/// <summary>
+/// Finds the item to update based on the provided conditions.
+/// </summary>
+/// <param name="itemList">The list of items to search through.</param>
+/// <param name="conditions">The conditions for finding the item to update.</param>
+/// <returns>The item to update, or null if no matching item is found.</returns>
+private object FindItemToUpdate(IEnumerable itemList, Dictionary<string, object> conditions)
+{
+    try
+    {
+        var conditionKey = conditions.Keys.First();
+        var conditionValue = conditions[conditionKey];
+
+        return itemList.Cast<object>()
+            .FirstOrDefault(item => GetItemId(item)?.ToString() == conditionValue?.ToString());
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error finding item to update: {ex.Message}");
+        return null;
+    }
+}
+
+/// <summary>
+/// Updates the properties of the specified item using the provided values.
+/// </summary>
+/// <param name="itemToUpdate">The item to update.</param>
+/// <param name="updatedValues">The dictionary of values to update.</param>
+private void UpdateItemProperties(object itemToUpdate, Dictionary<string, object> updatedValues)
+{
+    foreach (var kvp in updatedValues)
+    {
+        SetPropertyValue(itemToUpdate, kvp.Key, kvp.Value);
+    }
+}
+
+/// <summary>
+/// Saves the updated item list back to the JSON file asynchronously.
+/// </summary>
+/// <param name="itemList">The updated list of items.</param>
+private async Task SaveUpdatedDataToFile(IEnumerable itemList)
+{
+    try
+    {
+        AddtoJsonFile(itemList.Cast<object>().ToList());
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error saving to JSON file: {ex.Message}");
+    }
+}
+
+```
+
+
