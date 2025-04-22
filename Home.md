@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-22 | [🌐 Dynamic Site with GitHub Pages and Actions](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-Dynamic-Site-with-GitHub-Pages-and-Actions) |
 | 2025-04-22 | [🎯 Re-register Explorer.exe](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Re-register-Explorer.exe) |
 | 2025-04-21 | [🎯 Refactor SetComboBoxItems](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Refactor-SetComboBoxItems) |
 | 2025-04-21 | [🎯 Get Canvas Properties](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Get-Canvas-Properties) |
