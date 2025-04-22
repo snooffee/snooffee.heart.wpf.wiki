@@ -431,3 +431,221 @@ This project demonstrates how to submit data to a GitHub repository using a form
 Now, the form will submit data to `data.json`, and the GitHub Action will keep the file updated!
 
 ---
+ ## Example Project 2
+
+## 🔐 Build a GitHub Pages Authentication App (with JSON and GitHub Actions) – Step-by-Step Guide
+
+### 🌟 Goal:
+Create a very simple user authentication app using only:
+- GitHub Pages (frontend, read-only)
+- JSON (to store user data)
+- GitHub Actions (to update user data)
+- NO backend, NO database, NO credit card needed 🥳
+
+---
+
+## 🏗️ Project Structure
+```
+auth-app-github/
+├── .github/
+│   └── workflows/
+│       └── update-users.yml
+├── assets/
+│   └── style.css
+├── users.json            <-- Stores all user login info (in JSON)
+├── index.html            <-- Login form & registration
+├── dashboard.html        <-- Protected welcome page
+├── README.md
+└── .gitignore
+```
+
+---
+
+## 🔨 Step-by-Step Implementation
+
+### 1️⃣ Create the Repository
+- Go to GitHub ➜ New Repository ➜ Name it `auth-app-github`
+- Initialize with README ✅
+
+---
+
+### 2️⃣ Add `users.json`
+Create a file in the root:
+```json
+[]
+```
+
+This will store registered users like:
+```json
+[
+  { "username": "alice", "password": "1234" },
+  { "username": "bob", "password": "abcd" }
+]
+```
+
+💡 We are keeping passwords in plain text ONLY for simplicity. DO NOT do this in real apps.
+
+---
+
+### 3️⃣ Create `index.html`
+
+This is your login + register form.
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔐 Login Page</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <h1>🔐 Welcome to Auth App</h1>
+
+  <form id="authForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">🚪 Login</button>
+  </form>
+
+  <button id="registerBtn">📝 Register Instead</button>
+
+  <script>
+    const form = document.getElementById('authForm');
+    const registerBtn = document.getElementById('registerBtn');
+    const apiUrl = 'https://raw.githubusercontent.com/YOUR_USERNAME/auth-app-github/main/users.json';
+
+    let isRegister = false;
+
+    registerBtn.addEventListener('click', () => {
+      isRegister = !isRegister;
+      form.querySelector('button').innerText = isRegister ? '📝 Register' : '🚪 Login';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch(apiUrl);
+      const users = await res.json();
+
+      if (isRegister) {
+        if (users.some(u => u.username === username)) {
+          alert('❗ User exists!');
+          return;
+        }
+        const updatedUsers = [...users, { username, password }];
+        localStorage.setItem('newUsers', JSON.stringify(updatedUsers));
+        alert('✅ Registered! Now click Login');
+        isRegister = false;
+        form.querySelector('button').innerText = '🚪 Login';
+      } else {
+        const user = users.find(u => u.username === username && u.password === password);
+        if (user) {
+          localStorage.setItem('authUser', username);
+          window.location.href = 'dashboard.html';
+        } else {
+          alert('❌ Invalid credentials');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
+### 4️⃣ Create `dashboard.html`
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎉 Dashboard</title>
+</head>
+<body>
+  <h1>🎉 Hello <span id="user"></span>!</h1>
+  <button onclick="logout()">🚪 Logout</button>
+
+  <script>
+    const user = localStorage.getItem('authUser');
+    if (!user) window.location.href = 'index.html';
+    document.getElementById('user').textContent = user;
+
+    function logout() {
+      localStorage.removeItem('authUser');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
+```
+
+---
+
+### 5️⃣ Add GitHub Action: `.github/workflows/update-users.yml`
+```yaml
+name: 🧠 Update Users JSON
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Commit new users.json
+      run: |
+        git config user.name github-actions
+        git config user.email github-actions@github.com
+        git add users.json
+        git commit -m "🔄 Update users"
+        git push
+```
+
+---
+
+### 6️⃣ Add Styling (Optional)
+`assets/style.css`
+```css
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: #eef;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px;
+}
+
+input, button {
+  padding: 10px;
+  font-size: 1rem;
+}
+```
+
+---
+
+## 🚀 Deploy the App
+1. Go to your repo Settings ➜ Pages ➜ Source: `main` ➜ `/root`
+2. Visit: `https://your-username.github.io/auth-app-github/`
+
+---
+
+## ⚠️ Important Notes
+- This is **NOT SECURE** for real-world use (no encryption, no password hashing)
+- It’s educational and fun, NOT production-ready
+
+---
+
