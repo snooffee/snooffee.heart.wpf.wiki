@@ -36,25 +36,35 @@ private void TryAddSangiItem(List<EnvKoukanModel> items, double sangiLength, dou
 ```csharp
 private void TryAddSangiItem(List<EnvKoukanModel> items, double sangiLength, double availableWidth, double factor, double gap)
 {
+    double newWidth;
+
     if (availableWidth >= 0)
     {
-        double newWidth = gap > 0
-            ? (gap < sangiLength ? gap + (BeamHelper.selectedBeam.Width / factor) : sangiLength)
-            : sangiLength;
-        
-        items.Add(CreateSangiItem(newWidth));
+        // Case 1: Full item can fit within the available width
+        newWidth = sangiLength;
     }
     else
     {
-        items.Add(CreateSangiItem(BeamHelper.selectedBeam.Width / factor));
+        // Case 2, 3, and 4: Reuse space with gap or fallback item width
+        newWidth = gap > 0
+            ? (gap < sangiLength
+                ? gap + (BeamHelper.selectedBeam.Width / factor)  // Case 2: Partial reuse of beam space
+                : sangiLength)                                    // Case 3: Full item can fit in gap
+            : BeamHelper.selectedBeam.Width / factor;             // Case 4: No space available, fallback to factor width
     }
+
+    items.Add(CreateSangiItem(newWidth));
 }
 ```
 
-### Key Improvements:
-1. **Condition Simplification**: The two `gap` conditions are merged into a single ternary expression to handle both the partial and full reuse of space cases.
-2. **Removed Redundant Cases**: Combined similar cases to reduce the number of `else if` branches, making the logic easier to follow.
-3. **Clearer Flow**: The check for `availableWidth >= 0` is kept as the first condition, and the `else` case handles the fallback.
+### Breakdown:
+- **Ternary Logic**:
+  - **If `gap > 0`**:
+    - If the gap is smaller than the `sangiLength`, it combines the gap with part of the beam width.
+    - Otherwise, it uses the full `sangiLength` because the gap can accommodate the entire item.
+  - **If `gap <= 0`**: No gap exists, so it defaults to using the beam width divided by `factor` (Case 4).
+- **Simplified structure**: The ternary operator replaces the multiple `else if` and `else` blocks, making the logic more concise while preserving the behavior of all the cases.
 
-Maintains all the original logic but reduces verbosity while preserving readability.
+
+
 
