@@ -144,209 +144,128 @@ private async void TableControl_DataGridMouseLeftButtonUp(object sender, MouseBu
 
 ```csharp
 /// <summary>
-/// Handles the event when the user releases the mouse button on a DataGrid row.
-/// It updates the beam's visibility, removes any existing beams and labels, and processes the selected item to load and create new beams.
+/// Event handler triggered when the mouse button is released on the DataGrid in the TableControl.
+/// This method processes the selected item, clears old beams, initializes new beam data, loads beam information, 
+/// and draws new beams on the canvas.
 /// </summary>
 private async void TableControl_DataGridMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
 {
-    // Check if the selected item is of the correct type (EnvKoukannokumiawaseModel)
+    // Check if the selected item in the DataGrid is of type EnvKoukannokumiawaseModel
     if (TableControl.DataGrid.SelectedItem is EnvKoukannokumiawaseModel selectedItem)
     {
-        // Show the beam and update the data context to reflect the selected item
-        ShowBeamAndUpdateDataContext(selectedItem);
+        // Make the beam canvas visible
+        Beam.Visibility = Visibility.Visible;
 
-        // Remove any previously created beams and their labels from the canvas
-        RemoveExistingBeamsAndLabels();
+        // Set the DataContext of the window to the selected item for binding
+        this.DataContext = selectedItem;
 
-        // Update the BeamHelper properties with data from the selected item
-        UpdateBeamHelperProperties(selectedItem);
+        // Clear all existing beams and associated labels from the canvas
+        ClearExistingBeams();
 
-        // Load the beam data asynchronously and process each beam row
-        await LoadAndProcessBeamData(selectedItem);
+        // Initialize the BeamHelper values based on the selected item
+        InitializeBeamHelper(selectedItem);
+
+        // Asynchronously load the beam items from a data source (e.g., JSON file or database)
+        await LoadBeamItemAsync();
+
+        // Get the beam data corresponding to the selected item's GroupId
+        var data = GetBeamDataByGroupId(selectedItem.Id);
+
+        // Draw all beams on the canvas based on the retrieved data
+        DrawAllBeams(data);
     }
 }
 
 /// <summary>
-/// Makes the beam visible on the canvas and updates the data context to reflect the selected item.
+/// Clears all existing beams and their associated labels from the canvas and helper lists.
+/// This method iterates through each beam, removes the beam and its label from the canvas, 
+/// and clears the beam list in BeamHelper.
 /// </summary>
-/// <param name="selectedItem">The selected item from the DataGrid.</param>
-private void ShowBeamAndUpdateDataContext(EnvKoukannokumiawaseModel selectedItem)
+private void ClearExistingBeams()
 {
-    // Make the beam visible on the canvas
-    Beam.Visibility = Visibility.Visible;
-
-    // Update the DataContext to bind the selected item to the UI
-    this.DataContext = selectedItem;
-}
-
-/// <summary>
-/// Removes all existing beams and their labels from the canvas.
-/// This is done by iterating through the list of beams and removing them from both the canvas and the labels dictionary.
-/// </summary>
-private void RemoveExistingBeamsAndLabels()
-{
-    // Iterate through all the beams in the BeamHelper.newBeams list
-    foreach (var beam in BeamHelper.newBeams.ToList()) // Use ToList() to safely iterate while modifying the list
+    // Iterate through the list of new beams in BeamHelper (ToList() ensures safe iteration while modifying the collection)
+    foreach (var beam in BeamHelper.newBeams.ToList())
     {
-        // Remove the associated label if it exists
-        RemoveBeamLabel(beam);
+        // Try to find the associated label for the current beam in BeamHelper
+        if (BeamHelper.beamLabels.TryGetValue(beam, out TextBlock label))
+        {
+            // Remove the label from the beam canvas
+            Beam.beamCanvas.Children.Remove(label);
 
-        // Remove the beam itself from the canvas
-        RemoveBeamFromCanvas(beam);
+            // Remove the label entry from BeamHelper's beamLabels dictionary
+            BeamHelper.beamLabels.Remove(beam);
+        }
+
+        // Remove the beam itself from the beam canvas
+        Beam.beamCanvas.Children.Remove(beam);
     }
+
+    // Clear the list of new beams in BeamHelper to prepare for the next batch of beams
+    BeamHelper.newBeams.Clear();
 }
 
 /// <summary>
-/// Removes the label associated with the given beam from the canvas and the BeamHelper.beamLabels dictionary.
+/// Initializes the BeamHelper values based on the selected item.
+/// This method sets important parameters such as GroupId, LengthMax, LengthMin, and a scaling factor for beam size.
 /// </summary>
-/// <param name="beam">The beam to remove the label for.</param>
-private void RemoveBeamLabel(BeamType beam)
+/// <param name="selectedItem">The selected item from the DataGrid</param>
+private void InitializeBeamHelper(EnvKoukannokumiawaseModel selectedItem)
 {
-    // Check if there is a label associated with the beam in the dictionary
-    if (BeamHelper.beamLabels.TryGetValue(beam, out TextBlock label))
-    {
-        // Remove the label from the canvas
-        Beam.beamCanvas.Children.Remove(label);
-
-        // Remove the label from the dictionary
-        BeamHelper.beamLabels.Remove(beam);
-    }
-}
-
-/// <summary>
-/// Removes the beam itself from the canvas, ensuring the visual representation is cleared.
-/// </summary>
-/// <param name="beam">The beam to remove from the canvas.</param>
-private void RemoveBeamFromCanvas(BeamType beam)
-{
-    // Remove the beam from the canvas
-    Beam.beamCanvas.Children.Remove(beam);
-}
-
-/// <summary>
-/// Updates the properties of BeamHelper based on the selected item's properties.
-/// This method updates the GroupID, LengthMax, LengthMin, and Factor properties of the BeamHelper.
-/// </summary>
-/// <param name="selectedItem">The selected item containing the new properties.</param>
-private void UpdateBeamHelperProperties(EnvKoukannokumiawaseModel selectedItem)
-{
-    // Update the GroupID to the selected item's ID
+    // Set the GroupID in BeamHelper to the selected item's ID
     BeamHelper.GroupID = selectedItem.Id;
 
-    // Set the maximum and minimum lengths based on the selected item
+    // Set the maximum and minimum beam length from the selected item
     BeamHelper.LengthMax = selectedItem.LengthMax;
     BeamHelper.LengthMin = selectedItem.LengthMin;
 
-    // Calculate the factor used to scale beam widths based on the max length of the beam
-    BeamHelper.Factor = 600 / selectedItem.LengthMax;
+    // Calculate the scaling factor based on the selected item's LengthMax (600 is a fixed reference for scaling)
+    BeamHelper.Factor = 600.0 / selectedItem.LengthMax;
 
-    // Assign the calculated factor to the selected item for consistency
+    // Set the scaling factor in the selected item for later use (binds with DataContext)
     selectedItem.Factor = BeamHelper.Factor;
 }
 
 /// <summary>
-/// Loads the beam data asynchronously, filters it based on the selected GroupId, and processes each row to create new beams.
+/// Retrieves all beam items from viewModelBeam that match the provided GroupId.
+/// This method filters the JsonItems list based on the GroupId to get the relevant beam data.
 /// </summary>
-/// <param name="selectedItem">The selected item, used to get the GroupId for filtering the data.</param>
-/// <returns>Task that represents the asynchronous operation.</returns>
-private async Task LoadAndProcessBeamData(EnvKoukannokumiawaseModel selectedItem)
+/// <param name="groupId">The Group ID to filter the beam data</param>
+/// <returns>A list of matching beam items for the specified GroupId</returns>
+private List<EnvKoukanBeamModel> GetBeamDataByGroupId(long groupId)
 {
-    // Prepare a dictionary to hold the filter condition (GroupId)
-    var Fields = new Dictionary<string, object>
-    {
-        { "GroupId", selectedItem.Id }
-    };
-
-    // Load the beam items asynchronously
-    await LoadBeamItemAsync();
-
-    // Filter the data by GroupId
-    var data = viewModelBeam.JsonItems.Where(item => item.GroupId == Convert.ToInt32(Fields["GroupId"])).ToList();
-
-    // Process each row of filtered data
-    foreach (var row in data)
-    {
-        // Extract data for each beam from the row and pass it to the method that creates the beam
-        ProcessRowData(row);
-    }
+    // Filter and return the list of JsonItems from viewModelBeam that match the specified GroupId
+    return viewModelBeam.JsonItems
+        .Where(item => item.GroupId == groupId)
+        .ToList();
 }
 
 /// <summary>
-/// Processes each row of data, extracts the relevant values, and calls the method to create the beam on the canvas.
-/// It also draws the partition scale after adding the beams.
+/// Draws all beam items using the data passed in and updates the partition scale.
+/// This method creates beams on the canvas and ensures the partition scale is drawn at the end.
 /// </summary>
-/// <param name="row">The data row containing the beam properties.</param>
-private void ProcessRowData(JsonItem row)
+/// <param name="data">The list of beam data to be drawn</param>
+private void DrawAllBeams(List<EnvKoukanBeamModel> data)
 {
-    // Extract beam properties from the row
-    var ld = row.Id;
-    var leftPosition = row.LeftPosition;
-    var topPosition = row.TopPosition;
-    var width = row.Width;
-    width = BeamHelper.Factor * width / row.Factor; // Adjust width based on the scaling factor
+    // Iterate through each beam data item to create and draw each beam
+    foreach (var row in data)
+    {
+        // Adjust the width of the beam based on the scaling factor
+        double adjustedWidth = BeamHelper.Factor * row.Width / row.Factor;
 
-    var factor = BeamHelper.Factor;
-    var label = row.Label;
-    var Deleteable = row.Deleteable;
+        // Call the CreateBeam method to draw the beam on the canvas with the specified parameters
+        Beam.CreateBeam(
+            row.Id,                // Beam ID
+            row.LeftPosition,      // X Position of the beam
+            row.TopPosition,       // Y Position of the beam
+            adjustedWidth,         // Width of the beam (adjusted for scaling)
+            BeamHelper.Factor,     // Scaling factor for the beam
+            row.Label,             // Label for the beam (optional)
+            row.Deleteable         // Flag indicating if the beam is deletable
+        );
+    }
 
-    // Call the method to create a beam with the extracted data
-    AddDataBeam(ld, leftPosition, topPosition, width, factor, label, Deleteable);
-
-    // After creating the beams, draw the partition scale on the canvas
+    // After all beams are drawn, draw the partition scale on the canvas
     Beam.DrawPartitionScale(BeamHelper.LengthMax, BeamHelper.Factor);
 }
 
-/// <summary>
-/// Adds a new beam to the canvas based on the provided parameters.
-/// This method creates a beam and places it on the canvas at the specified position with the correct width.
-/// </summary>
-/// <param name="ld">The ID of the beam.</param>
-/// <param name="leftPosition">The left position of the beam on the canvas.</param>
-/// <param name="topPosition">The top position of the beam on the canvas.</param>
-/// <param name="width">The width of the beam.</param>
-/// <param name="factor">The scaling factor for the beam's width.</param>
-/// <param name="label">The label to assign to the beam.</param>
-/// <param name="deleteable">Whether the beam is deletable (can be removed).</param>
-private void AddDataBeam(long ld, double leftPosition, double topPosition, double width, double factor, string label, int deleteable)
-{
-    // Call the method to create a new beam with the specified parameters
-    Beam.CreateBeam(ld, leftPosition, topPosition, width, factor, label, deleteable);
-}
 ```
-
-### Detailed Comments and Summary for Each Method:
-
-1. **TableControl_DataGridMouseLeftButtonUp**
-   - **Summary**: Handles the `MouseLeftButtonUp` event for the DataGrid. When a row is selected, it updates the beam's visibility, removes existing beams, and processes the new selected item to create beams.
-   - **Logic**: Checks if a valid item is selected, then shows the beam, removes old beams, updates beam properties, and processes the data to add new beams.
-
-2. **ShowBeamAndUpdateDataContext**
-   - **Summary**: Makes the beam visible and sets the `DataContext` to the selected item.
-   - **Logic**: Sets the visibility of the beam and binds the selected item to the UI.
-
-3. **RemoveExistingBeamsAndLabels**
-   - **Summary**: Removes all the existing beams and their labels from the canvas.
-   - **Logic**: Iterates through `newBeams` list, removes the beams and associated labels from the canvas.
-
-4. **RemoveBeamLabel**
-   - **Summary**: Removes the label associated with a beam from the canvas.
-   - **Logic**: Checks if a label exists in `beamLabels` and removes it from both the canvas and the dictionary.
-
-5. **RemoveBeamFromCanvas**
-   - **Summary**: Removes the beam itself from the canvas.
-   - **Logic**: Removes the beam from the `beamCanvas` children collection.
-
-6. **UpdateBeamHelperProperties**
-   - **Summary**: Updates `BeamHelper` properties with values from the selected item, including `GroupID`, `LengthMax`, `LengthMin`, and `Factor`.
-   - **Logic**: Sets the `GroupID`, `LengthMax`, `LengthMin`, and calculates the `Factor` for the beam scaling.
-
-7. **LoadAndProcessBeamData**
-   - **Summary**: Loads the beam data asynchronously, filters it by `GroupId`, and processes each data row to create beams.
-   - **Logic**: Asynchronously loads data, filters it based on `GroupId`, and processes each row of data.
-
-8. **ProcessRowData**
-   - **Summary**: Processes each row of data to extract necessary beam properties and calls the method
-
-
-
-
