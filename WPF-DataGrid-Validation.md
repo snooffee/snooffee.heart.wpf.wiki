@@ -508,3 +508,218 @@ private void ClearCachedOriginalValues(EnvKoukannokumiawaseModel row)
     originalMaxValues.Remove(row);
 }
 ```
+
+---
+
+# Final Version including the non integer checking
+
+```csharp
+public async void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+{
+    try
+    {
+        // Check if the selected item is of the expected type
+        if (TableControl.DataGrid.SelectedItem is not EnvKoukannokumiawaseModel selectedItem)
+            return;
+
+        if (_isValidatingCell) return; // 🔁 Prevent recursive validation loop
+
+        if (e.Row.Item is EnvKoukannokumiawaseModel row)
+        {
+            string header = e.Column.Header.ToString();
+
+            // Use visual tree to find the TextBox inside the editing element
+            //TextBox tb = ObjectsHelper.FindVisualChild<TextBox>(e.EditingElement ?? e.Column.GetCellContent(e.Row));
+
+            TextBox tb = null;
+
+            // Try direct cast first (for TextColumn)
+            if (e.EditingElement is TextBox directTb)
+            {
+                tb = directTb;
+            }
+            else
+            {
+                // Fallback: Search visually inside the editing element
+                var parent = e.EditingElement ?? e.Column.GetCellContent(e.Row);
+                tb = ObjectsHelper.FindVisualChild<TextBox>(parent);
+            }
+
+            if (tb == null || !double.TryParse(tb.Text, out double newValue))
+            {
+                _isValidatingCell = true;
+                e.Cancel = true;
+
+                RestoreInvalidParseValue(header, row);
+
+                MessageBox.Show("値は正の数である必要があります。", "入力エラー", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (ValidateNagasaValue(header, row, newValue, out string errorMsg, out Action restoreAction))
+            {
+                _isValidatingCell = true;
+                e.Cancel = true;
+
+                RestoreInvalidValidation(restoreAction);
+
+                MessageBox.Show(errorMsg, "入力エラー", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Clear the original value cache
+            ClearCachedOriginalValues(row);
+        }
+
+        // Await the asynchronous update to the edited cell
+        await TableControl.TableControl_EditDataGridCell<EnvKoukannokumiawaseModel>(e);
+
+        // Add a 0.5 second delay to ensure changes are visually reflected before updating the canvas
+        await Task.Delay(500);
+
+        // Update the canvas after edit completion and delay
+        UpdateCanvas();
+    }
+    catch (Exception ex)
+    {
+        ObjectsHelper.ShowErrorMessage(ex);
+    }
+}
+private void RestoreInvalidParseValue(string header, EnvKoukannokumiawaseModel row)
+{
+    string minHeader = (string)Application.Current.Resources["str_nagasa_min"];
+    string maxHeader = (string)Application.Current.Resources["str_nagasa_max"];
+
+    Dispatcher.BeginInvoke(new Action(() =>
+    {
+        if (header == minHeader) row.LengthMin = originalMinValues[row];
+        if (header == maxHeader) row.LengthMax = originalMaxValues[row];
+        TableControl.DataGrid.CancelEdit(DataGridEditingUnit.Cell);
+        _isValidatingCell = false;
+    }), DispatcherPriority.Background);
+}
+private void RestoreInvalidValidation(Action restoreAction)
+{
+    Dispatcher.BeginInvoke(new Action(() =>
+    {
+        restoreAction?.Invoke();
+        TableControl.DataGrid.CancelEdit(DataGridEditingUnit.Cell);
+        _isValidatingCell = false;
+    }), DispatcherPriority.Background);
+}
+private bool ValidateNagasaValue(string header, EnvKoukannokumiawaseModel row, double newValue,
+                         out string errorMsg, out Action restoreAction)
+{
+    string minHeader = (string)Application.Current.Resources["str_nagasa_min"];
+    string maxHeader = (string)Application.Current.Resources["str_nagasa_max"];
+
+    errorMsg = null;
+    restoreAction = null;
+
+    // Check for invalid values (NaN, Infinity, <= 0, or non-integer)
+    bool IsInvalid(double val) => double.IsNaN(val) || double.IsInfinity(val) || val <= 0 || val % 1 != 0;
+
+    if (IsInvalid(newValue) || IsInvalid((double)row.LengthMin) || IsInvalid((double)row.LengthMax))
+    {
+        errorMsg = "値は正の数である必要があります。";
+        restoreAction = () => { }; // No restore needed here, just prevent the update
+        return true;
+    }
+
+    if (header == minHeader && newValue > row.LengthMax)
+    {
+        errorMsg = "最小長さが最大長さを超えています。";
+        restoreAction = () => row.LengthMin = originalMinValues[row];
+        return true;
+    }
+
+    if (header == maxHeader && newValue < row.LengthMin)
+    {
+        errorMsg = "最大長さが最小長さより小さいです。";
+        restoreAction = () => row.LengthMax = originalMaxValues[row];
+        return true;
+    }
+
+    return false;
+}
+private void ClearCachedOriginalValues(EnvKoukannokumiawaseModel row)
+{
+    originalMinValues.Remove(row);
+    originalMaxValues.Remove(row);
+}
+```
+
+```csharp
+public class LengthMinToReadOnlyConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        // ❌ Not editable when value is 0
+        // ✅ Editable when value is NOT 0
+        if (value is string stringValue && double.TryParse(stringValue, out double doubleValue))
+        {
+            // If value is "0", return true (read-only), otherwise return false (editable)
+            return doubleValue == 0;
+        }
+        return true;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+```
+
+```csharp
+using Fw.StaticMenu.DynamicMenuItem.ViewModels;
+using System.ComponentModel.DataAnnotations;
+using Fw.Data;
+namespace Fw.Models
+{
+    public class EnvKoukannokumiawaseModel : BaseViewModel, IHasId
+    {
+        private long _id;
+        private string? _title;
+        private string _spec;
+        private Blob _koukansingle, _koukandouble;
+        private string _lengthmin, _lengthmax;
+        private double _factor;
+
+        [Key]
+        public long Id { get => _id; set => SetProperty(ref _id, value); }
+        public string? Title { get => _title; set => SetProperty(ref _title, value); }
+        [Required]
+        public string Spec { get => _spec; set => SetProperty(ref _spec, value); }
+        public Blob KoukanSingle { get => _koukansingle; set => SetProperty(ref _koukansingle, value); }
+        public Blob KoukanDouble { get => _koukandouble; set => SetProperty(ref _koukandouble, value); }
+
+        public double? LengthMax
+        {
+            get => GetDoubleProperty(ref _lengthmax, nameof(LengthMax));
+            set => SetDoubleProperty(ref _lengthmax, value, nameof(LengthMax));
+        }
+        public string LengthMaxText
+        {
+            get => GetTextProperty(ref _lengthmax, nameof(LengthMaxText));
+            set => SetTextProperty(ref _lengthmax, value, nameof(LengthMaxText));
+        }
+        public double? LengthMin
+        {
+            get => GetDoubleProperty(ref _lengthmin, nameof(LengthMin));
+            set => SetDoubleProperty(ref _lengthmin, value, nameof(LengthMin));
+        }
+        public string LengthMinText
+        {
+            get => GetTextProperty(ref _lengthmin, nameof(LengthMinText));
+            set => SetTextProperty(ref _lengthmin, value, nameof(LengthMinText));
+        }
+
+
+        [Required]
+        public double Factor { get => _factor; set => SetProperty(ref _factor, value); }
+
+    }
+}
+
+```
