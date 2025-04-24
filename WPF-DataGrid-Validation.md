@@ -394,3 +394,117 @@ public static T FindVisualChild<T>(DependencyObject parent) where T : Dependency
    - After validation and possible cancellation, we delay the UI update briefly to allow for a smoother transition.
 
 ---
+
+## More Concise version
+
+```csharp
+public async void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+{
+    try
+    {
+        // Check if the selected item is of the expected type
+        if (TableControl.DataGrid.SelectedItem is not EnvKoukannokumiawaseModel selectedItem)
+            return;
+
+        if (_isValidatingCell) return; // 🔁 Prevent recursive validation loop
+
+        if (e.Row.Item is EnvKoukannokumiawaseModel row)
+        {
+            string header = e.Column.Header.ToString();
+
+            // Use visual tree to find the TextBox inside the editing element
+            //TextBox tb = ObjectsHelper.FindVisualChild<TextBox>(e.EditingElement ?? e.Column.GetCellContent(e.Row));
+
+            TextBox tb = null;
+
+            // Try direct cast first (for TextColumn)
+            if (e.EditingElement is TextBox directTb)
+            {
+                tb = directTb;
+            }
+            else
+            {
+                // Fallback: Search visually inside the editing element
+                var parent = e.EditingElement ?? e.Column.GetCellContent(e.Row);
+                tb = ObjectsHelper.FindVisualChild<TextBox>(parent);
+            }
+
+            if (tb == null || !double.TryParse(tb.Text, out double newValue))
+                return;
+
+            bool isInvalid = false;
+           // string errorMsg = string.Empty;
+
+            if (ValidateNagasaValue(header, row, newValue, out string errorMsg, out Action restoreAction))
+            {
+                _isValidatingCell = true;
+                e.Cancel = true;
+
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    restoreAction?.Invoke();
+                    TableControl.DataGrid.CancelEdit(DataGridEditingUnit.Cell);
+                    _isValidatingCell = false;
+                }), DispatcherPriority.Background);
+
+                MessageBox.Show(errorMsg, "入力エラー", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Clear the original value cache
+            ClearCachedOriginalValues(row);
+        }
+
+        // Await the asynchronous update to the edited cell
+        await TableControl.TableControl_EditDataGridCell<EnvKoukannokumiawaseModel>(e);
+
+        // Add a 0.5 second delay to ensure changes are visually reflected before updating the canvas
+        await Task.Delay(500);
+
+        // Update the canvas after edit completion and delay
+        UpdateCanvas();
+    }
+    catch (Exception ex)
+    {
+        ObjectsHelper.ShowErrorMessage(ex);
+    }
+}
+
+private bool ValidateNagasaValue(
+string header,
+EnvKoukannokumiawaseModel row,
+double newValue,
+out string errorMsg,
+out Action restoreAction)
+{
+    errorMsg = string.Empty;
+    restoreAction = null;
+
+    if (header == (string)Application.Current.Resources["str_nagasa_min"])
+    {
+        if (newValue > row.LengthMax)
+        {
+            errorMsg = "最小長さが最大長さを超えています。";
+            restoreAction = () => row.LengthMin = originalMinValues[row];
+            return true;
+        }
+    }
+    else if (header == (string)Application.Current.Resources["str_nagasa_max"])
+    {
+        if (newValue < row.LengthMin)
+        {
+            errorMsg = "最大長さが最小長さより小さいです。";
+            restoreAction = () => row.LengthMax = originalMaxValues[row];
+            return true;
+        }
+    }
+
+    return false;
+}
+
+private void ClearCachedOriginalValues(EnvKoukannokumiawaseModel row)
+{
+    originalMinValues.Remove(row);
+    originalMaxValues.Remove(row);
+}
+```
