@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-24 | [🎯 Set IsReadOnlyProperty DataGridTextColumn](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-IsReadOnlyProperty-DataGridTextColumn) |
 | 2025-04-24 | [🎯 await vs wait](https://github.com/heartlanguage2024/heartlanguage2024/wiki/await-vs-wait) |
 | 2025-04-23 | [🎯 Refactor Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Refactor-Code) |
 | 2025-04-22 | [🌐 Dynamic Site with GitHub Pages and Actions](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-Dynamic-Site-with-GitHub-Pages-and-Actions) |
