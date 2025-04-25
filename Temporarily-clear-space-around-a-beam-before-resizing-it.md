@@ -311,3 +311,66 @@ private async Task<double> AlignBeamsSequentially(
 | Logic | Still exact same layout logic as before — just abstracted projection calculation |
 
 ---
+
+
+### 🔍 What is `project`?
+
+`project` is a **`Func<double, double, double>` delegate** — that means it's a function that:
+
+- Takes **two `double` arguments**
+- Returns a **`double` result**
+
+```csharp
+Func<double, double, double> project;
+```
+
+---
+
+### 🧠 Why is it called `project`?
+
+In this context, it **"projects"** or **"computes"** the next X-coordinate (`Left`) of a beam based on:
+
+- The current starting position (`startLeft`)
+- The beam's width
+
+Depending on whether we're aligning to the **left** or the **right**, the calculation changes.
+
+---
+
+### 📌 Example values:
+
+#### For left alignment:
+
+```csharp
+project = (start, width) => start;
+// Meaning: place beam exactly at the current `start` (sequentially from the left)
+```
+
+#### For right alignment:
+
+```csharp
+project = (start, width) => start - width;
+// Meaning: place beam such that its right edge touches `start` (i.e., align from the right)
+```
+
+---
+
+### 🔁 In use:
+
+Inside this loop:
+
+```csharp
+foreach (var beam in beams)
+{
+    double newLeft = project(startLeft, beam.Width);
+    await MoveBeamTo(beam, newLeft);
+    startLeft = isLeftAligned
+        ? newLeft + beam.Width
+        : newLeft;
+}
+```
+
+You're applying that `project` function to calculate each beam’s new `Left` position, depending on alignment logic.
+
+---
+
