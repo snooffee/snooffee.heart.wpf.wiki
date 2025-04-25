@@ -259,3 +259,75 @@ So anytime `TriggerUpdate()` is called, `SaveAllBeamsToJson()` is automatically 
 
 ---
 
+# Final Refactored code (Concise Code)
+
+```csharp
+private async void AddBeamButton_Click(object sender, RoutedEventArgs e)
+{
+    try
+    {
+        if (!IsBeamSelected()) return;
+
+        BeamHelper.RemoveItems(deleteButton, addButton, lengthComboBox);
+
+        MoveBeamsToRightCompact(myTop);
+
+        await CreateAndConfigureBeamAsync();
+        BeamHelper.selectedBeam = null;
+        
+        await Task.Delay(100);
+
+        TriggerUpdate(sender, e);
+    }
+    catch (Exception ex)
+    {
+        Debug.WriteLine($"Error adding beam: {ex.Message}");
+    }
+}
+
+private async void MoveBeamsToRightCompact(double myTop, double durationSeconds = 0.3)
+{
+    var beams = GetBeamsAtTop(myTop);
+    if (beams.Count == 0) return;
+    double nextRight = BeamHelper.LengthMax * BeamHelper.Factor;
+    for (int i = beams.Count - 1; i >= 0; i--)
+    {
+        var beam = beams[i];
+        newLeft = CalculateNewLeft(beam, nextRight);
+        UpdateBeamLabelPositionOnUIThread(beam);
+        await BeamHelper.AnimateCanvasLeftAsync(beam, newLeft, durationSeconds);
+        await UpdateBeamPositionAndJson(beam);
+        nextRight = newLeft;
+    }
+}
+private List<Rectangle> GetBeamsAtTop(double myTop)
+{
+    return BeamHelper._beamCanvas.Children.OfType<Rectangle>()
+        .Where(beam => Math.Abs(Canvas.GetTop(beam) - myTop) < 0.1)
+        .OrderBy(beam => BeamHelper.GetSafeLeft(beam))
+        .ToList();
+}
+private double CalculateNewLeft(Rectangle beam, double nextRight)
+{
+    double currentRight = BeamHelper.GetSafeRight(beam);
+    return nextRight - currentRight - beam.Width;
+}
+private void UpdateBeamLabelPositionOnUIThread(Rectangle beam)
+{
+    // Ensure this runs on the UI thread
+    Application.Current.Dispatcher.Invoke(() =>
+    {
+        BeamHelper.UpdateBeamLabelPosition(beam, newLeft);
+    });
+}
+
+private async Task UpdateBeamPositionAndJson(Rectangle beam)
+{
+    ResetBeamVisualFeedback(beam);
+    await BeamItem_Reset_Delay();
+    UpdateBeamToJson?.Invoke(beam, null);
+    int beamId = BeamHelper.GetBeamIdFromName(beam?.Name);
+    UpdateBeamJson(beamId);
+}
+
+```
