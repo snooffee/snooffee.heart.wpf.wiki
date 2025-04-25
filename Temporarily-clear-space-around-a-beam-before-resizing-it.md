@@ -257,3 +257,57 @@ private async Task UpdateBeamJsonAsync(FrameworkElement beam, double? width = nu
 }
 ```
 
+---
+
+## Using project
+```csharp
+private async Task ReserveSpaceForBeamResize(List<Rectangle> beams, Rectangle targetBeam, double newWidth)
+{
+    if (targetBeam == null) return;
+
+    double canvasRight = BeamHelper.LengthMax * BeamHelper.Factor;
+    double targetLeft = BeamHelper.GetSafeLeft(targetBeam);
+
+    var leftBeams = beams.Where(b => BeamHelper.GetSafeLeft(b) < targetLeft).ToList();
+    var rightBeams = beams.Where(b => BeamHelper.GetSafeLeft(b) > targetLeft).ToList();
+
+    // Project functions
+    Func<double, double, double> leftProject = (start, width) => start;
+    Func<double, double, double> rightProject = (start, width) => start - width;
+
+    double leftBoundary = await AlignBeamsSequentially(leftBeams, 0, leftProject, isLeftAligned: true);
+    double rightBoundary = await AlignBeamsSequentially(rightBeams.OrderByDescending(BeamHelper.GetSafeLeft).ToList(), canvasRight, rightProject, isLeftAligned: false);
+
+    double centeredLeft = leftBoundary + (rightBoundary - leftBoundary - newWidth) / 2;
+    await MoveBeamTo(targetBeam, centeredLeft);
+}
+
+private async Task<double> AlignBeamsSequentially(
+    List<Rectangle> beams,
+    double startLeft,
+    Func<double, double, double> project,
+    bool isLeftAligned)
+{
+    foreach (var beam in beams)
+    {
+        double newLeft = project(startLeft, beam.Width);
+        await MoveBeamTo(beam, newLeft);
+        startLeft = isLeftAligned
+            ? newLeft + beam.Width
+            : newLeft;
+    }
+
+    return startLeft;
+}
+```
+
+### 🔍 Explanation
+
+| Element | Description |
+|--------|-------------|
+| `project` | A `Func<double, double, double>` that maps `(startLeft, beamWidth) → newLeft` |
+| Left-alignment | `project: (start, width) => start` — places beam exactly at `startLeft` and moves right |
+| Right-alignment | `project: (start, width) => start - width` — places beam before `startLeft` and moves left |
+| Logic | Still exact same layout logic as before — just abstracted projection calculation |
+
+---
