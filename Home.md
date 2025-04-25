@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-25 | [🐞🐞 File locking issue when building WPF apps](https://github.com/heartlanguage2024/heartlanguage2024/wiki/File-locking-issue-when-building-WPF-apps) |
 | 2025-04-24 | [🎯 WPF DataGrid Validation: `LengthMin` Must Be ≤ `LengthMax`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/WPF-DataGrid-Validation) |
 | 2025-04-24 | [🎯 Set IsReadOnlyProperty DataGridTextColumn](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-IsReadOnlyProperty-DataGridTextColumn) |
 | 2025-04-24 | [🎯 await vs wait](https://github.com/heartlanguage2024/heartlanguage2024/wiki/await-vs-wait) |
