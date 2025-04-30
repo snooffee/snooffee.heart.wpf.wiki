@@ -179,3 +179,89 @@ They help your program make **decisions visually**, just like how traffic lights
 
 ---
 
+# 🧠✨ **“Hide It Smartly! Conditional Text Display in WPF Using MultiBinding”**
+
+🎯 **Goal:** Learn how to show or hide a `TextBlock.Text` based on values like `LengthMin`, `LengthMax`, and a special condition like `GroupID`.
+
+---
+
+## 🛠️ Step 1: Updated `GroupIdLengthSelectorConverter`
+
+We'll enhance the converter to return an **empty string** when `GroupID == AppDbConfig.MaxBeamId`.
+
+### 🔍 BEFORE
+```csharp
+double selected = groupId == AppDbConfig.MaxBeamId ? lengthMin : lengthMax;
+```
+
+### ✅ AFTER (hide `LengthMin`)
+```csharp
+if (groupId == AppDbConfig.MaxBeamId)
+{
+    // Hide the TextBlock if LengthMin is selected
+    return string.Empty;
+}
+```
+
+### ✅ Full Updated Code
+```csharp
+public class GroupIdLengthSelectorConverter : IMultiValueConverter
+{
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (values.Length < 3) return Binding.DoNothing;
+
+        string groupId = values[0]?.ToString();
+        double lengthMin = values[1] as double? ?? 0;
+        double lengthMax = values[2] as double? ?? 0;
+
+        if (groupId == AppDbConfig.MaxBeamId)
+        {
+            // Hide if LengthMin is selected
+            return string.Empty;
+        }
+
+        double selected = lengthMax;
+
+        if (parameter is string divisorString && double.TryParse(divisorString, out double divisor) && divisor != 0)
+        {
+            return (selected / divisor).ToString("F2");
+        }
+
+        return selected.ToString("F2");
+    }
+
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) =>
+        throw new NotImplementedException();
+}
+```
+
+---
+
+## 🧩 Step 2: Use in XAML
+
+Just reuse your current MultiBinding like this:
+
+```xml
+<TextBlock Canvas.Left="600" Canvas.Top="120" Style="{StaticResource LengthTextBlockStyle}">
+    <TextBlock.Text>
+        <MultiBinding Converter="{StaticResource GroupIdLengthSelectorConverter}" ConverterParameter="1000" StringFormat="{}{0}m">
+            <Binding Path="Id" />
+            <Binding Path="LengthMin" />
+            <Binding Path="LengthMax" />
+        </MultiBinding>
+    </TextBlock.Text>
+</TextBlock>
+```
+
+🧠 Now when the `GroupID` is the `MaxBeamId`, the TextBlock text will be **empty**, hiding the value.
+
+---
+
+## 🧠 Bonus Knowledge: Want to hide the whole `TextBlock`?
+
+If you want to **collapse the whole `TextBlock`**, not just empty the text, add another converter and bind to `Visibility` too.
+
+I can show that as well if you're interested.
+
+Would you like to hide the whole `TextBlock` (not just the text)?
