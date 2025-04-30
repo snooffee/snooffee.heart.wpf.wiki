@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-30 | [🧠 XAML Binding to Conditional Visibility and Dynamic Text with Converters](https://github.com/heartlanguage2024/heartlanguage2024/wiki/XAML-Binding-to-Conditional-Visibility-and-Dynamic-Text-with-Converters) |
 | 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs (🧠event-driven programming)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
 | 2025-04-28 | [🎯 ProgressRing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/ProgressRing) |
 | 2025-04-28 | [🎯 Disable Entire Canvas to prevent user interaction during processing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Disable-Entire-Canvas-to-prevent-user-interaction-during-processing) |
