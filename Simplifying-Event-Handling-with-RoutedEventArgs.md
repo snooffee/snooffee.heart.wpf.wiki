@@ -239,3 +239,167 @@ This pattern also scales well for scenarios where other controls (like textboxes
 - **Delegate and event handlers** can be flexible and powerful when used with custom arguments.
 
 ---
+
+
+### 🧠 **Deep Dive into the `BeamUpdateEventArgs` Class**
+
+The `BeamUpdateEventArgs` class is a **custom event argument class** that allows us to encapsulate additional data alongside a `RoutedEventArgs` (the default event argument for routed events). In the context of handling UI events, this class helps us unify the way we handle various controls like buttons or rectangles triggering the same event. Let’s break down the class and its components to fully understand how and why it’s structured this way.
+
+---
+
+### 🛠 **Class Breakdown: `BeamUpdateEventArgs`**
+
+Here’s the full definition again for reference:
+
+```csharp
+public class BeamUpdateEventArgs : RoutedEventArgs
+{
+    // Property that holds the control that triggered the event (either a Button, Rectangle, etc.)
+    public object SourceControl { get; }
+    
+    // Constructor that takes a RoutedEvent and the source control
+    public BeamUpdateEventArgs(RoutedEvent routedEvent, object sourceControl)
+        : base(routedEvent)  // Pass the routed event to the base class constructor
+    {
+        SourceControl = sourceControl;  // Store the source control (Button, Rectangle, etc.)
+    }
+}
+```
+
+### 🔍 **Key Concepts Explained:**
+
+#### 1. **Inheriting from `RoutedEventArgs`**
+
+```csharp
+public class BeamUpdateEventArgs : RoutedEventArgs
+```
+
+- **`RoutedEventArgs`** is the base class for event arguments that are passed with routed events. Routed events are a type of event in WPF that can travel (or "route") up or down the visual tree. This class contains information like:
+  - **RoutedEvent**: The event that was triggered.
+  - **Handled**: Whether the event has been handled.
+  
+- **Why inherit from `RoutedEventArgs`?**
+  - Inheriting from `RoutedEventArgs` allows your custom event arguments to remain compatible with WPF's routing system.
+  - This ensures you can still work within the WPF event mechanism while adding additional custom properties (like `SourceControl`).
+
+#### 2. **The `SourceControl` Property**
+
+```csharp
+public object SourceControl { get; }
+```
+
+- **Purpose**: The `SourceControl` property stores the control that triggered the event.
+- **Why use `object` as the type?**
+  - The `SourceControl` could be any type of UI element (like `Button`, `Rectangle`, `TextBox`, etc.). Using `object` allows the property to store any type of control.
+  - This gives you flexibility in handling different control types triggering the same event.
+  
+#### 3. **Constructor**
+
+```csharp
+public BeamUpdateEventArgs(RoutedEvent routedEvent, object sourceControl)
+    : base(routedEvent)
+{
+    SourceControl = sourceControl;
+}
+```
+
+- **`RoutedEvent routedEvent`**:
+  - This parameter is passed to the base constructor (`base(routedEvent)`) of `RoutedEventArgs`. This is required to initialize the event argument with the routed event that was triggered (like `UIElement.MouseLeftButtonDownEvent`).
+  
+- **`object sourceControl`**:
+  - This parameter stores the control that triggered the event (e.g., the `Rectangle` that was clicked, or the `Button` that was pressed). This makes it easy to know **which control** triggered the event when you handle it later.
+
+---
+
+### 🔄 **How `BeamUpdateEventArgs` Works in Practice**
+
+Let’s look at how we use `BeamUpdateEventArgs` in real-world scenarios with events.
+
+#### **Raising the Event with `BeamUpdateEventArgs`**
+
+When an event is triggered, we create an instance of `BeamUpdateEventArgs` to pass additional data about the event (specifically, the control that triggered it):
+
+```csharp
+// Create custom event args for the button click
+var args = new BeamUpdateEventArgs(e.RoutedEvent, sender);
+
+// Raise the unified event
+UpdateBeamToJson?.Invoke(this, args);
+```
+
+- **`e.RoutedEvent`**: This is the routed event that triggered the action. For example, when a mouse button is clicked or when a button is pressed.
+- **`sender`**: This is the control that triggered the event. In the case of a button click, `sender` will be a `Button`. In the case of a mouse click on a rectangle, `sender` will be a `Rectangle`.
+
+By wrapping this data into a custom `BeamUpdateEventArgs`, we can pass both the event itself and the control that triggered it in a single object.
+
+#### **Handling the Event in the Listener**
+
+In the event handler, we can now check what kind of control triggered the event by accessing the `SourceControl` property:
+
+```csharp
+private void SaveCanvaToJson(object sender, BeamUpdateEventArgs e)
+{
+    // Access the control that triggered the event
+    var source = e.SourceControl;
+
+    if (source is Rectangle beam)
+    {
+        // Handle beam logic, save to JSON
+        Console.WriteLine("Beam updated: Saving beam to JSON...");
+    }
+    else if (source is Button button)
+    {
+        // Handle button click, save to JSON
+        Console.WriteLine("Button clicked: Saving canvas to JSON...");
+    }
+}
+```
+
+- The `SourceControl` property allows you to easily **determine which control** triggered the event.
+- This way, both the button and the rectangle can trigger the same event (`UpdateBeamToJson`), and you can distinguish between them using the `SourceControl`.
+
+---
+
+### 🔄 **Why is This Useful?**
+
+#### **1. Code Reusability**
+
+By creating a unified event and using `BeamUpdateEventArgs`, we can handle multiple types of controls in one place:
+
+- Instead of having separate handlers for a button click and mouse button event, we have **one unified handler**.
+- This reduces duplication and makes your code cleaner.
+
+#### **2. Flexibility**
+
+With the `SourceControl` property being of type `object`, we can pass any control to the event handler. This allows you to easily extend the system to handle other controls (like `TextBox`, `ListView`, etc.) in the future without changing the event logic.
+
+#### **3. Maintaining RoutedEvent Compatibility**
+
+By inheriting from `RoutedEventArgs`, your custom event argument class is still compatible with WPF’s routing mechanism. This means you can continue using **routed events** (up/down event routing) and still pass additional custom information (like `SourceControl`) without breaking the event system.
+
+---
+
+### 🎨 **When to Use This Approach?**
+
+This approach is great when you have:
+
+- **Multiple controls** triggering similar actions that need to be handled in the same way (e.g., updating a canvas when either a rectangle is clicked or a button is pressed).
+- A need to **extend event handling** to future controls without needing to refactor the entire event-handling mechanism.
+- Complex event data that needs to be passed along with the event, like the source control, event arguments, or other contextual information.
+
+---
+
+### 🧩 **Conclusion**
+
+The `BeamUpdateEventArgs` class is a powerful tool for **unifying event handling** in a clean and maintainable way. By encapsulating both the event and the source control in a single event argument, we create flexibility for adding new control types while keeping the code simple and consistent. 
+
+In summary:
+
+- **Custom EventArgs** allow you to encapsulate data and keep your event-handling code flexible.
+- **Inheriting from `RoutedEventArgs`** ensures compatibility with WPF's routed event system.
+- **Using `object` for the control source** gives you flexibility in handling multiple types of controls (buttons, rectangles, etc.) in the same event handler.
+
+This pattern is an excellent way to simplify and scale your event-driven logic! 🎉
+
+---
+
