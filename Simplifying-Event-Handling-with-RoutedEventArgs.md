@@ -171,31 +171,12 @@ private async Task UpdateBeamPositionAndSaveJsonAsync(Rectangle beam)
 }
 ```
 
-#### **Handling the Event** (`YourClass.cs`)
-```csharp
-private void SaveCanvaToJson(object sender, BeamUpdateEventArgs e)
-{
-    var source = e.SourceControl;
-
-    if (source is Rectangle beam)
-    {
-        // Handle beam update
-        Console.WriteLine("Beam updated: Saving beam to JSON...");
-    }
-    else if (source is Button button)
-    {
-        // Handle button click
-        Console.WriteLine("Button clicked: Saving canvas to JSON...");
-    }
-}
-```
-
 #### **Subscribing to the Event** (`ParentClass.cs`)
 ```csharp
 EnvKoukanBeamView.UpdateBeamToJson += SaveCanvaToJson;
 ```
 ```csharp
-private async void SaveCanvaToJson(object sender, RoutedEventArgs e)
+private async void SaveCanvaToJson(object sender, BeamUpdateEventArgs e)
 {
     await UpdateCanvas();
 }
