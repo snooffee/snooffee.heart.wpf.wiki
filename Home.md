@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
 | 2025-04-28 | [🎯 ProgressRing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/ProgressRing) |
 | 2025-04-28 | [🎯 Disable Entire Canvas to prevent user interaction during processing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Disable-Entire-Canvas-to-prevent-user-interaction-during-processing) |
 | 2025-04-28 | [🧠 Await Async not necessary case](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Await-Async) |
