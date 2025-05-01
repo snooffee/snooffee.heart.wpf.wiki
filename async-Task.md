@@ -88,3 +88,71 @@ This enables:
 ### ✅ TL;DR:
 You're **wrapping an async method** inside an event handler using an `async` lambda, so you can `await` it properly and preserve order.
 
+---
+
+# 🔍 Why multiple `CreateUIElements(...)` get fired on rapid right-clicking
+
+The real issue is that **multiple `Beam_MouseRightButtonDown` calls** are running **concurrently**, because:
+
+- Event handlers (even `async` ones) don't **automatically queue or lock** themselves.
+- So when a user right-clicks repeatedly very fast, your `Beam_MouseRightButtonDown` starts multiple overlapping executions.
+- `await RemovePreviousUIElements()` may still be running in one invocation, while the next invocation is already calling `CreateUIElements(...)`.
+
+---
+
+### ✅ How to Fix It
+
+Use a **semaphore** or a **flag** to make sure that only **one instance** of the method runs at a time.
+
+#### Option 1: Use a flag (simpler, but not thread-safe for multi-threaded context)
+```csharp
+private bool _isRightClickHandling = false;
+
+private async Task Beam_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+{
+    if (_isRightClickHandling) return;
+    _isRightClickHandling = true;
+
+    try
+    {
+        await RemovePreviousUIElements();
+
+        Point mousePosition = e.GetPosition(beamCanvas);
+        await CreateUIElements(mousePosition);
+    }
+    finally
+    {
+        _isRightClickHandling = false;
+    }
+}
+```
+
+#### Option 2: Use `SemaphoreSlim` (recommended for thread safety)
+```csharp
+private readonly SemaphoreSlim _clickLock = new SemaphoreSlim(1, 1);
+
+private async Task Beam_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+{
+    await _clickLock.WaitAsync();
+
+    try
+    {
+        await RemovePreviousUIElements();
+
+        Point mousePosition = e.GetPosition(beamCanvas);
+        await CreateUIElements(mousePosition);
+    }
+    finally
+    {
+        _clickLock.Release();
+    }
+}
+```
+
+---
+
+### 💡 Summary
+
+- You don't need to `await` `GetPosition(...)` — it's instant and not async.
+- But you **must prevent reentrancy** — multiple fast clicks run your handler in parallel.
+- Use a **flag or `SemaphoreSlim`** to serialize access and ensure only one instance runs at a time.
