@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-02 | [🧠 extract the label text (Regular Expression)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Extract-text-Regular-Expression) |
 | 2025-05-02 | [🧠 async Task (Dispatcher.Yield)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task-Dispatcher.Yield) |
 | 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
 | 2025-05-01 | [🧠 async Task](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task) |
