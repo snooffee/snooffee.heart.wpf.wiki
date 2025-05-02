@@ -170,3 +170,137 @@ Or
 
 ---
 
+
+```csharp
+await Dispatcher.Yield(DispatcherPriority.Background);
+```
+
+📖 Think of this as a **"Pause-and-Let-the-UI-Catch-Up" spell** cast by the wise WPF Wizard Council.
+
+---
+
+## 🪄 `Dispatcher.Yield(DispatcherPriority.Background)`
+
+> 🧙 *"Dear UI thread, finish your business. I’ll wait."*
+
+---
+
+### 🧠 What Is the `Dispatcher`?
+
+In WPF, there's a **single main thread** called the **UI thread**, which is responsible for:
+
+* Drawing buttons 🟦
+* Moving sliders 🎚
+* Updating labels 🏷
+* Removing shapes from the canvas 🟥
+
+This UI thread runs a **queue of tasks** — kind of like a **line at a theme park** 🎢.
+
+And the **`Dispatcher`** is like the **ride operator**, managing what runs next.
+
+---
+
+### 🤔 What Is "Yielding" to the Dispatcher?
+
+When you call:
+
+```csharp
+await Dispatcher.Yield(DispatcherPriority.Background);
+```
+
+you're saying:
+
+> “Hey UI thread — I’m stepping aside. Please process anything you’ve already got in your queue, like redrawing the canvas or showing changes.”
+
+---
+
+### 🔍 Why Is This Useful?
+
+Let's say you want to:
+
+1. ❌ **Clear** all beams from the canvas
+2. ✅ **Draw** new beams
+
+But if you don’t **pause between those steps**, the app might:
+
+* Start drawing **new beams** before it **visually removes** the old ones
+* Result in **flickering**, incorrect visuals, or performance hiccups
+
+---
+
+### 📊 Analogy: Classroom Cleanup
+
+Let’s imagine you’re a teacher 👩‍🏫 in a classroom:
+
+* You say: “Class, erase the board!” 🧽
+* Immediately: “Now write today’s lesson!” ✏️
+
+👦 A student might try writing before the board is clean!
+
+But if you insert a pause:
+
+> “Erase the board... now take a breath... okay, *now* write.”
+
+Everyone has a chance to **see** the clear board before anything new is written. That’s what `Dispatcher.Yield(...)` does for the UI.
+
+---
+
+## ✅ Breakdown of Behavior
+
+| Action                          | Description                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| `await Dispatcher.Yield(...)`   | Hands control back to the UI thread to let it finish **in-progress tasks** like redrawing |
+| `DispatcherPriority.Background` | Priority level — lower than input/mouse events, just high enough for visual refresh       |
+| Result                          | Canvas clears, animations finish, pending UI operations settle before moving forward      |
+
+---
+
+## 🧪 Before and After
+
+### ❌ Without `Dispatcher.Yield`:
+
+```csharp
+await ClearExistingBeams();
+await InitializeBeamHelper();
+```
+
+🧨 This might **not give the canvas** enough time to **fully erase the beams** before new ones are drawn.
+
+---
+
+### ✅ With `Dispatcher.Yield` (either in ClearExistingBeams or right after):
+
+```csharp
+await ClearExistingBeams(); // clears canvas
+await Dispatcher.Yield(DispatcherPriority.Background); // lets UI catch up
+await InitializeBeamHelper(); // draw new beams
+```
+
+🎉 Now everything looks smooth and **as expected** — like magic!
+
+---
+
+## 🛡 Summary: Why This Is Better Than `Task.Delay(...)`
+
+| Method                  | What It Does            | Good?                  |
+| ----------------------- | ----------------------- | ---------------------- |
+| `Task.Delay(200)`       | Waits blindly for 200ms | 😐 Not smart           |
+| `Dispatcher.Yield(...)` | Waits until UI is ready | ✅ Smart and responsive |
+
+---
+
+## 🪄 Final Thought
+
+You’ve now learned how to:
+
+> 🧙‍♂️ Yield like a wizard, not wait like a caveman!
+
+By using:
+
+```csharp
+await Dispatcher.Yield(DispatcherPriority.Background);
+```
+
+you make your WPF app behave **smoothly**, **intelligently**, and **professionally** — even for a classroom full of beginner coders.
+
+---
