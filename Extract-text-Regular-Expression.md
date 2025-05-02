@@ -142,3 +142,58 @@ if (string.IsNullOrEmpty(labelText))
 ```
 
 ---
+
+## Final code
+```csharp
+private async Task CreateAndConfigureBeamAsync()
+{
+    var (availableWidth, gap, factor, selectedItemWidth, myTop) = CalculateBeamLayoutParameters(0);
+    var newWidth = gap * factor;
+    if (BeamHelper.selectedBeam.Width < newWidth) newWidth = BeamHelper.selectedBeam.Width;
+
+    var leftPosition = BeamHelper.LengthMax * factor - newWidth;
+
+    // Match all characters until the first digit (including spaces)
+    string _label = BeamHelper.Label;
+    // Match kanji (or non-numeric characters) and capture everything up to the first number or 'm'
+    string labelText;
+    if (char.IsDigit(_label[0])) // Check if the first character is a number
+    {
+        // Regex for when the first character is a number (captures number followed by kanji)
+        labelText = Regex.Match(_label, @"(\d*\.?\d+[\u4e00-\u9fff]+)").Value.Trim();
+    }
+    else
+    {
+        // Regex for when the first character is kanji (captures kanji followed by number)
+        labelText = Regex.Match(_label, @"([^\d]+(?:\d*[\u4e00-\u9fff]+)*)").Value.Trim();
+    }
+
+    // Check if the result is not empty, otherwise, handle as needed
+    if (string.IsNullOrEmpty(labelText))
+    {
+        labelText = _label; // If nothing is found, just return the full label
+    }
+
+    double gapInMeters = gap / 1000.0;
+    if (gap > selectedItemWidth)
+    {
+        gapInMeters = selectedItemWidth / 1000.0;
+    }
+    string format = gapInMeters % 1 == 0 ? "F0" : "F2";
+    string label = string.Format("{0} {1} m", labelText, gapInMeters.ToString(format));
+
+    await BeamHelper.CreateBeamAsync(
+        id: BeamHelper.TargetBeamID,
+        leftPosition: leftPosition,
+        topPosition: BeamHelper.topPosition,
+        width: newWidth,
+        height: 20,
+        factor: BeamHelper.Factor,
+        label: label,
+        deleteable: 1,
+        insertToJson: true
+    );
+
+    BeamHelper.newBeam.Name = $"PotatoBeam_{BeamHelper.TargetBeamID}";
+}
+```
