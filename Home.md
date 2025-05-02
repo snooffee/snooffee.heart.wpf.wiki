@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
 | 2025-05-01 | [🧠 async Task](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task) |
 | 2025-04-30 | [🧠 XAML Binding to Conditional Visibility and Dynamic Text with Converters](https://github.com/heartlanguage2024/heartlanguage2024/wiki/XAML-Binding-to-Conditional-Visibility-and-Dynamic-Text-with-Converters) |
 | 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs (🧠event-driven programming)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
