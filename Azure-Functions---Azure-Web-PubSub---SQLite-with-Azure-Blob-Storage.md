@@ -1,4 +1,20 @@
+##### menu
+| Feature / Design Choice | [Azure Functions Tutorial](#azure-functions-tutorial) | [ASP.NET Core Tutorial](#asp-net-core-tutorial)  |
+| ----------------------- | ----------------------------------- | ---------------------------------- |
+| **Style**               | Serverless / Event-driven           | Traditional Server-hosted          |
+| **Startup Command**     | `func start`                        | `dotnet run`                       |
+| **Platform**            | Azure Functions Core Tools          | ASP.NET Core Web                   |
+| **PubSub Tech**         | Azure Functions + SignalR binding   | ASP.NET Core SignalR               |
+| **WPF Integration**     | HTTP + SignalR                      | SignalR                            |
+| **File Storage**        | Manual disk write in Azure Function | Manual disk write in Hub           |
+| **Database**            | SQLite via Function                 | SQLite via SignalR Hub             |
+| **Cloud Readiness**     | Closer to Azure deployment          | Needs more adaptation for Azure    |
+| **Use Case**            | Emulate Azure architecture          | Emulate custom server with SignalR |
+
 # 🍓Tutorial 1: Azure Functions func start
+
+##### azure-functions-tutorial
+[menu](#menu) 
 
 ## ✅ Overview of Local Architecture Simulation
 
@@ -226,6 +242,9 @@ MyAzureFunction/
 ---
 
 # 🍓Tutorial 2: ASP.NET Core dotnet run
+
+##### asp-net-core-tutorial
+[menu](#menu) 
 
 - Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
 
