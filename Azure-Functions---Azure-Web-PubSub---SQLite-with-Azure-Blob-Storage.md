@@ -1,3 +1,5 @@
+# 🍓Tutorial 1: Azure Functions func start
+
 ## ✅ Overview of Local Architecture Simulation
 
 | Component       | Technology                                          | Local Equivalent               |
@@ -223,7 +225,7 @@ MyAzureFunction/
 
 ---
 
-# 🍓Working Example Setting:
+# 🍓Tutorial 2: ASP.NET Core dotnet run
 
 - Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
 
