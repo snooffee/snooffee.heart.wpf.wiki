@@ -215,12 +215,6 @@ MyAzureFunction/
 └── data.db                // Local SQLite file
 ```
 
----
-
-# Working Example Setting:
-
-- Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
-
 ## 🔜 Next Steps (when moving to cloud)
 
 * Swap local SQLite with **Azure SQL** or **Cosmos DB** if scaling is needed.
@@ -228,6 +222,10 @@ MyAzureFunction/
 * Switch SignalR local with **Azure Web PubSub** via connection string.
 
 ---
+
+# 🍓Working Example Setting:
+
+- Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
 
 ### ✅ Architecture Overview
 
