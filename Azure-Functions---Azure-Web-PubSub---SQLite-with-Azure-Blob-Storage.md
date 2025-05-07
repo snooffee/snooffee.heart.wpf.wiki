@@ -217,6 +217,10 @@ MyAzureFunction/
 
 ---
 
+# Working Example Setting:
+
+- Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
+
 ## 🔜 Next Steps (when moving to cloud)
 
 * Swap local SQLite with **Azure SQL** or **Cosmos DB** if scaling is needed.
