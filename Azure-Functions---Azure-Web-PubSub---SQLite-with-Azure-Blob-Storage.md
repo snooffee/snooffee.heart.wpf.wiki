@@ -11,9 +11,9 @@
 | **Cloud Readiness**     | Closer to Azure deployment          | Needs more adaptation for Azure    |
 | **Use Case**            | Emulate Azure architecture          | Emulate custom server with SignalR |
 
+##### azure-functions-tutorial
 # 🍓Tutorial 1: Azure Functions func start
 
-##### azure-functions-tutorial
 [menu](#menu) 
 
 ## ✅ Overview of Local Architecture Simulation
@@ -241,9 +241,8 @@ MyAzureFunction/
 
 ---
 
-# 🍓Tutorial 2: ASP.NET Core dotnet run
-
 ##### asp-net-core-tutorial
+# 🍓Tutorial 2: ASP.NET Core dotnet run
 [menu](#menu) 
 
 - Detailed step-by-step tutorial that helps you build the following architecture locally, without Azure
