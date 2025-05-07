@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-07 | [🧠 Force cell edit to commit before calling method (DataGrid)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Force-cell-edit-to-commit-before-calling-method) |
 | 2025-05-02 | [🧠 Extract the label text (Regular Expression)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Extract-text-Regular-Expression) |
 | 2025-05-02 | [🧠 async Task (Dispatcher.Yield)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task-Dispatcher.Yield) |
 | 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
