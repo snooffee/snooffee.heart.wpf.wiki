@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-08 | [🎯 Create the FwCadServer ASP.NET Core Web API project with EF Core and SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-FwCadServer-ASP.NET-Core-Web-API-project-with-EF-Core-and-SignalR) |
 | 2025-05-08 | [🧠 Saving JSON data into SQLite database (custom reflection-based method)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Saving-JSON-data-into-SQLite-database-custom-reflection-based-method) |
 | 2025-05-07 | [🧠 Azure Functions + Azure Web PubSub + SQLite with Azure Blob Storage (Local Architecture Simulation)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Azure-Functions-+-Azure-Web-PubSub-+-SQLite-with-Azure-Blob-Storage) |
 | 2025-05-07 | [🧠 Force cell edit to commit before calling method (DataGrid)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Force-cell-edit-to-commit-before-calling-method) |
