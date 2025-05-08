@@ -176,3 +176,82 @@ Make sure the file path provided to the `SendJsonDataToServer` method points to 
 You can handle potential errors such as file read issues, connection failures, and JSON deserialization errors by adding more `try-catch` blocks and user-friendly messages.
 
 ---
+
+## **Efficient Add/Update (upsert) logic** inside the `SaveEnvKoukanData` method of **SignalR Hub**:
+
+* 🔁 If an ID from the JSON exists in the DB, update the record.
+* ➕ If it doesn't exist, insert it.
+
+## ✅ Updated Hub Method with Upsert Logic
+
+```csharp
+public async Task SaveEnvKoukanData(string jsonData)
+{
+    var envKoukanList = JsonConvert.DeserializeObject<List<EnvKoukanModel>>(jsonData);
+
+    if (envKoukanList == null || envKoukanList.Count == 0)
+        return;
+
+    var idsToCheck = envKoukanList
+        .Select(x => x.Id)
+        .Where(id => id != 0)  // Assuming ID is a long and 0 means "not set"
+        .ToHashSet();
+
+    // Load all existing records with matching IDs in one query
+    var existingEntities = await _context.EnvKoukanModels
+        .Where(e => idsToCheck.Contains(e.Id))
+        .ToDictionaryAsync(e => e.Id);
+
+    foreach (var item in envKoukanList)
+    {
+        if (item.Id != 0 && existingEntities.TryGetValue(item.Id, out var existingItem))
+        {
+            // Update existing record
+            _context.Entry(existingItem).CurrentValues.SetValues(item);
+        }
+        else
+        {
+            // Insert new record
+            _context.EnvKoukanModels.Add(item);
+        }
+    }
+
+    await _context.SaveChangesAsync();
+
+    // Notify all connected clients (optional)
+    await Clients.All.SendAsync("DataSaved", "Data has been saved or updated in the database.");
+}
+```
+
+---
+
+## 🔒 Optional Improvement: Add a Lock for Thread-Safety
+
+If this method might be called concurrently by multiple users:
+
+```csharp
+private static readonly SemaphoreSlim _saveLock = new(1, 1);
+
+public async Task SaveEnvKoukanData(string jsonData)
+{
+    await _saveLock.WaitAsync();
+    try
+    {
+        // (Place the same logic here)
+    }
+    finally
+    {
+        _saveLock.Release();
+    }
+}
+```
+
+---
+
+## Summary
+
+✅ This version:
+
+* Efficiently performs **bulk upserts**
+* Avoids multiple DB roundtrips
+* Keeps your SignalR hub performant and clean
