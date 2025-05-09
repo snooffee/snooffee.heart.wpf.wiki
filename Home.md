@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-09 | [🐞🐞 Fixing JSON Number-to-String Conversion Errors in ASP.NET Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Fixing-JSON-Number-to-String-Conversion-Errors-in-ASP.NET-Core) |
 | 2025-05-09 | [🎯 Setup Generic CRUD operations](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Setup-Generic-CRUD-operations) |
 | 2025-05-08 | [🎯 Save JSON data into database using SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Save-JSON-data-into-database-using-SignalR) |
 | 2025-05-08 | [🎯 Create the FwCadServer ASP.NET Core Web API project with EF Core and SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-FwCadServer-ASP.NET-Core-Web-API-project-with-EF-Core-and-SignalR) |
