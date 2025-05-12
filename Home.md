@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-12 | [🐞🐞 Sending Images with SignalR: How to Upload and Store Image Data as Byte Arrays in SQLite Using EF Core (with Size Limit Fix!)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Upload-and-Store-Image-Data-as-Byte-Arrays-in-SQLite-Using-EF-Core) |
 | 2025-05-09 | [🐞🐞 Fixing JSON Number-to-String Conversion Errors in ASP.NET Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Fixing-JSON-Number-to-String-Conversion-Errors-in-ASP.NET-Core) |
 | 2025-05-09 | [🎯 Setup Generic CRUD operations](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Setup-Generic-CRUD-operations) |
 | 2025-05-08 | [🎯 Save JSON data into database using SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Save-JSON-data-into-database-using-SignalR) |
