@@ -174,3 +174,67 @@ File.WriteAllBytes("output.jpg", record.ImageData); // 🖨️ Save to file
 Use `Console.WriteLine(data.Count)` **before sending** and **after deserializing** to confirm nothing is silently failing.
 
 ---
+
+# ✅ Best Practice: Use `byte[]` in your C# model
+
+Even though your **database column is `BLOB`**, your **C# property must be `byte[]`**, **not** a custom `Blob` class.
+
+### ✔ Why?
+
+EF Core maps database `BLOB` types to `byte[]`, not to a `Blob` class. The `Blob` name is confusing — it's a **SQL type**, not a .NET type.
+
+---
+
+### ✅ Fix: Change your model
+
+```csharp
+// ❌ WRONG
+// public Blob KoukanSingle { get; set; }
+
+// ✅ CORRECT
+public byte[] KoukanSingle { get; set; }
+```
+
+---
+
+## ✅ Bonus: Deserialize from JSON (if needed)
+
+If you're receiving base64 in JSON (which is default for `byte[]`), you're good to go.
+
+```json
+{
+  "KoukanSingle": "AAECAwQFBgcICQoLDA=="
+}
+```
+
+In SignalR or API, .NET will deserialize/serialize it automatically.
+
+---
+
+## ✅ EF Core Mapping (No extra config needed)
+
+EF Core will automatically map `byte[]` to `BLOB`:
+
+```csharp
+modelBuilder.Entity<EnvKoukannokumiawaseModel>()
+    .Property(e => e.KoukanSingle)
+    .HasColumnType("BLOB");
+```
+
+If you want to be explicit.
+
+---
+
+## 🔁 What if you really want to keep using `Blob` class?
+
+Then you must write:
+
+* A **custom `ValueConverter`** for EF Core, and
+* A **custom `JsonConverter`** for serialization
+
+Let me know if you want that route, but the best practice is:
+
+> 🔥 Use `byte[]` for all BLOB columns in your C# model. It’s the officially supported type.
+
+---
+
