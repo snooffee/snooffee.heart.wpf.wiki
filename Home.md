@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-05-14 | [🐞Safely Access ItemsSource After Data Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/2025-05-14 Safely-Access-ItemsSource-After-Data-Binding) |
+| 2025-05-14 | [🐞Safely Access ItemsSource After Data Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/2025-05-14-Safely-Access-ItemsSource-After-Data-Binding) |
 | 2025-05-13 | [🎯 Canvas static elements defined in XAML get removed Solution](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Canvas-static-elements-defined-in-XAML-get-removed-Solution) |
 | 2025-05-12 | [🐞 Upload and Store Image Data as Byte Arrays in SQLite Using EF Core (with Size Limit Fix!)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Upload-and-Store-Image-Data-as-Byte-Arrays-in-SQLite-Using-EF-Core) |
 | 2025-05-09 | [🐞 Fixing JSON Number-to-String Conversion Errors in ASP.NET Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Fixing-JSON-Number-to-String-Conversion-Errors-in-ASP.NET-Core) |
