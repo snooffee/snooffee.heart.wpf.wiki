@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-14 | [🐞 DataGrid RowHeight Reset Back Issue](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-DataGrid-RowHeight-Reset-Back-Issue) |
 | 2025-05-14 | [🧠 MVVM Properties GET SET](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-MVVM-Properties-GET-SET) |
 | 2025-05-14 | [🐞 Safely Access ItemsSource After Data Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-Safely-Access-ItemsSource-After-Data-Binding) |
 | 2025-05-13 | [🎯 Canvas static elements defined in XAML get removed Solution](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Canvas-static-elements-defined-in-XAML-get-removed-Solution) |
