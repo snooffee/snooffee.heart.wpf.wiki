@@ -71,6 +71,41 @@ public static class DatabaseHelper
         await command.ExecuteNonQueryAsync();
     }
 
+    public static async Task<List<T>> LoadAllAsync<T>(string dbPath, string tableName) where T : class, new()
+    {
+        var list = new List<T>();
+
+        using var connection = new SQLiteConnection($"Data Source={dbPath}");
+        await connection.OpenAsync();
+
+        string query = $"SELECT * FROM {tableName};";
+        using var command = new SQLiteCommand(query, connection);
+        using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            var obj = new T();
+            foreach (var prop in typeof(T).GetProperties())
+            {
+                if (!reader.HasColumn(prop.Name) || reader[prop.Name] is DBNull) continue;
+                prop.SetValue(obj, Convert.ChangeType(reader[prop.Name], prop.PropertyType));
+            }
+            list.Add(obj);
+        }
+
+        return list;
+    }
+
+    public static bool HasColumn(this DbDataReader reader, string columnName)
+    {
+        for (int i = 0; i < reader.FieldCount; i++)
+        {
+            if (reader.GetName(i).Equals(columnName, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
+
     public static async Task<bool> TableExistsAsync(string dbPath, string tableName)
     {
        using var connection = new SQLiteConnection($"Data Source={dbPath}");
@@ -189,7 +224,8 @@ private async Task<List<T>> LoadDataFromDatabaseToTempDb<T>(Expression<Func<T, b
 
         if (tableExists)
         {
-            return null; // Already exists, skip
+            var tempData = await DbHelper.LoadAllAsync<T>(tempDbPath, tableName);
+            return tempData;
         }
 
         // Step 3: Load from main DB
