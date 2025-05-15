@@ -71,6 +71,18 @@ public static class DatabaseHelper
         await command.ExecuteNonQueryAsync();
     }
 
+    public static async Task<bool> TableExistsAsync(string dbPath, string tableName)
+    {
+       using var connection = new SQLiteConnection($"Data Source={dbPath}");
+       await connection.OpenAsync();
+
+       string sql = "SELECT name FROM sqlite_master WHERE type='table' AND name=@tableName;";
+       using var command = new SQLiteCommand(sql, connection);
+       command.Parameters.AddWithValue("@tableName", tableName);
+       var result = await command.ExecuteScalarAsync();
+       return result != null && result != DBNull.Value;
+   }
+
     // 🧠 Map .NET types to SQLite types
     private static string GetSQLiteType(Type type)
     {
@@ -88,6 +100,52 @@ public static class DatabaseHelper
     }
 }
 ```
+
+### 🔍 What is `sqlite_master` in SQLite?
+
+In **SQLite**, `sqlite_master` is a **system table** that stores the **metadata** (schema information) for your database. It contains a list of **all objects** (such as tables, indexes, views, and triggers) defined in your SQLite database.
+
+---
+
+### 🧱 Structure of `sqlite_master`
+
+The `sqlite_master` table has the following columns:
+
+| Column     | Description                                                                     |
+| ---------- | ------------------------------------------------------------------------------- |
+| `type`     | The type of database object (e.g., `'table'`, `'index'`, `'view'`, `'trigger'`) |
+| `name`     | The name of the object (e.g., table name)                                       |
+| `tbl_name` | The name of the table the object is associated with                             |
+| `rootpage` | The page number of the root page for tables and indexes                         |
+| `sql`      | The SQL statement that created the object                                       |
+
+---
+
+### 🔎 The Query You're Using
+
+```sql
+SELECT name FROM sqlite_master WHERE type='table' AND name=@tableName;
+```
+
+🧠 This means:
+
+* 🔍 Look inside the system metadata table `sqlite_master`
+* 🎯 Filter for rows where:
+
+  * The object `type` is `'table'`
+  * The object's name matches the table you're looking for (`@tableName`)
+
+---
+
+### ✅ Why This Works
+
+It tells you **whether a table with that name already exists** in the database.
+
+If such a row is found, it means the table **exists** → so you can **skip creation and insertion**.
+
+
+
+
 
 ---
 
@@ -122,17 +180,25 @@ private async Task<List<T>> LoadDataFromDatabaseToTempDb<T>(Expression<Func<T, b
 {
     try
     {
-        // Step 1: Load from main DB
-        var data = await LoadDataFromDatabaseAsync(whereCondition, TitleText, "Spec");
-
-        // Step 2: Create temp DB file
+        // Step 1: Create temp DB file
         string tempDbPath = Path.Combine(tempFolderPath, "TempModels.db");
         string tableName = DbHelper.GetTableNameFromDbSet<T>();
 
-        // Step 3: Create table if not exists
+        // Step 2: Check for existing Table
+        bool tableExists = await DbHelper.TableExistsAsync(tempDbPath, tableName);
+
+        if (tableExists)
+        {
+            return null; // Already exists, skip
+        }
+
+        // Step 3: Load from main DB
+        var data = await LoadDataFromDatabaseAsync(whereCondition, TitleText, "Spec");
+
+        // Step 4: Create table if not exists
         await DatabaseHelper.CreateTableIfNotExistsAsync<T>(tempDbPath, tableName);
 
-        // Step 4: Insert records
+        // Step 5: Insert records
         foreach (var item in data)
         {
             await DatabaseHelper.InsertAsync(item, tableName, tempDbPath);
