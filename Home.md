@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-16 | [🧠 Entity Framework Core (EF Core) vs SQL query ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Entity-Framework-Core-vs-SQL-query) |
 | 2025-05-15 | [🧠 Create Temporary SqliteDB Table ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250515-Create-Temporary-SqliteDB-Table) |
 | 2025-05-15 | [🧠 Auto Create the database at runtime (update-database)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250515-Auto-Create-the-database-at-runtime) |
 | 2025-05-14 | [🐞 DataGrid RowHeight Reset Back Issue](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-DataGrid-RowHeight-Reset-Back-Issue) |
