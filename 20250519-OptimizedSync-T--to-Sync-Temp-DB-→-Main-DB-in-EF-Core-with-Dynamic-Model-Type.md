@@ -333,6 +333,62 @@ private static HashSet<string> GetExistingTableNames(DbContext db)
 📦 Returns all existing table names in a SQLite DB as a `HashSet<string>`.
 🔍 Used to check if syncing should occur.
 
+
+```csharp
+public static void SyncExistingModelsOnly()
+{
+    using var mainDb = new AppDbContext();
+    using var tempDb = new TempDbContext();
+    var method = typeof(DbHelper).GetMethod(nameof(DbHelper.OptimizedSync));
+
+    if (method == null)
+        throw new InvalidOperationException("Could not find OptimizedSync method.");
+
+    var modelTypes = typeof(AppDbContext)
+        .GetProperties()
+        .Where(p => p.PropertyType.IsGenericType &&
+                    p.PropertyType.GetGenericTypeDefinition() == typeof(DbSet<>))
+        .Select(p => p.PropertyType.GetGenericArguments()[0])
+        .ToList();
+
+    var tableNames = GetExistingTableNames(tempDb);
+
+    foreach (var modelType in modelTypes)
+    {
+        var tableName = GetTableName(modelType);
+        if (!tableNames.Contains(tableName, StringComparer.OrdinalIgnoreCase))
+            continue; // Skip if table doesn't exist in Temp DB
+
+        var genericMethod = method.MakeGenericMethod(modelType);
+        genericMethod.Invoke(null, new object[] { mainDb, tempDb });
+    }
+}
+private static string GetTableName(Type entityType)
+{
+    var entity = new AppDbContext().Model.FindEntityType(entityType);
+    return entity?.GetTableName() ?? entityType.Name;
+}
+
+private static HashSet<string> GetExistingTableNames(DbContext db)
+{
+    var connection = db.Database.GetDbConnection();
+    connection.Open();
+
+    var command = connection.CreateCommand();
+    command.CommandText = "SELECT name FROM sqlite_master WHERE type = 'table';";
+
+    var tableNames = new HashSet<string>();
+    using var reader = command.ExecuteReader();
+    while (reader.Read())
+    {
+        tableNames.Add(reader.GetString(0));
+    }
+
+    return tableNames;
+}
+```
+
+
 ---
 
 ## 4️⃣ `SyncAllModels()`
