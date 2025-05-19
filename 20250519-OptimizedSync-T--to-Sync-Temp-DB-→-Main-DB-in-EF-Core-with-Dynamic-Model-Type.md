@@ -222,3 +222,191 @@ If you'd like, I can help you write a **full sample project** or **demo app** us
 | 5    | Dispose DbContext & watch large data performance | Avoid leaks & delays                  |
 
 ---
+
+# Usage of OptimizedSync with several conditions
+
+| 🔧 Purpose                           | 📝 Description                                          |
+| ------------------------------------ | ------------------------------------------------------- |
+| 🔁 Sync tables between two databases | `AppDbContext` (main) and `TempDbContext` (temp SQLite) |
+| 🧠 Smart syncing                     | Sync only tables that actually exist in temp            |
+| ♻️ Reusable and DRY                  | Dynamic use of `GenericMethod.Invoke`                   |
+
+---
+
+## 1️⃣ `SyncExistingModelsOnly()`
+
+### 🔍 Purpose: Sync only models that exist in **both** main and temp DB.
+
+### 📦 Full Method Breakdown:
+
+```csharp
+public static void SyncExistingModelsOnly()
+{
+    using var mainDb = new AppDbContext();
+    using var tempDb = new TempDbContext();
+
+    var method = typeof(DbHelper).GetMethod(nameof(DbHelper.OptimizedSync));
+```
+
+🛠️ Dynamically get the `OptimizedSync<T>()` method from the class.
+
+---
+
+```csharp
+    var modelTypes = typeof(AppDbContext)
+        .GetProperties()
+        .Where(p => p.PropertyType.IsGenericType &&
+                    p.PropertyType.GetGenericTypeDefinition() == typeof(DbSet<>))
+        .Select(p => p.PropertyType.GetGenericArguments()[0])
+        .ToList();
+```
+
+🔍 This gets **all `DbSet<T>` types** from your `AppDbContext`.
+✅ It extracts just the `T` part from `DbSet<T>`.
+
+---
+
+```csharp
+    var tableNames = GetExistingTableNames(tempDb);
+```
+
+🗂️ This gives you the **real table names** currently available in the temp SQLite database.
+
+---
+
+```csharp
+    foreach (var modelType in modelTypes)
+    {
+        var tableName = GetTableName(modelType);
+        if (!tableNames.Contains(tableName, StringComparer.OrdinalIgnoreCase))
+            continue; // Skip if not in temp DB
+
+        var genericMethod = method.MakeGenericMethod(modelType);
+        genericMethod.Invoke(null, new object[] { mainDb, tempDb });
+    }
+}
+```
+
+🧠 For each model:
+
+* ✅ Check if its table exists in `tempDb`.
+* ✅ If yes: sync using generic `OptimizedSync<T>()`.
+
+---
+
+## 2️⃣ `GetTableName(Type entityType)`
+
+```csharp
+private static string GetTableName(Type entityType)
+{
+    var entity = new AppDbContext().Model.FindEntityType(entityType);
+    return entity?.GetTableName() ?? entityType.Name;
+}
+```
+
+🔍 Uses EF Core metadata to find the actual table name (handles `[Table("Name")]` attributes too).
+
+---
+
+## 3️⃣ `GetExistingTableNames(DbContext db)`
+
+```csharp
+private static HashSet<string> GetExistingTableNames(DbContext db)
+{
+    var connection = db.Database.GetDbConnection();
+    connection.Open();
+
+    var command = connection.CreateCommand();
+    command.CommandText = "SELECT name FROM sqlite_master WHERE type = 'table';";
+
+    var tableNames = new HashSet<string>();
+    using var reader = command.ExecuteReader();
+    while (reader.Read())
+    {
+        tableNames.Add(reader.GetString(0));
+    }
+
+    return tableNames;
+}
+```
+
+📦 Returns all existing table names in a SQLite DB as a `HashSet<string>`.
+🔍 Used to check if syncing should occur.
+
+---
+
+## 4️⃣ `SyncAllModels()`
+
+```csharp
+public static void SyncAllModels()
+{
+    using var mainDb = new AppDbContext();
+    using var tempDb = new TempDbContext();
+
+    var method = typeof(DbHelper).GetMethod(nameof(DbHelper.OptimizedSync));
+```
+
+📍 This variation **syncs everything in `TempDbContext`**, assuming all tables exist in both DBs.
+
+---
+
+```csharp
+    var modelTypes = typeof(TempDbContext)
+        .GetProperties()
+        .Where(p => p.PropertyType.IsGenericType &&
+                    p.PropertyType.GetGenericTypeDefinition() == typeof(DbSet<>))
+        .Select(p => p.PropertyType.GetGenericArguments()[0]) // Get the T in DbSet<T>
+        .ToList();
+```
+
+🧠 Gets all `DbSet<T>` types **from TempDbContext** instead of `AppDbContext`.
+
+---
+
+## 5️⃣ `SyncModels(params Type[] modelTypes)`
+
+```csharp
+public static void SyncModels(params Type[] modelTypes)
+{
+    using var mainDb = new AppDbContext();
+    using var tempDb = new TempDbContext();
+
+    var method = typeof(DbHelper).GetMethod(nameof(DbHelper.OptimizedSync));
+
+    foreach (var modelType in modelTypes)
+    {
+        var genericMethod = method.MakeGenericMethod(modelType);
+        genericMethod.Invoke(null, new object[] { mainDb, tempDb });
+    }
+}
+```
+
+🧠 Accepts a manual list of model types:
+
+```csharp
+SyncModels(typeof(User), typeof(Project), typeof(Task));
+```
+
+---
+
+## 📊 Comparison Table
+
+| Method                     | Syncs...                                 | Checks if Table Exists? | Uses Reflection? | Usage                           |
+| -------------------------- | ---------------------------------------- | ----------------------- | ---------------- | ------------------------------- |
+| `SyncExistingModelsOnly()` | All `DbSet<T>` from `AppDbContext`       | ✅ Yes                   | ✅ Yes            | Best for runtime-safe syncing   |
+| `SyncAllModels()`          | All `DbSet<T>` from `TempDbContext`      | ❌ No                    | ✅ Yes            | Best for full temp-to-main sync |
+| `SyncModels(params)`       | Only the explicitly provided model types | ❌ No                    | ✅ Yes            | Best for custom/manual sync     |
+
+---
+
+## ✅ Best Practices & Tips
+
+💡 **Put all sync helpers in a single static class**: `DbHelper.cs`.
+
+💡 Use `SyncExistingModelsOnly()` in most production scenarios — it's safe against missing tables.
+
+💡 Consider wrapping `Invoke()` in a `try-catch` to log sync failures per model.
+
+💡 You can even **extend with attributes**, e.g., `[Syncable]`, and filter models accordingly.
+
+---
