@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-19 | [🧠 SQLite + EF Core Temp DB Handling (prevent file lock) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250519-SQLite-+-EF-Core-Temp-DB-Handling) |
 | 2025-05-16 | [🧠 EF Core Update with Values and Conditions ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-EF-Core-Update-with-Values-and-Conditions) |
 | 2025-05-16 | [🧠 Entity Framework Core (EF Core) Update Database ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Entity-Framework-Core-Update-Database) |
 | 2025-05-16 | [🐞 Avoiding 'UNIQUE constraint failed' in EF Core: A Step-by-Step Guide with SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Avoiding-'UNIQUE-constraint-failed'-in-EF-Core:-A-Step-by-Step-Guide-with-SQLite) |
