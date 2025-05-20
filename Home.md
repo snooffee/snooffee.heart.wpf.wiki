@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-20 | [🧠 Create a Generic OnEditDataGridCell Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-OnEditDataGridCell-Command-Using-ViewModel-Type) |
 | 2025-05-20 | [🧠 Create a Generic LoadData Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-LoadData-Command-Using-ViewModel-Type) |
 | 2025-05-20 | [🧠 Create a Generic Delete Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-Delete-Command-Using-ViewModel-Type) |
 | 2025-05-20 | [🧠 Lambda Expression](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Lambda-Expression) |
