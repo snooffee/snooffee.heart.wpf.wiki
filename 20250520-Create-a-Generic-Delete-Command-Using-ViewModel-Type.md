@@ -88,6 +88,14 @@ public partial class TableView : UserControl
     // 🧠 This uses reflection to dynamically call DeleteItem<T>()
     private void DeleteItemDynamic(object parameter)
     {
+
+        if (viewModel == null)
+        {
+            deleteParameter = parameter;
+            DeleteClicked?.Invoke(this, new RoutedEventArgs());
+            return;
+        }
+
         var modelType = viewModel.ModelType;
 
         var method = GetType()
