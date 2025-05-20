@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-20 | [🧠 Create a Generic Delete Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-Delete-Command-Using-ViewModel-Type) |
 | 2025-05-20 | [🧠 Lambda Expression](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Lambda-Expression) |
 | 2025-05-19 | [🧠 OptimizedSync<T> to Sync Temp DB → Main DB in EF Core with Dynamic Model Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250519-OptimizedSync<T>-to-Sync-Temp-DB-→-Main-DB-in-EF-Core-with-Dynamic-Model-Type) |
 | 2025-05-19 | [🧠 SQLite + EF Core Temp DB Handling (prevent file lock) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250519-SQLite-+-EF-Core-Temp-DB-Handling) |
