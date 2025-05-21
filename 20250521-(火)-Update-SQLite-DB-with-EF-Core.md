@@ -109,22 +109,29 @@ public static class TempDatabaseUpdater
         return query.ToList();
     }
 
-    private static void ApplyUpdatedValues<TEntity>(
-        IEnumerable<TEntity> entities,
-        Dictionary<string, object> updatedValues) where TEntity : class
-    {
-        foreach (var entity in entities)
-        {
-            foreach (var (property, value) in updatedValues)
-            {
-                var propInfo = typeof(TEntity).GetProperty(property);
-                if (propInfo != null && propInfo.CanWrite)
-                {
-                    propInfo.SetValue(entity, value);
-                }
-            }
-        }
-    }
+    private static void ApplyUpdatedValues<potato>(
+    IEnumerable<potato> entities,
+    Dictionary<string, object> updatedValues) where potato : class
+   {
+       var propertyInfos = typeof(potato)
+           .GetProperties()
+           .Where(p => p.CanWrite && updatedValues.ContainsKey(p.Name))
+           .ToDictionary(p => p.Name, p => p);
+
+       foreach (var (propertyName, value) in updatedValues)
+       {
+           if (!propertyInfos.TryGetValue(propertyName, out var propInfo))
+               continue;
+
+           foreach (var entity in entities)
+           {
+               var targetType = Nullable.GetUnderlyingType(propInfo.PropertyType) ?? propInfo.PropertyType; 
+               // to prevent Error updating database: Object of type 'System.String' cannot be converted to type 'System.Nullable`1[System.Double]'.
+               var convertedValue = Convert.ChangeType(value, targetType);
+               propInfo.SetValue(entity, convertedValue);
+           }
+       }
+   }
 }
 ```
 
