@@ -140,6 +140,8 @@ public static async Task CreateBeamAsync<T>() where T : class, IBeamData, new()
 }
 ```
 
+The CreateBeamAsync must implement the IBeamData interface
+
 ```csharp
 public class MyBeam : IBeamData
 {
@@ -158,6 +160,14 @@ public class MyBeam : IBeamData
 ```
 
 ---
+
+### ✅ Why This Is Great
+
+* ✔️ **Compile-time safety**: You can’t accidentally pass in a class missing required properties.
+* ✔️ **No need for reflection**: Your method stays fast and clean.
+* ✔️ **Reusable**: You can create other beam-like classes that also implement `IBeamData`.
+
+
 
 ### 🔁 If You Don't Have an Interface
 
