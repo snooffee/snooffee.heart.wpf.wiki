@@ -128,13 +128,33 @@ public static async Task InsertBeamDataIntoJsonFile<T>(
 ### 📝 Usage Example
 
 ```csharp
-await InsertBeamDataIntoJsonFile<MyBeam>(
-    newTopPosition: 100,
-    leftPosition: 200,
-    labelText: "B-1",
-    width: 300,
-    height: 50
-);
+public static async Task CreateBeamAsync<T>() where T : class, IBeamData, new()
+{
+    await InsertBeamDataIntoJsonFile<MyBeam>(
+        newTopPosition: 100,
+        leftPosition: 200,
+        labelText: "B-1",
+        width: 300,
+        height: 50
+    );
+}
+```
+
+```csharp
+public class MyBeam : IBeamData
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public int GroupId { get; set; }
+    public string Spec { get; set; }
+    public double Factor { get; set; }
+    public string Label { get; set; }
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public double LeftPosition { get; set; }
+    public double TopPosition { get; set; }
+    public int Deleteable { get; set; }
+}
 ```
 
 ---
