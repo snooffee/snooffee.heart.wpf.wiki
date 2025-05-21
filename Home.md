@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-21 | [🧠 Why Interface (to enable pre-set properties for generic type T )](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Why-Interface) |
 | 2025-05-21 | [🧠 Update SQLite DB with EF Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Update-SQLite-DB-with-EF-Core) |
 | 2025-05-20 | [🧠 Create a Generic OnEditDataGridCell Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-OnEditDataGridCell-Command-Using-ViewModel-Type) |
 | 2025-05-20 | [🧠 Create a Generic LoadData Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-LoadData-Command-Using-ViewModel-Type) |
