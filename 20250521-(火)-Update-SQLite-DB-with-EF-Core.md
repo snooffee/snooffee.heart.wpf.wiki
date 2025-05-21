@@ -41,7 +41,7 @@ var conditions = new Dictionary<string, object>
     { "Id", BeamHelper.GroupID }
 };
 
-await DbHelper.UpdateTempDatabase<EnvKoukannokumiawaseModel>(updatedValues, conditions, "potato");
+await DbHelper.UpdateTempDatabaseAsync<EnvKoukannokumiawaseModel>(updatedValues, conditions);
 ```
 
 
