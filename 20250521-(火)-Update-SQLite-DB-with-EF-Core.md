@@ -46,10 +46,10 @@ await DbHelper.UpdateTempDatabase<EnvKoukannokumiawaseModel>(updatedValues, cond
 
 
 ---
-
+## ✅ Improvements:
 ---
 
-## ✅ Improvements:
+
 
 * Separated logic into clearly named helper methods
 * More meaningful generic name (`TEntity`)
