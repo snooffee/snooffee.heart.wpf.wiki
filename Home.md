@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-22 | [🧠 Git (list and clear stashed staged files)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/git) |
 | 2025-05-22 | [🧠 SQLite + Json free (KoukanBeam)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/SQLite-+-Json-free-(KoukanBeam)) |
 | 2025-05-21 | [🧠 Why Interface (to enable pre-set properties for generic type T )](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Why-Interface) |
 | 2025-05-21 | [🧠 Delete SQLite DB with EF Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Delete-SQLite-DB-with-EF-Core) |
