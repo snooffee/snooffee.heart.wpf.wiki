@@ -164,6 +164,16 @@ public class CosmosDbHelper
 }
 
 ```
+
+#### 🧠 `UpsertItemAsync` behavior:
+```csharp
+await container.UpsertItemAsync(row, new PartitionKey(row["id"].ToString()));
+```
+
+* If an **item with the same `id` and partition key** already exists → **it will be overwritten**.
+* If the item **doesn’t exist** → a **new one is created**.
+
+
 ```csharp
 public class SqliteReaderHelper
 {
@@ -293,3 +303,4 @@ public static class AppDbConfig
     }
 }
 ```
+
