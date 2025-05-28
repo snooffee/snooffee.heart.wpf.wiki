@@ -96,3 +96,76 @@
 * This keeps storage cheap and your app scalable.
 
 ---
+
+## ✅ Your Use Case Summary
+
+* Each **user uploads** their local SQLite `.db` file to the cloud.
+* Other users may **download** that `.db` from the cloud.
+* You **merge data**, query locally, or re-upload.
+* You want to **save costs** while supporting **many users.**
+
+---
+
+## 🔄 Comparison: PostgreSQL vs Cosmos DB
+
+| Feature                 | **PostgreSQL** (Azure)                      | **Cosmos DB**                                 |
+| ----------------------- | ------------------------------------------- | --------------------------------------------- |
+| **Cost predictability** | Cheaper, especially for read-heavy or batch | Expensive if many writes / high RU usage      |
+| **Query power**         | Full SQL support, joins, subqueries         | No SQL joins (unless using Cosmos SQL API)    |
+| **Import/export**       | Easy to convert between SQLite & PostgreSQL | Requires transformation (not 1:1 with SQLite) |
+| **Merge & sync logic**  | Easier via SQL tools or custom scripts      | More complex in NoSQL model                   |
+| **File-like behavior**  | Use `.dump`, `.backup`, `.restore` formats  | Cosmos is not file-based                      |
+| **Concurrent access**   | Transaction-safe, built for multiple users  | RU-throttled per second                       |
+
+---
+
+## 🧠 Recommended Architecture for You
+
+```plaintext
+Clients (with SQLite DBs)
+      ↓ Upload
+Azure Blob Storage (raw SQLite files)
+      ↓ Periodic Merge (via Function or VM)
+Azure PostgreSQL Flexible Server (merged/query-ready data)
+      ↑ Download (pre-merged or user-specific slices)
+Clients
+```
+
+---
+
+### 🔧 Implementation Highlights
+
+1. **Users upload their SQLite DBs to Azure Blob Storage**.
+2. You run a **scheduled script or Azure Function** that:
+
+   * Downloads the SQLite
+   * Extracts needed data
+   * Inserts or merges into PostgreSQL
+3. PostgreSQL becomes the **master database**.
+4. Users who want to **sync local data** can:
+
+   * Query via API, or
+   * Download a fresh slice as SQLite (optional)
+
+---
+
+## 💰 Cost Comparison Example
+
+| Service                           | Estimated Monthly Cost (light use) |
+| --------------------------------- | ---------------------------------- |
+| **Azure PostgreSQL (Burstable)**  | \~\$15–25                          |
+| **Azure Blob Storage (5–10 GB)**  | <\$1                               |
+| **Azure Cosmos DB (write-heavy)** | \$50–100+                          |
+
+---
+
+## 🟢 Summary
+
+**Use Azure PostgreSQL** if:
+
+* You want full SQL compatibility
+* Users upload/download structured data
+* You care about cost and standard relational tools
+* You prefer simplicity and stability over horizontal scaling
+
+
