@@ -126,7 +126,64 @@ public class PostgresUploader
     {
         _connectionString = connectionString;
     }
+    // Overwrite the row with same id
+    public async Task UploadTableAsync(string tableName, Dictionary<string, Type> columns, List<Dictionary<string, object>> rows)
+    {
+        using var conn = new NpgsqlConnection(_connectionString);
+        await conn.OpenAsync();
 
+        // Create table with PRIMARY KEY on "id" if exists
+        var columnDefs = string.Join(", ", columns.Select(kv =>
+            kv.Key == "id"
+                ? $"\"{kv.Key}\" {MapType(kv.Value)} PRIMARY KEY"
+                : $"\"{kv.Key}\" {MapType(kv.Value)}"));
+
+        var createSql = $"CREATE TABLE IF NOT EXISTS \"{tableName}\" ({columnDefs});";
+
+        using (var cmd = new NpgsqlCommand(createSql, conn))
+        {
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        foreach (var row in rows)
+        {
+            var colNames = string.Join(", ", row.Keys.Select(k => $"\"{k}\""));
+            var paramNames = string.Join(", ", row.Keys.Select(k => $"@{k}"));
+
+            // Build conflict clause and update set if "id" exists
+            string conflictColumn = "id";
+            string updateSet = string.Join(", ", row.Keys
+                .Where(k => k != conflictColumn)
+                .Select(k => $"\"{k}\" = EXCLUDED.\"{k}\""));
+
+            string insertSql;
+
+            if (row.ContainsKey(conflictColumn))
+            {
+                // Use ON CONFLICT for UPSERT
+                insertSql = $@"
+                    INSERT INTO ""{tableName}"" ({colNames})
+                    VALUES ({paramNames})
+                    ON CONFLICT (""{conflictColumn}"")
+                    DO UPDATE SET {updateSet};";
+            }
+            else
+            {
+                // Simple INSERT
+                insertSql = $@"INSERT INTO ""{tableName}"" ({colNames}) VALUES ({paramNames});";
+            }
+
+            using var cmd = new NpgsqlCommand(insertSql, conn);
+            foreach (var kv in row)
+            {
+                cmd.Parameters.AddWithValue($"@{kv.Key}", kv.Value ?? DBNull.Value);
+            }
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+    }
+
+    // No Overwrite just add to new rows
     public async Task UploadTableAsync(string tableName, Dictionary<string, Type> columns, List<Dictionary<string, object>> rows)
     {
         using var conn = new NpgsqlConnection(_connectionString);
