@@ -168,4 +168,30 @@ Clients
 * You care about cost and standard relational tools
 * You prefer simplicity and stability over horizontal scaling
 
+---
 
+* **PostgreSQL is a traditional relational database** — it does not use Request Units (RU) or provisioned throughput.
+* There’s **no concept of RU/s or request throttling at the database level**.
+* You might experience performance bottlenecks or connection limits if overloaded, but PostgreSQL itself won’t respond with 429 errors.
+* Instead, PostgreSQL might slow down queries, lock tables, or refuse new connections if max connections are exceeded.
+
+---
+
+### So in short:
+
+| Aspect                 | Cosmos DB                         | PostgreSQL                                                           |
+| ---------------------- | --------------------------------- | -------------------------------------------------------------------- |
+| Throttling             | Yes, via RU/s limit → HTTP 429    | No HTTP 429, but can slow down or reject connections when overloaded |
+| Provisioned Throughput | Yes, you pay and configure RU/s   | No RU concept; performance depends on hardware & config              |
+| Handling overload      | Requires retries and scaling RU/s | Tune DB, increase connections, optimize queries                      |
+
+---
+
+### What does **RU-throttling** mean?
+
+* When your operations in Cosmos DB exceed the provisioned **RU/s** limit, **throttling** happens.
+* The database will reject some requests with a **HTTP 429 (Too Many Requests)** response.
+* The client must **retry after a delay** specified in the response.
+* This protects the system and ensures fair resource usage.
+
+---
