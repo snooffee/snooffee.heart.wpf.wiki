@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-05-28 | [🧠 Command Prompt commands ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Command-Prompt-commands) |
+| 2025-05-28 | [🧠 Azure database services ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Azure-database-services) |
 | 2025-05-27 | [🧠 Command Prompt commands ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250527-(火)-Command-Prompt-commands) |
 | 2025-05-27 | [🧠 Install Azure Cosmos DB Emulator (Windows)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250527-(火)-Install-Azure-Cosmos-DB-Emulator) |
 | 2025-05-22 | [🧠 Copy All Tables to SQLite DB](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Copy-All-Tables-to-SQLite-DB) |
