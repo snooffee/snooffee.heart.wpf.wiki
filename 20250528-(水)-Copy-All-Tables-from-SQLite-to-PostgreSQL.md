@@ -129,16 +129,34 @@ public class PostgresUploader
     // Overwrite the row with same id
     public async Task UploadTableAsync(string tableName, Dictionary<string, Type> columns, List<Dictionary<string, object>> rows)
     {
+        string schemaName = "fw_cad";
+
         using var conn = new NpgsqlConnection(_connectionString);
         await conn.OpenAsync();
 
-        // Create table with PRIMARY KEY on "id" if exists
+        // Create schema if it doesn't exist
+        string createSchemaSql = $"CREATE SCHEMA IF NOT EXISTS \"{schemaName}\";";
+        using (var schemaCmd = new NpgsqlCommand(createSchemaSql, conn))
+        {
+            await schemaCmd.ExecuteNonQueryAsync();
+        }
+
+        // Always DROP TABLE FIRST to ensure schema is recreated cleanly
+        string dropTableSql = $"DROP TABLE IF EXISTS \"{schemaName}\".\"{tableName}\" CASCADE;";
+        using (var dropCmd = new NpgsqlCommand(dropTableSql, conn))
+        {
+            await dropCmd.ExecuteNonQueryAsync();
+        }
+
+        // Create table with PRIMARY KEY on "id" if "id" exists
         var columnDefs = string.Join(", ", columns.Select(kv =>
-            kv.Key == "id"
+            kv.Key == "Id"
                 ? $"\"{kv.Key}\" {MapType(kv.Value)} PRIMARY KEY"
                 : $"\"{kv.Key}\" {MapType(kv.Value)}"));
 
-        var createSql = $"CREATE TABLE IF NOT EXISTS \"{tableName}\" ({columnDefs});";
+        var createSql = $"CREATE TABLE \"{schemaName}\".\"{tableName}\" ({columnDefs});";
+
+        //Console.WriteLine("CREATE SQL:\n" + createSql); // 🔍 Useful for debugging
 
         using (var cmd = new NpgsqlCommand(createSql, conn))
         {
@@ -150,27 +168,26 @@ public class PostgresUploader
             var colNames = string.Join(", ", row.Keys.Select(k => $"\"{k}\""));
             var paramNames = string.Join(", ", row.Keys.Select(k => $"@{k}"));
 
-            // Build conflict clause and update set if "id" exists
-            string conflictColumn = "id";
+            string conflictColumn = "Id";
             string updateSet = string.Join(", ", row.Keys
                 .Where(k => k != conflictColumn)
                 .Select(k => $"\"{k}\" = EXCLUDED.\"{k}\""));
 
             string insertSql;
 
-            if (row.ContainsKey(conflictColumn))
+            if (columns.ContainsKey(conflictColumn)) // Use schema-defined column
             {
-                // Use ON CONFLICT for UPSERT
                 insertSql = $@"
-                    INSERT INTO ""{tableName}"" ({colNames})
-                    VALUES ({paramNames})
-                    ON CONFLICT (""{conflictColumn}"")
-                    DO UPDATE SET {updateSet};";
-            }
-            else
-            {
-                // Simple INSERT
-                insertSql = $@"INSERT INTO ""{tableName}"" ({colNames}) VALUES ({paramNames});";
+                INSERT INTO ""{schemaName}"".""{tableName}"" ({colNames})
+                VALUES ({paramNames})
+                ON CONFLICT (""{conflictColumn}"")
+                DO UPDATE SET {updateSet};";
+                                }
+                                else
+                                {
+                                     insertSql = $@"
+                INSERT INTO ""{schemaName}"".""{tableName}"" ({colNames})
+                VALUES ({paramNames});";
             }
 
             using var cmd = new NpgsqlCommand(insertSql, conn);
