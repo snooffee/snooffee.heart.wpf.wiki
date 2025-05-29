@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-05-29 | [🐞 SQLite->Postgresql->SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250529-(木)-SQLite-to-Postgresql-to-SQLite) |
 | 2025-05-28 | [🔎 Synchronizing Edited Rows Between SQLite and PostgreSQL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Synchronizing-Edited-Rows-Between-SQLite-and-PostgreSQL) |
 | 2025-05-28 | [🧠 Pull and Push Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Pull-and-Push-Database) |
 | 2025-05-28 | [🧠 Drop All Tables PostgreSQL Schema](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Drop-All-Tables-PostgreSQL-Schema) |
