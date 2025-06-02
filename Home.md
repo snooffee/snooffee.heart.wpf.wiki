@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-02 | [🧠 View Azure PostgreSQL Data in Azure Cloud Shell](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-View-Azure-PostgreSQL-Data-in-Azure-Cloud-Shell) |
 | 2025-06-02 | [🧠 Connect to Azure Database for PostgreSQL flexible servers](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Connect-to-Azure-Database-for-PostgreSQL-flexible-servers) |
 | 2025-06-02 | [🐞 Fix .NET SDK Version and Stabilize CI Workflow for FwCAD](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Fix-.NET-SDK-Version-and-Stabilize-CI-Workflow-for-FwCAD) |
 | 2025-05-29 | [🐞 SQLite->Postgresql->SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250529-(木)-SQLite-to-Postgresql-to-SQLite) |
