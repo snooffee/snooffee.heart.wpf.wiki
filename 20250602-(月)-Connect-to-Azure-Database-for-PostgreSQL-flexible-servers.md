@@ -109,4 +109,74 @@ On Azure PostgreSQL Flexible Server, you **must** use the full username `fwcad@f
 
 ---
 
+Connection **works** with:
+
+```csharp
+Username=fwcad;
+```
+
+and **fails** with:
+
+```csharp
+Username=fwcad@fwcad-dev-pg;
+```
+
+---
+
+### Explanation
+
+**Azure PostgreSQL Flexible Server** usually requires username in this format:
+
+```
+<admin_user>@<server_name>
+```
+
+For example:
+
+```
+fwcad@fwcad-dev-pg
+```
+
+BUT, **Azure automatically maps usernames without the `@server` suffix to the same user**, so:
+
+* When you specify `Username=fwcad;`, Azure **internally appends the server name** for you.
+* So `fwcad` → `fwcad@fwcad-dev-pg` under the hood, **if** the server is indeed `fwcad-dev-pg.postgres.database.azure.com`.
+
+---
+
+### Why does specifying the full `fwcad@fwcad-dev-pg` cause the password error?
+
+* The password you set is **only valid for the username without the suffix** in your connection string (i.e., just `fwcad`).
+* When you explicitly put `fwcad@fwcad-dev-pg`, it treats that as a different user identity.
+* So if the password for `fwcad` and `fwcad@fwcad-dev-pg` are not synchronized or stored differently, you’ll get a password error.
+
+---
+
+### Summary
+
+| Username in connection string | What Azure does internally                  | Password expected              | Result                         |
+| ----------------------------- | ------------------------------------------- | ------------------------------ | ------------------------------ |
+| `fwcad`                       | Converts to `fwcad@fwcad-dev-pg` internally | Password set for `fwcad`       | Connects successfully          |
+| `fwcad@fwcad-dev-pg`          | Uses exact username `fwcad@fwcad-dev-pg`    | Password set for full username | Password authentication failed |
+
+---
+
+### What should you do?
+
+* Keep using `Username=fwcad` if it works for you.
+* Or **reset the password explicitly for the full user `fwcad@fwcad-dev-pg`** in the Azure portal, then try again with `fwcad@fwcad-dev-pg`.
+* Usually, Azure normalizes this, but if your password got set in a specific way, it can cause this mismatch.
+
+---
+
+If you want, I can help guide you on how to reset the admin password correctly for your Azure PostgreSQL server.
+
+---
+
+### TL;DR
+
+Azure **accepts both forms but expects passwords matched per exact username**. Your connection works when using just `fwcad` because Azure maps it internally. Explicitly using `fwcad@fwcad-dev-pg` requires the password set exactly for that full username.
+
+---
+
 
