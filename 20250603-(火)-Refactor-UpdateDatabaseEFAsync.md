@@ -27,15 +27,82 @@
 * `UpdateDatabaseEFAsync2` builds a `Dictionary<Id, Entity>` for O(1) lookups.
 * `UpdateDatabaseEFAsync` relies on repeated async lookups from the database.
 
----
 
 ### ⚠️ Potential Downsides of Version 2
 
 * Slightly more memory usage from `ToList()`, `ToHashSet()`, and `ToDictionary()` — negligible unless `items` is **very large**.
 * Assumes all `item.Id`s are unique — which should be true based on the `IHasId` constraint.
 
----
 
 ### ✅ Final Verdict
 
 Use `UpdateDatabaseEFAsync2` — **better scalability and drastically fewer database round-trips**.
+
+---
+
+## Code Before Refactor
+```csharp
+public static async Task UpdateDatabaseEFAsync<potato>(IEnumerable<potato> items, string? dbKey = null) where potato : class, IHasId, new()
+{
+    if (items == null) return;
+    await DbContextHelper.UseTempDbContextAsync(async dbContext =>
+    {
+        foreach (var item in items)
+        {
+            var existingEntity = await dbContext.Set<potato>().FindAsync(item.Id);
+            if (existingEntity != null)
+            {
+                dbContext.Entry(existingEntity).CurrentValues.SetValues(item);
+            }
+            else
+            {
+                await dbContext.Set<potato>().AddAsync(item);
+            }
+        }
+    });
+}
+```
+
+## After Refactor
+
+```csharp
+/// <summary>
+/// Upserts a collection of entities using Entity Framework in a performant batch operation.
+/// </summary>
+/// <typeparam name="potato">Entity type implementing IHasId.</typeparam>
+/// <param name="items">Entities to insert or update.</param>
+/// <param name="dbKey">Optional database key for context resolution.</param>
+/// <returns>A task representing the asynchronous operation.</returns>
+public static async Task UpdateDatabaseEFAsync<potato>(IEnumerable<potato> items, string? dbKey = null)
+    where potato : class, IHasId, new()
+{
+    if (items == null || !items.Any())
+        return;
+
+    await DbContextHelper.UseTempDbContextAsync(async context =>
+    {
+        var set = context.Set<potato>();
+        var itemList = items.ToList(); // Materialize once
+        var itemIds = itemList.Select(i => i.Id).ToHashSet();
+
+        // Fetch existing entities in a single query
+        var existingEntities = await set
+            .Where(e => itemIds.Contains(e.Id))
+            .ToListAsync();
+
+        var existingMap = existingEntities.ToDictionary(e => e.Id);
+
+        foreach (var item in itemList)
+        {
+            if (existingMap.TryGetValue(item.Id, out var existing))
+            {
+                context.Entry(existing).CurrentValues.SetValues(item);
+            }
+            else
+            {
+                await set.AddAsync(item);
+            }
+        }
+    });
+}
+```
