@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-06-03 | [🧠 Refactor `UpdateDatabaseEFAsync`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Refactor-UpdateDatabaseEFAsync) |
+| 2025-06-03 | [🚀 Refactor `UpdateDatabaseEFAsync`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Refactor-UpdateDatabaseEFAsync) |
 | 2025-06-02 | [🐞 Convert String to TimeStamp](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Convert-String-to-TimeStamp) |
 | 2025-06-02 | [🐞 Prevent SQLite Database Locked Errors by Setting journal_mode to WAL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Prevent-SQLite-Database-Locked-Errors-by-Setting-journal_mode-to-WAL) |
 | 2025-06-02 | [🧠 View Azure PostgreSQL Data in Azure Cloud Shell](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-View-Azure-PostgreSQL-Data-in-Azure-Cloud-Shell) |
