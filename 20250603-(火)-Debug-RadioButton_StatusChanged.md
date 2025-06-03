@@ -1,5 +1,8 @@
 ## Add isEdited and LastModified values on radioButton.IsChecked
 
+- <strong>dataContext.IsEdited = 1;</strong>
+- <strong>dataContext.LastModified = DateTime.UtcNow;</strong>
+
 ```csharp
 rivate static void RadioButton_StatusChanged(object sender, RoutedEventArgs e, EnvViewModel<EnvKoukuModel> viewModel, DataGrid dataGrid)
         {
