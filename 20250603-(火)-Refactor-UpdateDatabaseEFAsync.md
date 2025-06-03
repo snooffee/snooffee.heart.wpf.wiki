@@ -73,7 +73,7 @@ public static async Task UpdateDatabaseEFAsync<potato>(IEnumerable<potato> items
 /// <param name="items">Entities to insert or update.</param>
 /// <param name="dbKey">Optional database key for context resolution.</param>
 /// <returns>A task representing the asynchronous operation.</returns>
-public static async Task UpdateDatabaseEFAsync<potato>(IEnumerable<potato> items, string? dbKey = null)
+public static async Task UpdateDatabaseEFAsync2<potato>(IEnumerable<potato> items, string? dbKey = null)
     where potato : class, IHasId, new()
 {
     if (items == null || !items.Any())
