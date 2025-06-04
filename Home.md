@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-06-04 | [🧠 Setup Connection of Azure PostgreSQL in VS Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Setup-Connection-of-Azure-PostgreSQL-in-VS-Code) |
+| 2025-06-04 | [🧠 Setup Connection of Azure PostgreSQL in VS Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250604-(水)-Setup-Connection-of-Azure-PostgreSQL-in-VS-Code) |
 | 2025-06-04 | [🐞 Debug OnApplyAsync() to Fix async database save on app close to prevent freeze](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Debug-OnApplyAsync()-to-Fix-async-database-save-on-app-close-to-prevent-freeze) |
 | 2025-06-03 | [🐞 Prevent RadioButton_StatusChanged on Initialization](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Prevent-RadioButton_StatusChanged-on-Initialization) |
 | 2025-06-03 | [🐞 Debug `RadioButton_StatusChanged`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Debug-RadioButton_StatusChanged) |
