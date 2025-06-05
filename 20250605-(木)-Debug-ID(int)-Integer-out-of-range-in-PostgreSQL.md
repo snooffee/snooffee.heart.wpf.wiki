@@ -1,8 +1,8 @@
-# **Why `SQLite` can store `25060513575137` in an `INTEGER`, but PostgreSQL's `int` cannot**.
+## **Why `SQLite` can store `25060513575137` in an `INTEGER`, but PostgreSQL's `int` cannot**.
 
 ---
 
-## ✅ TL;DR
+### ✅ TL;DR
 
 | Database       | Type      | Max Value                                  | Can store `25060513575137`? |
 | -------------- | --------- | ------------------------------------------ | --------------------------- |
@@ -11,8 +11,6 @@
 | **PostgreSQL** | `bigint`  | Max `9,223,372,036,854,775,807` (64-bit)   | ✅ Yes                       |
 
 ---
-
-## 🔍 Detailed Explanation
 
 ### 🔸 SQLite `INTEGER`
 
@@ -85,7 +83,9 @@ ALTER COLUMN Id TYPE BIGINT;
 
 ---
 
-# Fix `_ when type == typeof(int) => "INTEGER",` to `BIGINT`
+## Fix the PostgreSQL Table ID Property Type
+
+-  `_ when type == typeof(int) => "INTEGER",` to `BIGINT`
 
 ```csharp
 private static string MapType(Type type)
@@ -103,4 +103,19 @@ private static string MapType(Type type)
         _ => "TEXT"
     };
 }
+
+
+public async Task CreateTableAsync(NpgsqlConnection connection, string tableName, Dictionary<string, Type> columns)
+{
+    var columnDefs = columns.Select(kv =>
+        kv.Key.Equals("Id", StringComparison.OrdinalIgnoreCase)
+            ? $"\"{kv.Key}\" {MapType(kv.Value)} PRIMARY KEY"
+            : $"\"{kv.Key}\" {MapType(kv.Value)}");
+
+    var sql = $"CREATE TABLE \"{AppDbConfig.SchemaAzure}\".\"{tableName}\" ({string.Join(", ", columnDefs)});";
+
+    await using var cmd = new NpgsqlCommand(sql, connection);
+    await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
+}
+
 ```
