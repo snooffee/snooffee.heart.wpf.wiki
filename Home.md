@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-05 | [🐞 Debug ID(int) Integer out of range in PostgreSQL ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250605-(木)-Debug-ID(int)-Integer-out-of-range-in-PostgreSQL) |
 | 2025-06-04 | [🧠 Setup Connection of Azure PostgreSQL in VS Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250604-(水)-Setup-Connection-of-Azure-PostgreSQL-in-VS-Code) |
 | 2025-06-04 | [🐞 Debug OnApplyAsync() to Fix async database save on app close to prevent freeze](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250604-(水)-Debug-OnApplyAsync()-to-Fix-async-database-save-on-app-close-to-prevent-freeze) |
 | 2025-06-03 | [🐞 Prevent RadioButton_StatusChanged on Initialization](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Prevent-RadioButton_StatusChanged-on-Initialization) |
