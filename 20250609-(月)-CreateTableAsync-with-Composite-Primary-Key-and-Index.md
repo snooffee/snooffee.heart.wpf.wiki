@@ -81,3 +81,67 @@ await CreateTableAsync(connection, "EnvAxbimuCommon", columns, primaryKeys);
 
 ---
 
+## ✅ **With Index Creation**
+
+```csharp
+public async Task CreateTableAsync(
+    NpgsqlConnection connection,
+    string tableName,
+    Dictionary<string, Type> columns
+)
+{
+    // Define composite primary keys
+    List<string> primaryKeys = new() { "Id", "Spec" };
+
+    // 🧱 1. Generate column definitions like: "Id" INTEGER, "Spec" TEXT
+    var columnDefs = columns.Select(kv =>
+        $"\"{kv.Key}\" {MapType(kv.Value)}");
+
+    // 🔑 2. Generate PRIMARY KEY clause: PRIMARY KEY ("Id", "Spec")
+    var pkClause = $"PRIMARY KEY ({string.Join(", ", primaryKeys.Select(k => $"\"{k}\""))})";
+
+    // 🧾 3. Combine into full CREATE TABLE SQL
+    var createTableSql = $"""
+        CREATE TABLE "{AppDbConfig.SchemaAzure}"."{tableName}" (
+            {string.Join(", ", columnDefs)},
+            {pkClause}
+        );
+        """;
+
+    // 🚀 4. Execute the CREATE TABLE command
+    await using var createCmd = new NpgsqlCommand(createTableSql, connection);
+    await createCmd.ExecuteNonQueryAsync().ConfigureAwait(false);
+
+    // 🔍 5. Create indexes on individual columns to improve query performance
+    foreach (var col in primaryKeys)
+    {
+        var indexName = $"idx_{tableName.ToLower()}_{col.ToLower()}";
+        var indexSql = $"""
+            CREATE INDEX IF NOT EXISTS "{indexName}"
+            ON "{AppDbConfig.SchemaAzure}"."{tableName}"("{col}");
+            """;
+
+        await using var indexCmd = new NpgsqlCommand(indexSql, connection);
+        await indexCmd.ExecuteNonQueryAsync().ConfigureAwait(false);
+    }
+}
+```
+
+---
+
+### 📌 What This Code Does
+
+| Step      | Explanation                                                                                                                                  |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧱 Step 1 | Builds each column definition from `columns` dictionary.                                                                                     |
+| 🔑 Step 2 | Builds a composite primary key clause: `PRIMARY KEY ("Id", "Spec")`.                                                                         |
+| 🧾 Step 3 | Forms the full `CREATE TABLE` SQL string.                                                                                                    |
+| 🚀 Step 4 | Executes the `CREATE TABLE` SQL using `NpgsqlCommand`.                                                                                       |
+| 🔍 Step 5 | Creates separate indexes on `"Id"` and `"Spec"` **individually**, which helps with performance when filtering or joining by just one column. |
+
+---
+
+### 📊 Why Add Indexes on Primary Key Columns?
+
+Even though PostgreSQL automatically creates a **composite index** for primary keys (`(Id, Spec)`), it only helps when queries filter by **both** columns in that order. If you often filter using **only `Id`** or **only `Spec`**, these additional **individual indexes** help significantly.
+
