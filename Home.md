@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-09 | [🐞 Debug `PullUpdatesFromPostgres` for Bulk insert ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-🐞-Debug-PullUpdatesFromPostgres-for-Bulk-insert) |
 | 2025-06-07 | [🚀 High-Performance Bulk Insert from PostgreSQL to SQLite in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-PostgreSQL-to-SQLite-in-C#-using-Npgsql's-Binary-COPY) |
 | 2025-06-06 | [🚀 High-Performance Bulk Insert from SQLite to PostgreSQL in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-SQLite-to-PostgreSQL-in-C#-using-Npgsql's-Binary-COPY) |
 | 2025-06-05 | [🐞 Debug ID(int) Integer out of range in PostgreSQL ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250605-(木)-Debug-ID(int)-Integer-out-of-range-in-PostgreSQL) |
