@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-06-09 | [🚀 `CreateTableAsync` with Composite Primary Key ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-CreateTableAsync-with-Composite-Primary-Key) |
+| 2025-06-09 | [🚀 `CreateTableAsync` with Composite Primary Key and Index ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-CreateTableAsync-with-Composite-Primary-Key-and-Index) |
 | 2025-06-09 | [🐞 Debug `PullUpdatesFromPostgres` for Bulk insert ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-🐞-Debug-PullUpdatesFromPostgres-for-Bulk-insert) |
 | 2025-06-07 | [🚀 High-Performance Bulk Insert from PostgreSQL to SQLite in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-PostgreSQL-to-SQLite-in-C#-using-Npgsql's-Binary-COPY) |
 | 2025-06-06 | [🚀 High-Performance Bulk Insert from SQLite to PostgreSQL in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-SQLite-to-PostgreSQL-in-C#-using-Npgsql's-Binary-COPY) |
