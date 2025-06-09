@@ -88,29 +88,37 @@ public async Task CreateTableAsync(
     NpgsqlConnection connection,
     string tableName,
     Dictionary<string, Type> columns
-)
+) 
 {
-    // Define composite primary keys
-    List<string> primaryKeys = new() { "Id", "Spec" };
+    List<string> primaryKeys = new List<string> { "Id", "Spec" };
+
+    // 🧹 Drop table if it already exists
+    var dropSql = $"""
+        DROP TABLE IF EXISTS "{AppDbConfig.SchemaAzure}"."{tableName}";
+    """;
+    await using (var dropCmd = new NpgsqlCommand(dropSql, connection))
+    {
+        await dropCmd.ExecuteNonQueryAsync().ConfigureAwait(false);
+    }
 
     // 🧱 1. Generate column definitions like: "Id" INTEGER, "Spec" TEXT
     var columnDefs = columns.Select(kv =>
-        $"\"{kv.Key}\" {MapType(kv.Value)}");
+        $"\"{kv.Key}\" {MapType(kv.Value)}"); // ✨ Escapes column names
 
-    // 🔑 2. Generate PRIMARY KEY clause: PRIMARY KEY ("Id", "Spec")
+    // 🔑 2. Generate PRIMARY KEY ("Id", "Spec")
     var pkClause = $"PRIMARY KEY ({string.Join(", ", primaryKeys.Select(k => $"\"{k}\""))})";
 
-    // 🧾 3. Combine into full CREATE TABLE SQL
-    var createTableSql = $"""
+    // 🧾 3. Final SQL to create the table with composite PK
+    var sql = $"""
         CREATE TABLE "{AppDbConfig.SchemaAzure}"."{tableName}" (
             {string.Join(", ", columnDefs)},
             {pkClause}
         );
         """;
 
-    // 🚀 4. Execute the CREATE TABLE command
-    await using var createCmd = new NpgsqlCommand(createTableSql, connection);
-    await createCmd.ExecuteNonQueryAsync().ConfigureAwait(false);
+    // 🚀 4. Execute SQL
+    await using var cmd = new NpgsqlCommand(sql, connection);
+    await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
 
     // 🔍 5. Create indexes on individual columns to improve query performance
     foreach (var col in primaryKeys)
