@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-10 | [🐞 Debug `AddOrUpdateRecords` for Bulk Upsert (Insert + Update) with Composite Key (Id, Spec) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250610-(火)-🐞-Debug-`AddOrUpdateRecords`-for-Bulk-Upsert-(Insert-+-Update)-with-Composite-Key-(Id,-Spec) |
 | 2025-06-09 | [🧠 `InsertRowsAsync` the better version](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-`InsertRowsAsync`-the-better-version) |
 | 2025-06-09 | [🚀 `CreateTableAsync` with Composite Primary Key and Index ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-CreateTableAsync-with-Composite-Primary-Key-and-Index) |
 | 2025-06-09 | [🐞 Debug `PullUpdatesFromPostgres` for Bulk insert ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-🐞-Debug-PullUpdatesFromPostgres-for-Bulk-insert) |
