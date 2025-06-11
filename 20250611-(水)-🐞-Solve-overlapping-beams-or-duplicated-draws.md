@@ -78,3 +78,79 @@ private void EnvKoukannokumiawaseView_Unloaded(object sender, RoutedEventArgs e)
 * **Your `ReCreateBeams()` improvement is very good.** It handles the *symptoms* (UI duplication).
 * **But** to fix the **cause**, **you must also prevent multiple subscriptions** to `ReCreateBeams`.
 
+---
+
+## The Improved Code
+
+```csharp
+private void SubscribeToEvents()
+{
+    EnvKoukanBeamView.ReCreateBeams -= async (s, e) => await ReCreateBeams(s, e);
+    EnvKoukanBeamView.ReCreateBeams += async (s, e) => await ReCreateBeams(s, e);
+}
+
+
+private async Task ReCreateBeams(object sender, RoutedEventArgs e)
+{
+    try
+    {
+		await Beam.RemovePreviousUIElements();
+
+		await Dispatcher.Yield(DispatcherPriority.Background);
+
+		try
+		{
+			await BeamHelper._clickLock.WaitAsync();
+			await LoadAndDrawBeamsAsync(onSelectedItem);
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Debug.WriteLine($"[Beam Load Error] {ex.Message}\n{ex.StackTrace}");
+			MessageBox.Show("ビームデータの読み込み中にエラーが発生しました。", "エラー", MessageBoxButton.OK, MessageBoxImage.Error);
+		}
+		finally
+		{
+			BeamHelper._clickLock.Release();
+		}
+	}
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine($"[Beam Load Error] {ex.Message}\n{ex.StackTrace}");
+    }
+}
+```
+
+## Add button event handling
+
+```csharp
+
+public static event RoutedEventHandler ReCreateBeams;
+
+private async Task AddBeamButton_Click(object sender, RoutedEventArgs e)
+{
+	
+	try
+    {
+        if (!IsBeamSelected()) return;
+
+		// Disable the entire canvas
+		DisableCanvasInteraction();
+
+        await MoveBeamsToLeftCompact(myTop);
+        await CreateAndConfigureBeamAsync();
+        await RemovePreviousUIElements();
+        await UpdateBeamData(sender, e);
+
+		ReCreateBeams?.Invoke(sender, e);
+    }
+    catch (Exception ex)
+    {
+        Debug.WriteLine($"Error adding beam: {ex.Message}");
+    }
+    finally
+    {
+        // Enable the entire canvas again
+        EnableCanvasInteraction();
+    }
+}
+```
