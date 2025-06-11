@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-11 | [🐞 Solve overlapping beams or duplicated draws](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-Solve-overlapping-beams-or-duplicated-draws) |
 | 2025-06-11 | [🐞 PostgreSQL Table Creation & LastModified Timestamp Handling](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-PostgreSQL-Table-Creation-&-LastModified-Timestamp-Handling) |
 | 2025-06-10 | [🐞 Debug `AddOrUpdateRecords` for Bulk Upsert (Insert + Update) with Composite Key (Id, Spec)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250610-(火)-🐞-Debug-`AddOrUpdateRecords`-for-Bulk-Upsert-with-Composite-Key) |
 | 2025-06-09 | [🧠 `InsertRowsAsync` the better version](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-`InsertRowsAsync`-the-better-version) |
