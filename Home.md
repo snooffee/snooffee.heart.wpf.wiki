@@ -3,7 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-06-12 | [🚀 Improve performance by changing `linear search O(N²)` to use the dictionary’s key for O(1) lookup ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250612-(木)-🚀-Improve-performance-by-changing-`linear-search-O(N²)`-to-use-the-dictionary’s-key-for-O(1)-lookup) |
+| 2025-06-12 | [🚀 Improve performance by changing `linear search O(N²)` to use the `dictionary’s key for O(1)` lookup ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250612-(木)-🚀-Improve-performance-by-changing-`linear-search-O(N²)`-to-use-the-dictionary’s-key-for-O(1)-lookup) |
 | 2025-06-11 | [🐞 Solve overlapping beams or duplicated draws](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-Solve-overlapping-beams-or-duplicated-draws) |
 | 2025-06-11 | [🐞 PostgreSQL Table Creation & LastModified Timestamp Handling](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-PostgreSQL-Table-Creation-&-LastModified-Timestamp-Handling) |
 | 2025-06-10 | [🐞 Debug `AddOrUpdateRecords` for Bulk Upsert (Insert + Update) with Composite Key (Id, Spec)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250610-(火)-🐞-Debug-`AddOrUpdateRecords`-for-Bulk-Upsert-with-Composite-Key) |
