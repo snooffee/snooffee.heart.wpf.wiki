@@ -1,5 +1,71 @@
 ### **Optimize** it **properly**:
 
+#### Original code with `O(N²)`
+```csharp
+public static async Task SyncLocalEditsToPostgresAsync(
+string table,
+List<ColumnInfo> columns,
+List<Dictionary<string, object>> editedRows,
+Dictionary<(long Id, string Spec), Dictionary<string, object>> pgRowsDict,
+PostgresUploader pgUploader,
+SqliteReaderHelper sqliteReader)
+{
+    var insertBatch = new List<Dictionary<string, object>>();
+    var updateBatch = new List<Dictionary<string, object>>();
+    var cleanIds = new List<long>();
+
+    foreach (var localRow in editedRows)
+    {
+        if (Convert.ToInt64(localRow["IsEdited"]) == 0) continue;
+
+        var id = Convert.ToInt64(localRow["Id"]);
+        var spec = localRow["Spec"].ToString();
+        var pgRow = pgRowsDict.Values.FirstOrDefault(r =>
+            Convert.ToInt64(r["Id"]) == id && r["Spec"].ToString() == spec);
+        
+        if (pgRow != null)
+        {
+            if (IsPostgresNewer(pgRow, localRow))
+            {
+                // Conflict: PG has newer, mark local as clean
+                cleanIds.Add(id);
+            }
+            else
+            {
+                updateBatch.Add(localRow);
+                cleanIds.Add(id);
+            }
+        }
+        else 
+        {
+            insertBatch.Add(localRow);
+            cleanIds.Add(id);
+        }
+    }
+
+    if (insertBatch.Count > 0)
+    {
+        Console.WriteLine($"　[ Start ] Insert {insertBatch.Count} Rows to Postgres");
+        await pgUploader.InsertDicRowsAsync(table, columns, insertBatch);
+    }
+        
+
+    if (updateBatch.Count > 0)
+    {
+        Console.WriteLine($"　[ Start ] Update {updateBatch.Count} Rows at Postgres");
+        await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+    }
+        
+
+    foreach (var id in cleanIds)
+    {
+        Console.WriteLine($"　[ Start ] Clean up {cleanIds.Count} Ids");
+        sqliteReader.MarkRowAsClean(table, id);
+    }
+        
+}
+```
+
 ---
 
 ## ✅ **Major Problems**
