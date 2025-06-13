@@ -344,4 +344,99 @@ Examples:
 
 ---
 
+# Final Style
+```xml
+<Style x:Key="PotatoMenuItemStyle" TargetType="MenuItem">
+    <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="DeepPink"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Padding" Value="5,3"/>
+    <Setter Property="MinWidth" Value="110"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="MenuItem">
+                <Border x:Name="Border"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="0"
+                    CornerRadius="6"
+                    Padding="{TemplateBinding Padding}"
+                    RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                    </Border.RenderTransform>
 
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 👈 Emoji/Icon -->
+                        <ContentPresenter Grid.Column="0"
+                                      Content="{TemplateBinding Icon}"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,5,0"/>
+
+                        <!-- 👉 Text -->
+                        <ContentPresenter Grid.Column="1"
+                                      ContentSource="Header"
+                                      VerticalAlignment="Center"
+                                      HorizontalAlignment="Left"
+                                      RecognizesAccessKey="True"/>
+                    </Grid>
+                </Border>
+
+                <!-- Animations -->
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Trigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Border"
+                                                 Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleX)"
+                                                 To="1.05" Duration="0:0:0.15" />
+                                    <DoubleAnimation Storyboard.TargetName="Border"
+                                                 Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleY)"
+                                                 To="1.05" Duration="0:0:0.15" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.EnterActions>
+                        <Trigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Border"
+                                                 Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleX)"
+                                                 To="1" Duration="0:0:0.15" />
+                                    <DoubleAnimation Storyboard.TargetName="Border"
+                                                 Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleY)"
+                                                 To="1" Duration="0:0:0.15" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.ExitActions>
+                    </Trigger>
+
+                    <!-- Disabled -->
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+
+    <!-- Default Flat Background Gradient -->
+    <Setter Property="Background">
+        <Setter.Value>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#4ADE80" Offset="0.0"/>
+                <!-- green-400 -->
+                <GradientStop Color="#22C55E" Offset="1.0"/>
+                <!-- green-500 -->
+            </LinearGradientBrush>
+        </Setter.Value>
+    </Setter>
+</Style>
+```
