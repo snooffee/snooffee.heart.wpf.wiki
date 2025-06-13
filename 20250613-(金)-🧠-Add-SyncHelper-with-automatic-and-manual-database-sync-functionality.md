@@ -563,3 +563,124 @@ Wait **5 minutes** — auto sync runs 🔄
 * **WPF App with beautiful emoji feedback** 😄
 * 💼 **Professional and clean project**
 
+---
+
+## ✅ Add Updating the Menu Button Header to「同期要」
+
+setting the button header to 同期要 when MarkAsUnsynced() gets triggered is a useful UX improvement. 
+
+```csharp
+public void MarkAsUnsynced()
+{
+    HasUnsyncedChanges = true;
+    SyncStatus = $"未同期の変更あり ({DateTime.Now:T})";
+    Console.ForegroundColor = ConsoleColor.Gray;
+    Logger.Log($"[お知らせ] {SyncStatus}");
+    Console.ResetColor();
+
+    // NEW! Set the AzureSyncMenuItem header to indicate that sync is needed
+    if (AzureSyncMenuItem != null)
+    {
+        AzureSyncMenuItem.Header = "同期要"; // ← Sets the header to 同期要
+        AzureSyncMenuItem.Background = System.Windows.Media.Brushes.LightPink; // Optional for color emphasis
+        AzureSyncMenuIcon.Text = "⚠️";                // Optional emoji
+    }
+}
+```
+
+
+
+## ✅ **What is `AzureSyncMenuItem`?**
+
+`AzureSyncMenuItem` is **likely a reference to a `MenuItem` control** defined in your WPF **XAML**.
+It represents **the button in your menu** that handles Azure synchronization in your app.
+
+---
+
+### 📌 **Example of where it might be defined (XAML)**
+
+```xml
+<MenuItem x:Name="AzureSyncMenuItem" Header="Azure 同期">
+    <MenuItem.Icon>
+        <TextBlock x:Name="AzureSyncMenuIcon" Text="⚡" />
+    </MenuItem.Icon>
+</MenuItem>
+```
+
+---
+
+### ⚙️ **What it represents in the code-behind (C#):**
+
+* **Type:** `MenuItem`
+* **Purpose:**
+  It’s a **UI button inside a Menu** that the user clicks to perform *Azure synchronization*.
+
+---
+
+## 🖥️ **How it connects:**
+
+| Name                | Type        | Purpose                            |
+| ------------------- | ----------- | ---------------------------------- |
+| `AzureSyncMenuItem` | `MenuItem`  | The whole **menu button**          |
+| `Header`            | `string`    | The **label text** of the button   |
+| `Background`        | `Brush`     | Sets the **color** behind the text |
+| `AzureSyncMenuIcon` | `TextBlock` | Shows the **icon (emoji or text)** |
+
+---
+
+### 📂 **Where `AzureSyncMenuItem` gets connected to the code:**
+
+* In XAML → defined with `x:Name="AzureSyncMenuItem"`, making it accessible in code.
+* In C# → used like this:
+
+```csharp
+AzureSyncMenuItem.Header = "同期要";
+AzureSyncMenuItem.Background = Brushes.Orange;
+```
+
+---
+
+### 🔑 **Why do we use `AzureSyncMenuItem`?**
+
+* To give **visual feedback** to the user about the sync status:
+
+  * ⚡ Ready to sync
+  * ✅ Synced
+  * ❌ Sync failed
+  * ⚠️ Sync required (**同期要**)
+
+---
+
+### 🧩 **Quick Reference Example (full XAML with C# connection):**
+
+```xml
+<MenuItem x:Name="AzureSyncMenuItem" Header="Azure 同期">
+    <MenuItem.Icon>
+        <TextBlock x:Name="AzureSyncMenuIcon" Text="⚡" />
+    </MenuItem.Icon>
+</MenuItem>
+```
+
+```csharp
+private void MarkAsUnsynced()
+{
+    if (AzureSyncMenuItem != null)
+    {
+        AzureSyncMenuItem.Header = "同期要";
+        AzureSyncMenuItem.Background = Brushes.Orange;
+        AzureSyncMenuIcon.Text = "⚠️";
+    }
+}
+```
+
+---
+
+## 🚀 **Summary**
+
+| Element             | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `AzureSyncMenuItem` | The **menu button** for Azure Sync in WPF UI |
+| Type                | `MenuItem` (from `System.Windows.Controls`)  |
+| Purpose             | Visual + Clickable → Starts sync process     |
+
+
