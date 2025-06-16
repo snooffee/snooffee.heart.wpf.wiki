@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-16 | [🐞 Timestamp Handling Strategy](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🐞-Timestamp-Handling-Strategy) |
 | 2025-06-16 | [🧠  WPF UI/UX Refinement](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-WPF-UI-UX-Refinement) |
 | 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
 | 2025-06-13 | [🧠 Add SyncHelper with automatic and manual database sync functionality](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-🧠-Add-SyncHelper-with-automatic-and-manual-database-sync-functionality) |
