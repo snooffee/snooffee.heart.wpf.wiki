@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
 | 2025-06-13 | [🧠 Add SyncHelper with automatic and manual database sync functionality](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-🧠-Add-SyncHelper-with-automatic-and-manual-database-sync-functionality) |
 | 2025-06-13 | [<strong>🥔 Refactor: separate helper classes into individual files </strong>](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-🥔-Refactor:-separate-helper-classes-into-individual-files) |
 | 2025-06-13 | [🧠 Create a Shared Resource](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-Create-a-Shared-Resource) |
