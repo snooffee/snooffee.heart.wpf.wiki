@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-17 | [🚀 Skipping Large Tables in EF Core Data Sync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250617-(火)-🚀-Skipping-Large-Tables-in-EF-Core-Data-Sync) |
 | 2025-06-16 | [🐞 Timestamp Handling Strategy](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🐞-Timestamp-Handling-Strategy) |
 | 2025-06-16 | [🧠  WPF UI/UX Refinement](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-WPF-UI-UX-Refinement) |
 | 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
