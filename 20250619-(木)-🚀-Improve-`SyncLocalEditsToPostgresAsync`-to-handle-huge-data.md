@@ -484,3 +484,316 @@ public async Task InsertDicRowsAsync(string table, List<ColumnInfo> columns, Lis
 ---
 
 
+**If you are using:**
+
+```csharp
+await Postgres.SyncLocalEditsToPostgresStreamingAsync(...)
+```
+
+**→ Then you do NOT need `editedRows` anymore.**
+Why? 👉 **Because** the *streaming* version **reads directly from SQLite** itself using:
+
+```csharp
+await foreach (var localRow in sqliteReader.StreamEditedRows(table)) ...
+```
+
+**→ No need to load everything into memory first.**
+
+---
+
+### ⚡ **Summary of changes:**
+
+| ❗ Current Code                                                            | ✅ Improved Version                        |
+| ------------------------------------------------------------------------- | ----------------------------------------- |
+| `var editedRows = await Postgres.GetEditedRowsAsync(...);`                | ❌ **REMOVE this**                         |
+| `if (editedRows.Count == 0) ...`                                          | ❌ **REMOVE this check**                   |
+| `await Postgres.SyncLocalEditsToPostgresStreamingAsync(...editedRows...)` | ✅ **REMOVE editedRows argument entirely** |
+
+---
+
+## 🎯 **Your updated code should be like this:**
+
+```csharp
+Console.WriteLine($"{new string(' ', 8)}■ ローカルの未同期データを取得中... （{DurationText(DateTime.Now, startTime)} 経過）");
+
+var pgRowsExisting = await pgDownloader.GetRowsByLastModifiedAsync(table, lastSyncTime, "<", startTime).ConfigureAwait(false);
+
+var pgRowsDict = pgRowsExisting
+    .ToDictionary(
+        row => (Convert.ToInt64(row["Id"]), row["Spec"]?.ToString() ?? string.Empty),
+        row => row
+    );
+Console.WriteLine($"{new string(' ', 10)}◎ PostgreSQLからの既存データ取得完了 （{pgRowsDict.Count} 件）");
+
+Console.WriteLine($"{new string(' ', 8)}■ ローカルの編集内容をPostgreSQLに同期中...(Push to PostgreSQL...)");
+await Postgres.SyncLocalEditsToPostgresStreamingAsync(table, columns, pgRowsDict, pgUploader, sqliteReader, startTime)
+    .ConfigureAwait(false);
+```
+
+---
+
+## ❗ Why is this **better**?
+
+| ✅ **Streaming**                 | ❌ **Old style (editedRows)**           |
+| ------------------------------- | -------------------------------------- |
+| **Low memory usage**            | Memory grows with data size            |
+| **Handles 1 row at a time**     | Loads **ALL rows** into memory first   |
+| **Can handle millions of rows** | Out of memory or slowdown for millions |
+| **Progress output easier**      | Must calculate progress yourself       |
+
+---
+
+### 📌 **When should you use `editedRows`?**
+
+**→ Only if you really need to load all rows first** for special processing before uploading. Otherwise → **always use streaming**.
+
+---
+
+✅ Since you are now using **`SyncLocalEditsToPostgresStreamingAsync()`**, the following **can be removed completely**:
+
+```csharp
+Console.WriteLine($"{new string(' ', 8)}■ ローカルの未同期データを取得中... （{DurationText(DateTime.Now, startTime)} 経過）");
+
+var editedRows = await Postgres.GetEditedRowsAsync(sqliteReader, table, startTime);
+if (editedRows.Count == 0)
+{
+    Console.WriteLine($"{new string(' ', 8)}■ 同期するローカルの編集はありません （{DurationText(DateTime.Now, startTime)} 経過）");
+    continue;
+}
+
+totalTransferredRows += editedRows.Count;
+Console.WriteLine($"{new string(' ', 8)}■ ローカルの未同期データ件数: {editedRows.Count} 件 （{DurationText(DateTime.Now, startTime)} 経過）");
+```
+
+---
+
+### ⚡ **Why you can remove:**
+
+1. ✔ `SyncLocalEditsToPostgresStreamingAsync()` **streams rows directly** from SQLite.
+2. ✔ No need to **load all edited rows into memory**.
+3. ✔ `totalTransferredRows` → If you want *counting*, **count rows while streaming** inside the `SyncLocalEditsToPostgresStreamingAsync()` function itself with progress output.
+4. ✔ Progress *can still be printed* **during streaming**. (Already implemented or easy to add.)
+
+---
+
+### ✨ **Suggested replacement to still show progress nicely:**
+
+You **can instead move the progress printing into the streaming function itself**, for example:
+
+```csharp
+if (count % 1000 == 0)
+{
+    Console.WriteLine($"{new string(' ', 8)}→ Processed {count} rows so far... （{PotatoHelper.DurationText(DateTime.Now, startTime)} 経過）");
+}
+```
+
+Already did that earlier ✅.
+
+---
+
+
+
+## ✅ **Do you still need to fetch *all* edited rows upfront?**
+
+**❗Answer: NO**, if your *ResetEditedFlagsAsync()* only needs **IDs**, *not full rows*.
+And **if** you are **already collecting those IDs** *during* the streaming sync, **you don’t need to fetch them twice**.
+
+---
+
+### ⚡ **Example:**
+
+Inside **`SyncLocalEditsToPostgresStreamingAsync()`**:
+
+* As each row **is successfully inserted/updated**, you **add its ID** to a **`List<long> editedRowIds`**.
+* After streaming finishes → call **ResetEditedFlagsAsync()** with that **editedRowIds** list ✅.
+
+---
+
+### ✅ **So, NO need to call** `GetEditedRowsAsync()` **before starting the sync** anymore.
+
+---
+
+## 🎯 **Recommended pattern:**
+
+```csharp
+var editedRowIds = new List<long>();
+
+await Postgres.SyncLocalEditsToPostgresStreamingAsync(
+    table,
+    columns,
+    pgRowsDict,
+    pgUploader,
+    sqliteReader,
+    startTime,
+    editedRowIds // <- collect IDs during the sync!
+);
+
+if (editedRowIds.Count > 0)
+{
+    await Postgres.ResetEditedFlagsAsync(table, editedRowIds, pgUploader, sqliteReader, startTime);
+}
+```
+
+---
+
+## ✍ **Summary:**
+
+| ✅ Need                                                 | 🎯 Solution                                               |
+| ------------------------------------------------------ | --------------------------------------------------------- |
+| Need **edited row IDs** for resetting                  | ✅ **Collect them during streaming.**                      |
+| Need full edited rows first                            | ❌ **Do NOT load all rows upfront anymore.**               |
+| Still need to **reset IsEdited** flags in SQLite after | ✅ **Use `ResetEditedFlagsAsync()` with collected IDs.**   |
+| Want to print **progress** of resetting                | ✅ **You can log count inside `ResetEditedFlagsAsync()`.** |
+
+---
+
+Great — here’s the **full, complete, improved version** of **`SyncLocalEditsToPostgresStreamingAsync()`** with:
+
+* ✅ **Streaming** from SQLite (no loading large lists in memory)
+* ✅ **Progress output**
+* ✅ **Collect edited row IDs for resetting IsEdited flag**
+* ✅ **Batching inserts/updates for performance**
+* ✅ **Professional, production-quality style**
+
+---
+
+## ⭐ **Full Code: `SyncLocalEditsToPostgresStreamingAsync()`**
+
+```csharp
+public static async Task SyncLocalEditsToPostgresStreamingAsync(
+    string table,
+    List<ColumnInfo> columns,
+    Dictionary<(long Id, string Spec), Dictionary<string, object>> pgRowsDict,
+    PostgresUploader pgUploader,
+    SqliteReaderHelper sqliteReader,
+    DateTime startTime,
+    List<long> editedRowIds // 👈 Collect IDs to reset later
+)
+{
+    const int batchSize = 5000;
+    var insertBatch = new List<Dictionary<string, object>>();
+    var updateBatch = new List<Dictionary<string, object>>();
+
+    var processed = 0;
+    var insertedCount = 0;
+    var updatedCount = 0;
+
+    await foreach (var localRow in sqliteReader.ReadEditedRows(table, startTime))
+    {
+        processed++;
+
+        var id = Convert.ToInt64(localRow["Id"]);
+        var spec = localRow["Spec"]?.ToString() ?? string.Empty;
+        var key = (id, spec);
+
+        localRow["IsEdited"] = 0; // Reset locally for upload
+
+        if (pgRowsDict.TryGetValue(key, out var pgRow))
+        {
+            if (!IsPostgresNewer(pgRow, localRow))
+            {
+                updateBatch.Add(localRow);
+                editedRowIds.Add(id);
+            }
+            // else: skip → PostgreSQL already has newer, don't upload, but can optionally track skipped if needed
+        }
+        else
+        {
+            insertBatch.Add(localRow);
+            editedRowIds.Add(id);
+        }
+
+        // Batch insert if full
+        if (insertBatch.Count >= batchSize)
+        {
+            await pgUploader.InsertDicRowsAsync(table, columns, insertBatch);
+            insertedCount += insertBatch.Count;
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"{new string(' ', 10)}● Inserted {insertBatch.Count} rows so far (Total Inserted: {insertedCount}) （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
+            insertBatch.Clear();
+        }
+
+        // Batch update if full
+        if (updateBatch.Count >= batchSize)
+        {
+            await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+            updatedCount += updateBatch.Count;
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"{new string(' ', 10)}● Updated {updateBatch.Count} rows so far (Total Updated: {updatedCount}) （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
+            updateBatch.Clear();
+        }
+
+        // Optional progress log for very large datasets
+        if (processed % 100000 == 0)
+        {
+            Console.ForegroundColor = ConsoleColor.Gray;
+            Console.WriteLine($"{new string(' ', 10)}→ Processed {processed} rows... （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
+        }
+    }
+
+    // Final flush for remaining inserts
+    if (insertBatch.Count > 0)
+    {
+        await pgUploader.InsertDicRowsAsync(table, columns, insertBatch);
+        insertedCount += insertBatch.Count;
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine($"{new string(' ', 10)}● Final Insert: {insertBatch.Count} rows → Total Inserted: {insertedCount} （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+        Console.ResetColor();
+    }
+
+    // Final flush for remaining updates
+    if (updateBatch.Count > 0)
+    {
+        await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+        updatedCount += updateBatch.Count;
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine($"{new string(' ', 10)}● Final Update: {updateBatch.Count} rows → Total Updated: {updatedCount} （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+        Console.ResetColor();
+    }
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine($"{new string(' ', 10)}◎ Sync Completed → Inserted: {insertedCount}, Updated: {updatedCount}, Processed: {processed} rows （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+    Console.ResetColor();
+}
+```
+
+---
+
+## 📚 **Why this is better than previous versions**
+
+| ❗ Problem with old code       | ✅ Improvement in this code                                    |
+| ----------------------------- | ------------------------------------------------------------- |
+| **Memory usage (huge lists)** | Uses `await foreach` with **streaming**. No big memory usage. |
+| **Insert/Update too slow**    | **Batched inserts/updates** with progress every batch.        |
+| **No progress feedback**      | Progress printed every **100,000** rows processed.            |
+| **No ID collection**          | **editedRowIds** collected automatically for IsEdited reset.  |
+
+---
+
+### ✅ **Usage Example:**
+
+```csharp
+var editedRowIds = new List<long>();
+
+await Postgres.SyncLocalEditsToPostgresStreamingAsync(
+    table,
+    columns,
+    pgRowsDict,
+    pgUploader,
+    sqliteReader,
+    startTime,
+    editedRowIds
+);
+
+if (editedRowIds.Count > 0)
+{
+    await Postgres.ResetEditedFlagsAsync(table, editedRowIds, pgUploader, sqliteReader, startTime);
+}
+```
+
+---
+
+
