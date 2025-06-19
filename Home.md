@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-19 | [🚀 Batching, Async, and Streaming Save Your App's Life](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Batching,-Async,-and-Streaming-Save-Your-App's-Life) |
 | 2025-06-19 | [🚀 Optimizing Code ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Optimizing-Code) |
 | 2025-06-17 | [🚀 Skipping Large Tables in EF Core Data Sync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250617-(火)-🚀-Skipping-Large-Tables-in-EF-Core-Data-Sync) |
 | 2025-06-16 | [🐞 Timestamp Handling Strategy](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🐞-Timestamp-Handling-Strategy) |
