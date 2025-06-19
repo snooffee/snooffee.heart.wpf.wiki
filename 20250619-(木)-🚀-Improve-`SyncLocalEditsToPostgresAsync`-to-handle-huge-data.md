@@ -92,24 +92,25 @@ SqliteReaderHelper sqliteReader, DateTime startTime)
 
 ## ✅ Improved Code
 ```csharp
-public static async Task SyncLocalEditsToPostgresAsync(
+public static async Task SyncLocalEditsToPostgresStreamingAsync(
     string table,
     List<ColumnInfo> columns,
     Dictionary<(long Id, string Spec), Dictionary<string, object>> pgRowsDict,
     PostgresUploader pgUploader,
     SqliteReaderHelper sqliteReader,
-    DateTime startTime)
+    DateTime startTime,
+    List<long> editedRowIds // 👈 Collect IDs to reset later
+)
 {
     const int batchSize = 5000;
-    const int progressInterval = 100000;
+    var insertBatch = new List<Dictionary<string, object>>();
+    var updateBatch = new List<Dictionary<string, object>>();
 
-    var insertBatch = new List<Dictionary<string, object>>(batchSize);
-    var updateBatch = new List<Dictionary<string, object>>(batchSize);
-    var cleanIds = new HashSet<long>();
-    int processed = 0;
-    int totalProcessed = 0;
+    var processed = 0;
+    var insertedCount = 0;
+    var updatedCount = 0;
 
-    await foreach (var localRow in sqliteReader.StreamEditedRows(table))
+    await foreach (var localRow in sqliteReader.ReadEditedRows(table, startTime))
     {
         processed++;
 
@@ -117,57 +118,81 @@ public static async Task SyncLocalEditsToPostgresAsync(
         var spec = localRow["Spec"]?.ToString() ?? string.Empty;
         var key = (id, spec);
 
-        localRow["IsEdited"] = 0;
+        localRow["IsEdited"] = 0; // Reset locally for upload
 
         if (pgRowsDict.TryGetValue(key, out var pgRow))
         {
-            if (IsPostgresNewer(pgRow, localRow))
-            {
-                cleanIds.Add(id);
-            }
-            else
+            if (!IsPostgresNewer(pgRow, localRow))
             {
                 updateBatch.Add(localRow);
-                cleanIds.Add(id);
+                editedRowIds.Add(id);
             }
+            // else: skip → PostgreSQL already has newer, don't upload, but can optionally track skipped if needed
         }
         else
         {
             insertBatch.Add(localRow);
-            cleanIds.Add(id);
+            editedRowIds.Add(id);
         }
 
-        // ✅ Upload batch when full
+        // Batch insert if full
         if (insertBatch.Count >= batchSize)
         {
             await pgUploader.InsertDicRowsAsync(table, columns, insertBatch);
+            insertedCount += insertBatch.Count;
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"{new string(' ', 10)}● Inserted {insertBatch.Count} rows so far (Total Inserted: {insertedCount}) （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
             insertBatch.Clear();
         }
+
+        // Batch update if full
         if (updateBatch.Count >= batchSize)
         {
             await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+            updatedCount += updateBatch.Count;
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"{new string(' ', 10)}● Updated {updateBatch.Count} rows so far (Total Updated: {updatedCount}) （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
             updateBatch.Clear();
         }
 
-        if (processed % progressInterval == 0)
+        // Optional progress log for very large datasets
+        if (processed % 100000 == 0)
         {
-            Console.WriteLine($"{new string(' ', 8)}→ Processed {processed} rows... ({PotatoHelper.DurationText(DateTime.Now, startTime)})");
+            Console.ForegroundColor = ConsoleColor.Gray;
+            Console.WriteLine($"{new string(' ', 10)}→ Processed {processed} rows... （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+            Console.ResetColor();
         }
-
-        totalProcessed++;
     }
 
-    // Flush remaining batches
+    // Final flush for remaining inserts
     if (insertBatch.Count > 0)
+    {
         await pgUploader.InsertDicRowsAsync(table, columns, insertBatch);
-    if (updateBatch.Count > 0)
-        await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+        insertedCount += insertBatch.Count;
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine($"{new string(' ', 10)}● Final Insert: {insertBatch.Count} rows → Total Inserted: {insertedCount} （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+        Console.ResetColor();
+    }
 
-    Console.WriteLine($"{new string(' ', 8)}◎ Local → PostgreSQL Sync Completed: {totalProcessed} rows processed ({PotatoHelper.DurationText(DateTime.Now, startTime)})");
+    // Final flush for remaining updates
+    if (updateBatch.Count > 0)
+    {
+        await pgUploader.UpdateDicRowsAsync(table, columns, updateBatch);
+        updatedCount += updateBatch.Count;
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine($"{new string(' ', 10)}● Final Update: {updateBatch.Count} rows → Total Updated: {updatedCount} （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+        Console.ResetColor();
+    }
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine($"{new string(' ', 10)}◎ Sync Completed → Inserted: {insertedCount}, Updated: {updatedCount}, Processed: {processed} rows （{PotatoHelper.DurationText(DateTime.Now, startTime)}）");
+    Console.ResetColor();
 }
 
+
 ```
-Great question — and you’re *really* thinking at **scale** now (💯 *respect* for that).
 
 The **code you posted is *good*** — but to **handle 100 million (100,000,000) rows**, **it’s *NOT* enough** for maximum performance or memory safety.
 
