@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-24 | [🧠 Plot Graph with Python ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250624-(火)-🧠-Plot-Graph-with-Python) |
 | 2025-06-19 | [🚀 Further Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Further-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
 | 2025-06-19 | [🚀 Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
 | 2025-06-19 | [🚀 Batching, Async, and Streaming Save Your App's Life](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Batching,-Async,-and-Streaming-Save-Your-App's-Life) |
