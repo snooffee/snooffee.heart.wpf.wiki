@@ -80,7 +80,7 @@ plt.show()
 
 ## 🖼️ グラフ画像
 
-![データ量と同期時間の関係グラフ](sync_time_graph.png)
+![sync_time_graph](https://github.com/user-attachments/assets/4f70bcf8-bf43-4c89-b4b9-18530bc6b81b)
 
 ## 📌 使用データ
 
