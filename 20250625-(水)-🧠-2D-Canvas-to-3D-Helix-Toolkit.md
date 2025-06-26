@@ -121,3 +121,117 @@ Your 2D shapes will be visualized in 3D, each shape mapped to a proper 3D counte
 * Animate extrusion height
 * Allow user to select 2D shapes and convert one-by-one
 * Save 3D data back to database
+
+---
+
+Perform **Boolean operations (Union, Subtract, Intersect)** in **pure C#**, **without Open CASCADE**, your best option is:
+
+## ✅ [Geometry3Sharp](https://github.com/gradientspace/geometry3Sharp) (by GradientSpace)
+
+### 📌 Summary:
+
+* ✅ Pure C#
+* ✅ Open-source (MIT License)
+* ✅ Supports Boolean operations on **triangle meshes**
+* ✅ Actively maintained
+* ✅ Easy to integrate with **Helix Toolkit** for rendering
+
+---
+
+### ✨ Features:
+
+* `MeshBoolean.Union(meshA, meshB)`
+* `MeshBoolean.Subtract(meshA, meshB)`
+* `MeshBoolean.Intersect(meshA, meshB)`
+* Works on `DMesh3` objects
+* Can convert to `MeshGeometry3D` for Helix rendering
+
+---
+
+### 📦 Installation:
+
+```sh
+Install-Package geometry3Sharp
+```
+
+---
+
+### 🧪 Simple Example (Union)
+
+```csharp
+using g3;
+
+// Create two meshes
+DMesh3 meshA = MeshGenerators.MakeSphere(1.0f, 32, 16);
+DMesh3 meshB = MeshGenerators.MakeBox3f(new Box3f(new Vector3f(-0.5f, -0.5f, 0.0f), new Vector3f(0.5f, 0.5f, 1.0f)));
+
+// Perform Boolean union
+MeshBoolean boolean = new MeshBoolean(meshA, meshB);
+DMesh3 resultMesh = boolean.Compute(BooleanOp.Union);
+```
+
+---
+
+### 📤 Convert to Helix `MeshGeometry3D`
+
+```csharp
+using HelixToolkit.Wpf;
+using System.Windows.Media.Media3D;
+
+MeshGeometry3D ConvertToHelixMesh(DMesh3 dmesh)
+{
+    var builder = new MeshBuilder(false, false);
+    foreach (var tri in dmesh.Triangles())
+    {
+        var a = dmesh.GetVertex(tri.a);
+        var b = dmesh.GetVertex(tri.b);
+        var c = dmesh.GetVertex(tri.c);
+
+        builder.AddTriangle(
+            new Point3D(a.x, a.y, a.z),
+            new Point3D(b.x, b.y, b.z),
+            new Point3D(c.x, c.y, c.z)
+        );
+    }
+
+    return builder.ToMesh();
+}
+```
+
+---
+
+### 🧩 Display in Helix Toolkit:
+
+```xml
+<hx:HelixViewport3D>
+    <hx:SunLight />
+    <ModelVisual3D x:Name="ResultModel" />
+</hx:HelixViewport3D>
+```
+
+```csharp
+ResultModel.Content = new GeometryModel3D
+{
+    Geometry = ConvertToHelixMesh(resultMesh),
+    Material = Materials.Blue
+};
+```
+
+---
+
+### 🔁 Summary
+
+| Feature             | Supported (Geometry3Sharp) |
+| ------------------- | -------------------------- |
+| Union               | ✅ Yes                      |
+| Subtract            | ✅ Yes                      |
+| Intersect           | ✅ Yes                      |
+| Pure C#             | ✅ Yes                      |
+| Works with Helix    | ✅ Yes (via MeshGeometry3D) |
+| Complex CAD BRep    | ❌ No                       |
+| Parametric Modeling | ❌ No                       |
+
+---
+
+### Next full working sample project combining **Geometry3Sharp + HelixToolkit** to do Boolean union in 3D
+
