@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-27 | [🧠🥔 Smart ComboBox Setup in WPF with Tag Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250627-(金)-🧠🥔-Smart-ComboBox-Setup-in-WPF-with-Tag-Binding) |
 | 2025-06-26 | [🧠🥔 ComboBox with Selectable and Custom Input](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-🧠🥔-ComboBox-with-Selectable-and-Custom-Input) |
 | 2025-06-26 | [🧠 WPF Button Styling Guide – Unified Styling with Dynamic Triggers ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-🧠-WPF-Button-Styling-Guide–Unified-Styling-with-Dynamic-Triggers) |
 | 2025-06-26 | [✏ Remedy Setting Spec with feature branch Remedy_Spec](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-✏-Remedy-Setting-Spec-with-feature-branch-Remedy_Spec) |
