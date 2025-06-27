@@ -1,0 +1,645 @@
+## 🚀 Method 1: ComboBox Without Using `Tag` 🏷️
+
+We tell each ComboBox what numbers to show **in code**, one by one.
+
+---
+
+### ✨ Step 1: Setup ComboBox in XAML
+
+This is how we create a ComboBox on the screen:
+
+```xml
+<ComboBox x:Name="SangiTanpen"
+          Grid.Column="3"
+          Margin="1,1,1,5"
+          Loaded="SangiTanpen_Loaded"
+          Text="{Binding SangiTanpenText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+```
+
+The important part is:
+🔄 `Loaded="SangiTanpen_Loaded"` — This tells WPF to run a method in our code when the ComboBox appears.
+
+---
+
+### ✨ Step 2: Create a ComboBox Helper 🛠️
+
+We create a shared tool called a **Helper Class**, so we can reuse the logic for all ComboBoxes.
+
+```csharp
+public static class ComboBoxHelper
+{
+    public static void LoadWithItems(System.Windows.Controls.ComboBox comboBox, List<int> items, TextChangedEventHandler handler)
+    {
+        comboBox.ItemsSource = items;
+
+        var textBox = PotatoHelper.GetComboBoxEditableTextBox(comboBox);
+        if (textBox != null)
+        {
+            textBox.TextChanged -= handler;
+            textBox.TextChanged += handler;
+        }
+    }
+}
+```
+
+💡 **Why use this?**
+This keeps your code clean and reduces repetition. No more copy-pasting for each ComboBox!
+
+---
+
+### ✨ Step 3: Use the Helper from Your Code
+
+```csharp
+private void SangiTanpen_Loaded(object sender, RoutedEventArgs e)
+{
+    if (sender is ComboBox comboBox)
+    {
+        ComboBoxHelper.LoadWithItems(comboBox, new List<int> { 24, 25, 26, 27, 28, 29, 30 }, TextBoxOrComboBox_TextChanged);
+    }
+}
+```
+
+🧠 Now, whenever the ComboBox appears, it will:
+
+* ✅ Load a list of numbers
+* ✅ Allow users to also type in custom values
+* ✅ React to changes in real-time!
+
+---
+
+### ✨ Bonus: Use One-Line Code 🧪
+
+Want to write less and do more? Use this shortcut:
+
+```csharp
+private void SangiTanpen_Loaded(object sender, RoutedEventArgs e)
+    => ComboBoxHelper.LoadWithItems((ComboBox)sender, new List<int> { 24, 25, 26, 27, 28, 29, 30 }, TextBoxOrComboBox_TextChanged);
+```
+
+📌 Use this only if you’re sure `sender` is always a ComboBox!
+
+---
+
+## 🎯 Method 2: Use `Tag` for Simpler Setup 🏷️
+
+Instead of writing numbers in your C# code, you can write them right in the XAML using `Tag`!
+
+---
+
+### ✨ Step 1: Write Tag Values in XAML
+
+```xml
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="40,48,50,60" />
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="24,25,26,27,28,29,30" />
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="15,20,25,30,35,40,45,50" />
+```
+
+🎉 You just told the ComboBox what numbers to show!
+
+---
+
+### ✨ Step 2: Update the Helper to Read the Tag 📥
+
+```csharp
+public static class ComboBoxHelper
+{
+    public static void LoadWithTagItems(ComboBox comboBox, TextChangedEventHandler handler)
+    {
+        if (comboBox.Tag is string tagString)
+        {
+            var items = tagString.Split(',')
+                                 .Select(s => int.TryParse(s.Trim(), out var value) ? value : (int?)null)
+                                 .Where(i => i.HasValue)
+                                 .Select(i => i.Value)
+                                 .ToList();
+
+            comboBox.ItemsSource = items;
+        }
+
+        var textBox = PotatoHelper.GetComboBoxEditableTextBox(comboBox);
+        if (textBox != null)
+        {
+            textBox.TextChanged -= handler;
+            textBox.TextChanged += handler;
+        }
+    }
+}
+```
+
+👀 This looks at the `Tag`, splits it by commas, and turns it into a list of numbers for the ComboBox.
+
+---
+
+### ✨ Step 3: Use One Handler for All ComboBoxes 🧠
+
+```csharp
+private void ComboBox_TagBased_Loaded(object sender, RoutedEventArgs e)
+{
+    if (sender is ComboBox comboBox)
+    {
+        ComboBoxHelper.LoadWithTagItems(comboBox, TextBoxOrComboBox_TextChanged);
+    }
+}
+```
+
+📦 Done! One handler for all ComboBoxes using tags — super clean!
+
+---
+
+## ✅ Final Summary Table 🗂️
+
+| 🧩 Part        | 📝 What to Do                                    |
+| -------------- | ------------------------------------------------ |
+| 🧾 XAML        | Use `Tag="..."` to specify numbers               |
+| 💻 Code-behind | Use one shared `ComboBox_TagBased_Loaded` method |
+| 🛠️ Helper     | Add logic to parse numbers from the `Tag` string |
+
+---
+
+## 👏 You Did It!
+
+You’ve learned:
+
+* How to make ComboBoxes show number lists ✅
+* How to let users also type in custom values ✅
+* How to reduce code duplication using helpers ✅
+* How to make it even simpler using `Tag` ✅
+
+## 🎨 ComboBoxTemplate.xaml
+
+```xml
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:theme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero2">
+
+    <Style x:Key="FocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <SolidColorBrush x:Key="TextBox.Static.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <Style x:Key="ComboBoxEditableTextBox" TargetType="{x:Type TextBox}">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="AllowDrop" Value="true"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <ScrollViewer x:Name="PART_ContentHost" Background="Transparent" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <SolidColorBrush x:Key="ComboBox.Static.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Glyph" Color="{DynamicResource cor_ThemeForeground}"/>
+
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Background" Color="{DynamicResource cor_ThemeTextBoxBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Background" Color="Transparent"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Border" Color="Transparent"/>
+    
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Glyph" Color="{DynamicResource cor_ThemeForeground}"/>
+    
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+
+    <!--<LinearGradientBrush x:Key="ComboBox.MouseOver.Editable.Button.Background" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFEBF4FC" Offset="0.0"/>
+        <GradientStop Color="#FFDCECFC" Offset="1.0"/>
+    </LinearGradientBrush>-->
+    <!--<SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Button.Background" Color="{DynamicResource cor_ThemeTextBoxBackgroundEditable}"/>-->
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Button.Background" Color="{DynamicResource cor_ThemeTextBoxBackgroundEditable}"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Button.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+
+    <!--<LinearGradientBrush x:Key="ComboBox.Pressed.Background" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFDAECFC" Offset="0.0"/>
+        <GradientStop Color="#FFC4E0FC" Offset="1.0"/>
+    </LinearGradientBrush>-->
+    <SolidColorBrush x:Key="ComboBox.Pressed.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Glyph" Color="{DynamicResource cor_ThemeForeground}"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Background" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+    <!--<LinearGradientBrush x:Key="ComboBox.Pressed.Editable.Button.Background" EndPoint="0,1" StartPoint="0,0">
+        <GradientStop Color="#FFDAEBFC" Offset="0.0"/>
+        <GradientStop Color="#FFC4E0FC" Offset="1.0"/>
+    </LinearGradientBrush>-->
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Button.Background" Color="{DynamicResource cor_ThemeBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Button.Border" Color="{DynamicResource cor_ThemeBorder}"/>
+
+    <!--<SolidColorBrush x:Key="ComboBox.Disabled.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Border" Color="#FFD9D9D9"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Glyph" Color="#FFBFBFBF"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Background" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Border" Color="#FFBFBFBF"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Background" Color="Transparent"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Border" Color="Transparent"/>-->
+    <SolidColorBrush x:Key="ComboBox.Disabled.Background" Color="{DynamicResource cor_ThemeDisabledBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Border" Color="{DynamicResource cor_ThemeDisabledBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Background" Color="{DynamicResource cor_ThemeDisabledBackground}"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Border" Color="{DynamicResource cor_ThemeDisabledBorder}"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Background" Color="Transparent"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Border" Color="Transparent"/>
+
+    <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="IsTabStop" Value="false"/>
+        <Setter Property="Focusable" Value="false"/>
+        <Setter Property="ClickMode" Value="Press"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border x:Name="templateRoot" Background="{StaticResource ComboBox.Static.Background}" BorderBrush="{StaticResource ComboBox.Static.Border}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
+                        <Border x:Name="splitBorder" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Right" Margin="0" SnapsToDevicePixels="true" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}">
+                            <Path x:Name="arrow" Data="F1 M 0,0 L 2.667,2.66665 L 5.3334,0 L 5.3334,-1.78168 L 2.6667,0.88501 L0,-1.78168 L0,0 Z" Fill="{StaticResource ComboBox.Static.Glyph}" HorizontalAlignment="Center" Margin="0" VerticalAlignment="Center"/>
+                        </Border>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="true"/>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="false"/>
+                                <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Mode=Self}}" Value="false"/>
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.Static.Editable.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.Static.Editable.Border}"/>
+                            <Setter Property="Background" TargetName="splitBorder" Value="{StaticResource ComboBox.Static.Editable.Button.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="splitBorder" Value="{StaticResource ComboBox.Static.Editable.Button.Border}"/>
+                        </MultiDataTrigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <!--<Setter Property="Fill" TargetName="arrow" Value="{StaticResource ComboBox.MouseOver.Glyph}"/>-->
+                            <Setter Property="Fill" TargetName="arrow" Value="{StaticResource ComboBox.MouseOver.Glyph}"/>
+                            <Setter Property="Background" TargetName="splitBorder" Value="{DynamicResource cor_brush_ThemeBackgroundMouseOver}"/>
+                        </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="false"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.MouseOver.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.MouseOver.Border}"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="true"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.MouseOver.Editable.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.MouseOver.Editable.Border}"/>
+                            <Setter Property="Background" TargetName="splitBorder" Value="{StaticResource ComboBox.MouseOver.Editable.Button.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="splitBorder" Value="{StaticResource ComboBox.MouseOver.Editable.Button.Border}"/>
+                        </MultiDataTrigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter Property="Fill" TargetName="arrow" Value="{StaticResource ComboBox.Pressed.Glyph}"/>
+                        </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="false"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.Pressed.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.Pressed.Border}"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Mode=Self}}" Value="true"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="true"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.Pressed.Editable.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.Pressed.Editable.Border}"/>
+                            <Setter Property="Background" TargetName="splitBorder" Value="{StaticResource ComboBox.Pressed.Editable.Button.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="splitBorder" Value="{StaticResource ComboBox.Pressed.Editable.Button.Border}"/>
+                        </MultiDataTrigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <!--<Setter Property="Fill" TargetName="arrow" Value="{StaticResource ComboBox.Disabled.Glyph}"/>-->
+                            <Setter Property="Background" TargetName="splitBorder" Value="{DynamicResource cor_brush_ThemeDisabledBackground}"/>
+                        </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}" Value="false"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="false"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.Disabled.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.Disabled.Border}"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Mode=Self}}" Value="false"/>
+                                <Condition Binding="{Binding IsEditable, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" Value="true"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" TargetName="templateRoot" Value="{StaticResource ComboBox.Disabled.Editable.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="templateRoot" Value="{StaticResource ComboBox.Disabled.Editable.Border}"/>
+                            <Setter Property="Background" TargetName="splitBorder" Value="{StaticResource ComboBox.Disabled.Editable.Button.Background}"/>
+                            <Setter Property="BorderBrush" TargetName="splitBorder" Value="{StaticResource ComboBox.Disabled.Editable.Button.Border}"/>
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <ControlTemplate x:Key="ComboBoxEditableTemplate" TargetType="{x:Type ComboBox}">
+        <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource Mode=TemplatedParent}}" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                <theme:SystemDropShadowChrome x:Name="shadow" Color="Transparent" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                    <Border x:Name="dropDownBorder" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1">
+                        <ScrollViewer x:Name="DropDownScrollViewer">
+                            <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                                <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                                    <Rectangle x:Name="opaqueRect" Fill="{Binding Background, ElementName=dropDownBorder}" Height="{Binding ActualHeight, ElementName=dropDownBorder}" Width="{Binding ActualWidth, ElementName=dropDownBorder}"/>
+                                </Canvas>
+                                <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </Grid>
+                        </ScrollViewer>
+                    </Border>
+                </theme:SystemDropShadowChrome>
+            </Popup>
+            <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}"/>
+            <Border x:Name="border" Background="{StaticResource TextBox.Static.Background}" Margin="{TemplateBinding BorderThickness}">
+                <TextBox x:Name="PART_EditableTextBox" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="{TemplateBinding Padding}" Style="{StaticResource ComboBoxEditableTextBox}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="false">
+                <Setter Property="Opacity" TargetName="border" Value="0.56"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="true">
+                <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+            <Trigger Property="HasDropShadow" SourceName="PART_Popup" Value="true">
+                <Setter Property="Margin" TargetName="shadow" Value="0,0,5,5"/>
+                <Setter Property="Color" TargetName="shadow" Value="#71000000"/>
+            </Trigger>
+            <Trigger Property="HasItems" Value="false">
+                <Setter Property="Height" TargetName="dropDownBorder" Value="95"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsGrouping" Value="true"/>
+                    <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="ScrollViewer.CanContentScroll" Value="false"/>
+            </MultiTrigger>
+            <Trigger Property="ScrollViewer.CanContentScroll" SourceName="DropDownScrollViewer" Value="false">
+                <Setter Property="Canvas.Top" TargetName="opaqueRect" Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}"/>
+                <Setter Property="Canvas.Left" TargetName="opaqueRect" Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="ComboBoxTemplate" TargetType="{x:Type ComboBox}">
+        <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Popup x:Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Margin="1" Placement="Bottom" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                <theme:SystemDropShadowChrome x:Name="shadow" Color="Transparent" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                    <Border x:Name="dropDownBorder" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}" BorderThickness="1">
+                        <ScrollViewer x:Name="DropDownScrollViewer">
+                            <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
+                                <Canvas x:Name="canvas" HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
+                                    <Rectangle x:Name="opaqueRect" Fill="{Binding Background, ElementName=dropDownBorder}" Height="{Binding ActualHeight, ElementName=dropDownBorder}" Width="{Binding ActualWidth, ElementName=dropDownBorder}"/>
+                                </Canvas>
+                                <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </Grid>
+                        </ScrollViewer>
+                    </Border>
+                </theme:SystemDropShadowChrome>
+            </Popup>
+            <ToggleButton x:Name="toggleButton" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Grid.ColumnSpan="2" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}"/>
+            <ContentPresenter x:Name="contentPresenter" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="HasDropShadow" SourceName="PART_Popup" Value="true">
+                <Setter Property="Margin" TargetName="shadow" Value="0,0,5,5"/>
+                <Setter Property="Color" TargetName="shadow" Value="#71000000"/>
+            </Trigger>
+            <Trigger Property="HasItems" Value="false">
+                <Setter Property="Height" TargetName="dropDownBorder" Value="95"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsGrouping" Value="true"/>
+                    <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="ScrollViewer.CanContentScroll" Value="false"/>
+            </MultiTrigger>
+            <Trigger Property="ScrollViewer.CanContentScroll" SourceName="DropDownScrollViewer" Value="false">
+                <Setter Property="Canvas.Top" TargetName="opaqueRect" Value="{Binding VerticalOffset, ElementName=DropDownScrollViewer}"/>
+                <Setter Property="Canvas.Left" TargetName="opaqueRect" Value="{Binding HorizontalOffset, ElementName=DropDownScrollViewer}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type ComboBox}">
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+        <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
+        <!--<Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"/>-->
+        <Setter Property="Foreground" Value="{StaticResource ComboBox.Static.Glyph}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="IsEditable" Value="True"/>
+        <Setter Property="IsReadOnly" Value="False"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="Both"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+        <Setter Property="Template" Value="{StaticResource ComboBoxTemplate}"/>
+        <Style.Triggers>
+            <Trigger Property="IsEditable" Value="true">
+                <Setter Property="IsTabStop" Value="false"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="Template" Value="{StaticResource ComboBoxEditableTemplate}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="White" />
+        <Style.Triggers>
+            <!-- Selected item in the dropdown list -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
+```
+
+---
+---
+
+## Method 1 : Create or Use a Helper Class without Tag
+
+
+### ✅ XAML:
+
+```xml
+<ComboBox x:Name="SangiTanpen" 
+          Grid.Column="3"
+          Margin="1,1,1,5"
+          Loaded="SangiTanpen_Loaded"
+          Text="{Binding SangiTanpenText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+```
+
+### ✅create a static class:
+
+```csharp
+public static class ComboBoxHelper
+{
+    public static void LoadWithItems(System.Windows.Controls.ComboBox comboBox, List<int> items, TextChangedEventHandler handler)
+    {
+        comboBox.ItemsSource = items;
+
+        var textBox = PotatoHelper.GetComboBoxEditableTextBox(comboBox);
+        if (textBox != null)
+        {
+            textBox.TextChanged -= handler;
+            textBox.TextChanged += handler;
+        }
+    }
+}
+```
+
+> Note: You can’t directly use `TextBoxOrComboBox_TextChanged` from another class unless you pass it in as a parameter (like above) **or** make it accessible statically.
+
+---
+
+### ✅ Update Your Event Handlers
+
+Back in your main class (e.g. code-behind or view), pass the correct arguments:
+
+```csharp
+private void SangiChohen_Loaded(object sender, RoutedEventArgs e)
+{
+    if (sender is System.Windows.Controls.ComboBox comboBox)
+    {
+        ComboBoxHelper.LoadWithItems(comboBox, new List<int> { 40, 48, 50, 60 }, TextBoxOrComboBox_TextChanged);
+    }
+}
+
+private void SangiTanpen_Loaded(object sender, RoutedEventArgs e)
+{
+    if (sender is System.Windows.Controls.ComboBox comboBox)
+    {
+        ComboBoxHelper.LoadWithItems(comboBox, new List<int> { 24, 25, 26, 27, 28, 29, 30 }, TextBoxOrComboBox_TextChanged);
+    }
+}
+```
+
+---
+
+### ✅ Bonus: Use One-Liners
+
+You can simplify even more with expression-bodied methods:
+
+```csharp
+private void SangiChohen_Loaded(object sender, RoutedEventArgs e)
+    => ComboBoxHelper.LoadWithItems((ComboBox)sender, new List<int> { 40, 48, 50, 60 }, TextBoxOrComboBox_TextChanged);
+
+private void SangiTanpen_Loaded(object sender, RoutedEventArgs e)
+    => ComboBoxHelper.LoadWithItems((ComboBox)sender, new List<int> { 24, 25, 26, 27, 28, 29, 30 }, TextBoxOrComboBox_TextChanged);
+
+private void SangiNemakiChohen_Loaded(object sender, RoutedEventArgs e)
+    => ComboBoxHelper.LoadWithItems((ComboBox)sender, new List<int> { 40, 48, 50, 60 }, TextBoxOrComboBox_TextChanged);
+
+private void SangiNemakiTanpen_Loaded(object sender, RoutedEventArgs e)
+    => ComboBoxHelper.LoadWithItems((ComboBox)sender, new List<int> { 15, 20, 25, 30, 35, 40, 45, 50 }, TextBoxOrComboBox_TextChanged);
+
+```
+
+*(assuming you’re confident `sender` is always a `ComboBox`)*
+
+---
+
+## Method 2 : Create or Use a Helper Class with Tag
+
+To simplify your `ComboBox` setup using the **`Tag`** property instead of hardcoding `List<int>` in each `Loaded` handler, follow this approach:
+
+---
+
+## ✅ Step-by-step Conversion to Tag-based Design
+
+### 1. ✅ XAML — Set the `Tag` property as a comma-separated string:
+
+```xml
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="40,48,50,60" />
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="24,25,26,27,28,29,30" />
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="40,48,50,60" />
+<ComboBox Loaded="ComboBox_TagBased_Loaded" Tag="15,20,25,30,35,40,45,50" />
+```
+
+---
+
+### 2. ✅ C# — Update your `ComboBoxHelper` with a method that parses `Tag`
+
+```csharp
+public static class ComboBoxHelper
+{
+    public static void LoadWithTagItems(ComboBox comboBox, TextChangedEventHandler handler)
+    {
+        if (comboBox.Tag is string tagString)
+        {
+            var items = tagString.Split(',')
+                                 .Select(s => int.TryParse(s.Trim(), out var value) ? value : (int?)null)
+                                 .Where(i => i.HasValue)
+                                 .Select(i => i.Value)
+                                 .ToList();
+
+            comboBox.ItemsSource = items;
+        }
+
+        var textBox = PotatoHelper.GetComboBoxEditableTextBox(comboBox);
+        if (textBox != null)
+        {
+            textBox.TextChanged -= handler;
+            textBox.TextChanged += handler;
+        }
+    }
+}
+```
+
+---
+
+### 3. ✅ C# — Replace all individual handlers with one shared method
+
+```csharp
+private void ComboBox_TagBased_Loaded(object sender, RoutedEventArgs e)
+{
+    if (sender is ComboBox comboBox)
+    {
+        ComboBoxHelper.LoadWithTagItems(comboBox, TextBoxOrComboBox_TextChanged);
+    }
+}
+```
+
+---
+
+## ✅ Summary
+
+| Location    | Action                                         |
+| ----------- | ---------------------------------------------- |
+| XAML        | Set `Tag="..."` with your numeric list         |
+| Code-behind | Use a single `ComboBox_TagBased_Loaded` method |
+| Helper      | Add a parser that reads integers from `Tag`    |
+
+---
+
