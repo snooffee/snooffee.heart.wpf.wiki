@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-06-30 | [🧠 Async Data Loading in WPF Constructors Using Loaded Event](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Async-Data-Loading-in-WPF-Constructors-Using-Loaded-Event) |
 | 2025-06-30 | [🧠 Trigger a Function When Pressing ENTER After Editing a Row in a WPF DataGrid ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Trigger-a-Function-When-Pressing-ENTER-After-Editing-a-Row-in-a-WPF-DataGrid) |
 | 2025-06-27 | [🧠 Handle Empty Values in DataGrid Using -999 with Converter and Warning Message](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250627-(金)-🧠🥔-Handle-Empty-Values-in-DataGrid-Using--999-with-Converter-and-Warning-Message) |
 | 2025-06-27 | [🧠🥔 Smart ComboBox Setup in WPF with Tag Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250627-(金)-🧠🥔-Smart-ComboBox-Setup-in-WPF-with-Tag-Binding) |
