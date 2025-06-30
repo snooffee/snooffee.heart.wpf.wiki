@@ -131,3 +131,19 @@ private async Task UpdateBeamDataAsync()
 ```
 
 ---
+
+## 🧠 Key Concept: What is `DataGridCellEditEndingEventArgs`?
+
+`DataGridCellEditEndingEventArgs` is a class that provides **event data** for the `CellEditEnding` event of a `DataGrid`.
+It tells you:
+
+| Property         | Description                                            |
+| ---------------- | ------------------------------------------------------ |
+| `Column`         | The column that is being edited.                       |
+| `Row`            | The row that is being edited.                          |
+| `EditingElement` | The actual UI element being edited (like a `TextBox`). |
+| `EditAction`     | Tells whether the edit is being committed or canceled. |
+
+Even though we aren't using it directly in this tutorial, we're setting up the event as `UpdateDataAfterEnter(EventHandler<DataGridCellEditEndingEventArgs>)` so that **if needed in the future**, we can pass info about the row or cell being edited.
+
+---
