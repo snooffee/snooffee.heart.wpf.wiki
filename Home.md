@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-01 | [🧠 Include `ZeroToEmptyStringConverter` into `CreateCellTemplate` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-Include-`ZeroToEmptyStringConverter`-into-`CreateCellTemplate`) |
 | 2025-07-01 | [🧠 `await` inside a constructor](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-await-inside-a-constructor) |
 |------------|------------------------------------------------|
 | 2025-06-30 | [🧠🥔 DataGrid (Conditional Input Fields & Input Validation)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Conditional-Input-Fields-&-Input-Validation-in-WPF-DataGrid) |
