@@ -3,6 +3,8 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-01 | [🧠 `await` inside a constructor](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-await-inside-a-constructor) |
+|------------|------------------------------------------------|
 | 2025-06-30 | [🧠🥔 DataGrid (Conditional Input Fields & Input Validation)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Conditional-Input-Fields-&-Input-Validation-in-WPF-DataGrid) |
 | 2025-06-30 | [🧠 Async Data Loading in WPF Constructors Using Loaded Event](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Async-Data-Loading-in-WPF-Constructors-Using-Loaded-Event) |
 | 2025-06-30 | [🧠 Trigger a Function When Pressing ENTER After Editing a Row in a WPF DataGrid ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Trigger-a-Function-When-Pressing-ENTER-After-Editing-a-Row-in-a-WPF-DataGrid) |
@@ -46,6 +48,7 @@
 | 2025-06-02 | [🧠 View Azure PostgreSQL Data in Azure Cloud Shell](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-View-Azure-PostgreSQL-Data-in-Azure-Cloud-Shell) |
 | 2025-06-02 | [🧠 Connect to Azure Database for PostgreSQL flexible servers](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Connect-to-Azure-Database-for-PostgreSQL-flexible-servers) |
 | 2025-06-02 | [🐞 Fix .NET SDK Version and Stabilize CI Workflow for FwCAD](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Fix-.NET-SDK-Version-and-Stabilize-CI-Workflow-for-FwCAD) |
+|------------|------------------------------------------------|
 | 2025-05-29 | [🐞 SQLite->Postgresql->SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250529-(木)-SQLite-to-Postgresql-to-SQLite) |
 | 2025-05-28 | [🔎 Synchronizing Edited Rows Between SQLite and PostgreSQL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Synchronizing-Edited-Rows-Between-SQLite-and-PostgreSQL) |
 | 2025-05-28 | [🧠 Pull and Push Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Pull-and-Push-Database) |
@@ -88,6 +91,7 @@
 | 2025-05-02 | [🧠 async Task (Dispatcher.Yield)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task-Dispatcher.Yield) |
 | 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
 | 2025-05-01 | [🧠 async Task](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task) |
+|------------|------------------------------------------------|
 | 2025-04-30 | [🧠 XAML Binding to Conditional Visibility and Dynamic Text with Converters](https://github.com/heartlanguage2024/heartlanguage2024/wiki/XAML-Binding-to-Conditional-Visibility-and-Dynamic-Text-with-Converters) |
 | 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs (🧠event-driven programming)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
 | 2025-04-28 | [🎯 ProgressRing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/ProgressRing) |
@@ -129,6 +133,7 @@
 | 2025-04-03 | [Setup and run test on action-runner](#setup-and-run-test-on-action-runner) |
 | 2025-04-02 | [Solving the workflow setting for the C++ project](#solving-the-workflow-setting-for-the-c-project) |
 | 2025-04-01 | [GitHub Actions Workflow Automation and Deployment](#github-actions-workflow-automation-and-deployment) |
+|------------|------------------------------------------------|
 | 2025-03-30 | [CI/CD with GitHub Actions: Setting Up Self-Hosted Runner for C# WPF Project](#ci-cd-with-github-actions-setting-up-self-hosted-runner-for-c-wpf-project) |
 | 2025-03-28 | [Create the bat file to auto start the runner](#bat-auto-runner) |
 
