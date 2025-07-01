@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-01 | [🧠🥔 Use LINQ to check Empty value (Master LINQ) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-Use-LINQ-to-check-Empty-value) |
 | 2025-07-01 | [🧠 Include `ZeroToEmptyStringConverter` into `CreateCellTemplate` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-Include-`ZeroToEmptyStringConverter`-into-`CreateCellTemplate`) |
 | 2025-07-01 | [🧠 `await` inside a constructor](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-await-inside-a-constructor) |
 |------------|------------------------------------------------|
