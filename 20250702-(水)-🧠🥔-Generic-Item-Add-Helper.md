@@ -65,26 +65,41 @@ public static class GenericAddHelper
 ### 🧪 Example 1: `EnvKoukanModel` Use
 
 ```csharp
-await GenericAddHelper.AddNewItemAsync(
-    itemList: targetItems,
-    createItemFunc: (nextNumber) => new EnvKoukanModel
+public async void TableControl_AddNewClicked(object sender, RoutedEventArgs e)
+{
+    try
     {
-        Title = TableControl.TitleLabel.Content + nextNumber,
-        Spec = TableControl.TitleLabel.Content.ToString(),
-        ComboValue = (string)Application.Current.Resources["str_kukei"],
-        Dim1 = AppDbConfig.EmptyValue,
-        Dim2 = AppDbConfig.EmptyValue,
-        Dim3 = AppDbConfig.EmptyValue,
-        Deleteable = 1
-    },
-    getTitleFunc: (item) => item.Title,
-    getBaseTitleFunc: () => TableControl.TitleLabel.Content.ToString(),
-    postAddAction: async (newItem) =>
-    {
-        await viewModel.AddtoTempDatabase(new List<EnvKoukanModel> { newItem });
-        TableControl.LoadDataToTable();
+        TableControl.AddButton.Visibility = Visibility.Collapsed;
+        if (TableControl.DataGrid.ItemsSource is List<EnvKoukanModel> targetItems)
+        {
+            await ItemAddHelper.AddNewItemAsync(
+                itemList: targetItems,
+                createItemFunc: (nextNumber) => new EnvKoukanModel
+                {
+                    Title = TableControl.TitleLabel.Content.ToString() + nextNumber,
+                    Spec = TableControl.TitleLabel.Content.ToString(),
+                    ComboValue = (string)Application.Current.Resources["str_kukei"],
+                    Dim1 = AppDbConfig.EmptyValue,
+                    Dim2 = AppDbConfig.EmptyValue,
+                    Dim3 = AppDbConfig.EmptyValue,
+                    Deleteable = 1
+                },
+                getTitleFunc: (item) => item.Title,
+                getBaseTitleFunc: () => TableControl.TitleLabel.Content.ToString(),
+                postAddAction: async (newItem) =>
+                {
+                    await viewModel.AddtoTempDatabase(new List<EnvKoukanModel> { newItem });
+                    TableControl.LoadDataToTable();
+                    TableControl.AddButton.Visibility = Visibility.Visible;
+                }
+            );
+        }
     }
-);
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Error adding new item: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+}
 ```
 
 ---
