@@ -247,3 +247,86 @@ public static class AppDbConfig
 
 ---
 
+
+## 🔍 What `.HasValue` Means
+
+`.HasValue` is a property that belongs to **nullable value types** in C#, like:
+
+```csharp
+double? myNumber;
+```
+
+This means `myNumber` can hold either:
+
+* ✅ a number (e.g., `3.14`)
+* ❌ or no value at all (i.e., `null`)
+
+---
+
+### 📘 Syntax
+
+```csharp
+if (myNumber.HasValue)
+{
+    // ✅ myNumber is NOT null
+    Console.WriteLine(myNumber.Value);  // You can safely access .Value
+}
+else
+{
+    // ❌ myNumber is null
+    Console.WriteLine("No value");
+}
+```
+
+---
+
+## 📦 Why It's Useful
+
+Nullable types like `double?`, `int?`, `bool?` are often used when:
+
+* You don’t want to set a default value like 0
+* You need to know if a variable is truly **unset**
+
+---
+
+### 👇 Example with `double?`
+
+```csharp
+double? _dim1 = null;
+
+if (!_dim1.HasValue)
+{
+    // First time assigning a value
+    _dim1 = 100.5;
+}
+
+Console.WriteLine(_dim1.Value);  // Now safe to use .Value because HasValue is true
+```
+
+---
+
+### 🧠 Without `.HasValue`?
+
+You could also write:
+
+```csharp
+if (_dim1 != null)
+{
+    // Do something
+}
+```
+
+But `.HasValue` is **more readable and standard** when working with nullable value types.
+
+---
+
+## ✅ Summary
+
+| Concept     | Explanation                        |
+| ----------- | ---------------------------------- |
+| `double?`   | Nullable double (can be null)      |
+| `.HasValue` | Returns `true` if not null         |
+| `.Value`    | Gets the actual number if not null |
+
+---
+
