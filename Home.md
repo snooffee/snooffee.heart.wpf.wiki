@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-07 | [🧠 Enter Formulas in DataGrid Cells `.GetValueOrDefault()`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250707-(月)-🧠-Enter-Formulas-in-DataGrid-Cells) |
 | 2025-07-03 | [🧠Get the max order and add one](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250703-(木)-🧠-Get-the-max-order-and-add-one) |
 | 2025-07-03 | [🧠Handling ComboBox Changes with Backup of Values ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250703-(木)-🧠-Handling-ComboBox-Changes-with-Backup-of-Values) |
 | 2025-07-02 | [🧠🥔 UpdateDataAsync in EnvMengiView](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250702-(水)-🧠🥔-UpdateDataAsync-in-EnvMengiView) |
