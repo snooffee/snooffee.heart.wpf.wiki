@@ -16,7 +16,7 @@ public static class GenericAddHelper
     /// </summary>
     public static async Task AddNewItemAsync<T>(
         IList<T> itemList,
-        Func<int, T> createItemFunc,                         // Required: how to create new item given the next number
+        Func<int, string, T> createItemFunc,                        // Required: how to create new item given the next number
         Func<T, string> getTitleFunc,                        // Required: how to get the title from T
         Func<string>? getBaseTitleFunc = null,              // Optional: how to get the base title (default is "")
         Func<string, string>? titleOverrideFunc = null,     // Optional: how to modify base title before creating item
@@ -46,7 +46,7 @@ public static class GenericAddHelper
             baseTitle = titleOverrideFunc(baseTitle);
         }
 
-        T newItem = createItemFunc(nextNumber);
+        T newItem = createItemFunc(nextNumber, baseTitle);
 
         itemList.Add(newItem);
 
@@ -74,9 +74,9 @@ public async void TableControl_AddNewClicked(object sender, RoutedEventArgs e)
         {
             await ItemAddHelper.AddNewItemAsync(
                 itemList: targetItems,
-                createItemFunc: (nextNumber) => new EnvKoukanModel
+                createItemFunc: (nextNumber, newTitle) => new EnvKoukanModel
                 {
-                    Title = TableControl.TitleLabel.Content.ToString() + nextNumber,
+                    Title = newTitle + nextNumber,
                     Spec = TableControl.TitleLabel.Content.ToString(),
                     ComboValue = (string)Application.Current.Resources["str_kukei"],
                     Dim1 = AppDbConfig.EmptyValue,
@@ -109,14 +109,14 @@ public async void TableControl_AddNewClicked(object sender, RoutedEventArgs e)
 ```csharp
 await GenericAddHelper.AddNewItemAsync(
     itemList: targetItems,
-    createItemFunc: (nextNumber) =>
+    createItemFunc: (nextNumber, newTitle) =>
     {
         string id = DateTime.Now.ToString(AppDbConfig.ID);
         return new EnvKutaiModel
         {
             Id = long.Parse(id),
             IdTemp = id,
-            Title = baseTitle + nextNumber,
+            Title = newTitle + nextNumber,
             Spec = baseTitle,
             Spec2 = spec2,
             ComboValue = (string)Application.Current.Resources["str_hitsuyou"],
