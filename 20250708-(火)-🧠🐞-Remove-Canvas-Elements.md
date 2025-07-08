@@ -18,6 +18,19 @@ public static async Task RemoveItems(Button deleteButton, Button addButton, Comb
     await RemoveUIElement(addButton);
     await RemoveUIElement(lengthComboBox);
 }
+
+private static async Task RemoveUIElement(UIElement element)
+{
+    // Step 1: Check if the element is not null and if it exists on the canvas.
+    // This condition ensures that we are not attempting to remove a null or non-existing element,
+    // which would lead to an exception.
+    if (element != null && _beamCanvas.Children.Contains(element))
+    {
+        // Step 2: Remove the UI element from the canvas.
+        // If the element is valid (not null) and is present on the canvas, we remove it from the _beamCanvas' Children collection.
+        _beamCanvas.Children.Remove(element);
+    }
+}
 ```
 
 ### 🔴 Issues with this Approach:
