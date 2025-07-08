@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-08 | [📐 Drawing 2D Line with mouse click](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-📐-Drawing-2D-with-mouse-click) |
 | 2025-07-08 | [📐 Drawing 2D Line, Circle, Rectangle in WPF with Open CASCADE + AvalonDock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-📐-Drawing-2D-Line,-Circle,-Rectangle-in-WPF-with-Open-CASCADE-+-AvalonDock) |
 | 2025-07-08 | [🧠 Evaluating String Math Expressions in C# Using DataTable.Compute](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-🧠-Evaluating-String-Math-Expressions-in-C#-Using-DataTable.Compute) |
 | 2025-07-07 | [🧠 Enter Formulas in DataGrid Cells `.GetValueOrDefault()`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250707-(月)-🧠-Enter-Formulas-in-DataGrid-Cells) |
