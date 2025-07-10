@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-10 | [🍄`BeamView` Select Row and Update Data ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🍄-`BeamView`-Select-Row-and-Update-Data) |
 | 2025-07-09 | [🧠🥔Async Events, Custom Delegates & Generics `(Force the WPF UI to Refresh Instantly)` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250709-(水)-🧠🥔-Async-Events,-Custom-Delegates-&-Generics) |
 | 2025-07-08 | [🧠🐞 Remove Canvas Elements](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-🧠🐞-Remove-Canvas-Elements) |
 | 2025-07-08 | [📐 Drawing 2D Line with mouse click](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-📐-Drawing-2D-with-mouse-click) |
