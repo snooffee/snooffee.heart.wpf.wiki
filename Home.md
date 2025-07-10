@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-10 | [🧠Dynamically Adding Buttons for Missing Beam Positions in a WPF Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🧠-Dynamically-Adding-Buttons-for-Missing-Beam-Positions-in-a-WPF-Canvas) |
 | 2025-07-10 | [🍄Set the Beam label decimal point based on condition ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🍄-Set-the-Beam-label-decimal-point-based-on-condition) |
 | 2025-07-10 | [🍄`BeamView` Select Row and Update Data ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🍄-`BeamView`-Select-Row-and-Update-Data) |
 | 2025-07-09 | [🧠🥔Async Events, Custom Delegates & Generics `(Force the WPF UI to Refresh Instantly)` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250709-(水)-🧠🥔-Async-Events,-Custom-Delegates-&-Generics) |
