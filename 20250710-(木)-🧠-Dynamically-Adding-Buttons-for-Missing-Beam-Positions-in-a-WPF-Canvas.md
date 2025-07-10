@@ -1,5 +1,3 @@
-# 🎯 **Dynamically Adding Buttons for Missing Beam Positions in a WPF Canvas**
-
 When working with dynamic layout in WPF, especially in scenarios like drawing structural beams on a `Canvas`, it's important to handle cases where expected layout positions are **missing data**. In this tutorial, we’ll cover how to dynamically **add “ADD” buttons at expected vertical positions** if no beam exists there — allowing the user to add missing beams.
 
 ---
@@ -191,3 +189,75 @@ private async Task DrawAllBeams(List<EnvKoukanBeamModel> data)
 
 ---
 
+# Full Code
+```csharp
+private async Task DrawAllBeams(List<EnvKoukanBeamModel> data)
+{
+    if (data == null) return;
+
+    var expectedTopPositions = new List<double> { 40, 80, 190, 230 };
+
+    // 1. First, draw all existing beams
+    foreach (var row in data)
+    {
+        if (row.Factor == 0) continue;
+
+        var width = row.Width;
+        if (row.Factor != BeamHelper.Factor)
+        {
+            width = row.Width / row.Factor * BeamHelper.Factor;
+        }
+
+        await Beam.CreateBeam<EnvKoukanBeamModel>(
+            row.Id,
+            row.LeftPosition,
+            row.TopPosition,
+            width,
+            BeamHelper.Factor,
+            row.Label,
+            row.Deleteable
+        );
+    }
+
+    // 2. Then, create buttons for any TopPosition with no existing beam
+    foreach (var top in expectedTopPositions)
+    {
+        // Check if a beam with this TopPosition exists
+        bool hasBeamAtPosition = data.Any(d => Math.Abs(d.TopPosition - top) < 0.1);
+
+        if (!hasBeamAtPosition)
+        {
+            var button = new Button
+            {
+                Content = "追加",
+                Width = 60,
+                Height = 30,
+                Tag = top, 
+                BorderBrush = Brushes.Black,
+                BorderThickness = new Thickness(2),
+                Background = Brushes.Transparent,
+                ToolTip = $"位置 {top} に梁を追加"
+            };
+
+            // Position button
+            double buttonLeft = 600 + 100; // beam start position + gap
+            double buttonTop = top + (BeamHelper.Factor * 0.5) - 15; // center vertically
+
+            Canvas.SetLeft(button, buttonLeft);
+            Canvas.SetTop(button, buttonTop);
+
+            Beam.beamCanvas.Children.Add(button);
+
+            // Optional: Add Click event
+            button.Click += (s, e) =>
+            {
+                var btn = (Button)s;
+                double topPos = (double)btn.Tag;
+                // TODO: trigger adding new beam at `topPos`
+            };
+        }
+    }
+
+    Beam.DrawPartitionScale(BeamHelper.LengthMax, BeamHelper.Factor);
+}
+```
