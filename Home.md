@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-25 | [🧠Ways to Access Another UserControl’s Method Without Direct Reference](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250725-(金)-🧠Ways-to-Access-Another-UserControl’s-Method-Without-Direct-Reference) |
 | 2025-07-24 | [🧠Use a Generic Function to Get Beam Data by Group ID](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250724-(木)-🧠Use-a-Generic-Function-to-Get-Beam-Data-by-Group-ID) |
 | 2025-07-10 | [🧠Excluding Interactive UI Elements Like Buttons from RenderTargetBitmap in WPF](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🧠-Excluding-Interactive-UI-Elements-Like-Buttons-from-RenderTargetBitmap-in-WPF) |
 | 2025-07-10 | [🧠Dynamically Adding Buttons for Missing Beam Positions in a WPF Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🧠-Dynamically-Adding-Buttons-for-Missing-Beam-Positions-in-a-WPF-Canvas) |
