@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-29 | [🧠 CheckBox Data Binding Tutorial with ViewModel and Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠-CheckBox-Data-Binding-Tutorial-with-ViewModel-and-Database) |
 | 2025-07-29 | [🧠🥔Create a Generic UserControl in WPF (IKoukanView)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠🥔-Create-a-Generic-UserControl) |
 | 2025-07-25 | [🧠Ways to Access Another UserControl’s Method Without Direct Reference](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250725-(金)-🧠Ways-to-Access-Another-UserControl’s-Method-Without-Direct-Reference) |
 | 2025-07-24 | [🧠Use a Generic Function to Get Beam Data by Group ID](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250724-(木)-🧠Use-a-Generic-Function-to-Get-Beam-Data-by-Group-ID) |
