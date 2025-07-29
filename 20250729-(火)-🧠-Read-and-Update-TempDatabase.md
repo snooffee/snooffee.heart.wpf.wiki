@@ -20,7 +20,7 @@ You want to check the value of the `Sepaatama` column for the first row. If it's
 
 ## 🧩 Full Architecture Flow
 
-```mermaid
+```
 graph TD
 A[WPF View (DataGrid)] -->|binds| B[EnvWakushuModel]
 B --> C[ViewModel (TableControl)]
