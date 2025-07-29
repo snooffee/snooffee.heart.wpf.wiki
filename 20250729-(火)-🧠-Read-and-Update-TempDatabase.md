@@ -192,3 +192,97 @@ private async Task LoadDataToTable()
 
 ---
 
+
+
+## 🧠 **Goal**
+
+* ✅ Load data from the DB into `TableControl`
+* ✅ Get first item from `EnvWakushuModel`
+* ✅ If `Sepaatama` is empty:
+
+  * 🔍 Load `Sepaatama` title from DB
+  * 💾 Set `Sepaatama` and update DB
+
+---
+
+## ✅ **Improved Version:**
+
+```csharp
+private async Task LoadDataToTable()
+{
+    try
+    {
+        await TableControl.LoadDataToTable();
+
+        var wakushuList = TableControl.DataGrid.ItemsSource as List<EnvWakushuModel>;
+        if (wakushuList?.Count > 0)
+        {
+            await UpdateSepaatamaIfEmptyAsync(wakushuList[0]);
+        }
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Error loading data to table: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+}
+
+private async Task UpdateSepaatamaIfEmptyAsync(EnvWakushuModel wakushu)
+{
+    if (!string.IsNullOrWhiteSpace(wakushu.Sepaatama)) return;
+
+    string titleKey = "str_sepaatama";
+    string title = Application.Current.Resources[titleKey]?.ToString() ?? "";
+
+    viewModelSepa = new EnvViewModel<EnvSepaatamaModel>(title);
+    
+    var sepaatamaList = await LoadSepaatamaAsync(title);
+    if (!sepaatamaList.Any()) return;
+
+    string sepa = sepaatamaList[0].Title;
+    wakushu.Sepaatama = sepa;
+
+    await viewModel.UpdateDatabaseWhereAsync<EnvWakushuModel>(
+        new Dictionary<string, object>
+        {
+            { "Sepaatama", sepa },
+            { "IsEdited", 1 },
+            { "LastModified", DateTime.Now }
+        },
+        new Dictionary<string, object>
+        {
+            { "Id", wakushu.Id }
+        });
+}
+
+private async Task<List<EnvSepaatamaModel>> LoadSepaatamaAsync(string title)
+{
+    return await viewModelSepa.LoadDataFromDatabaseAsync<EnvSepaatamaModel>(
+        x => x.Id == 1,
+        title,
+        "Spec",
+        "temp_cad.db");
+}
+```
+
+---
+
+## 🧩 **Breakdown with Icons**
+
+| 🔧 Step                          | 📝 Description                                                      |
+| -------------------------------- | ------------------------------------------------------------------- |
+| 🧼 `LoadDataToTable`             | Entry point: load main table and decide if `Sepaatama` needs update |
+| 🔄 `UpdateSepaatamaIfEmptyAsync` | Checks if the `Sepaatama` field is empty, and triggers update       |
+| 📦 `LoadSepaatamaAsync`          | Loads `Sepaatama` title from DB using ID = 1                        |
+| 💾 `UpdateDatabaseWhereAsync`    | Updates DB with new value, marks as edited with timestamp           |
+
+---
+
+## ✅ Advantages of this Refactor
+
+* 📚 **Readable**: Each method has a single responsibility
+* 🔁 **Reusable**: You can reuse `UpdateSepaatamaIfEmptyAsync` in batch updates
+* 🔐 **Safe**: Checks nulls and whitespace before acting
+* 💡 **Clear**: Less nesting, easier to debug and maintain
+
+---
+
