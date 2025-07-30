@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-07-30 | [🧠 Create ComboBox in Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250730-(水)-🧠-Create-ComboBox-in-Canvas) |
 | 2025-07-29 | [🧠🥔 Read and Update TempDatabase](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠-Read-and-Update-TempDatabase) |
 | 2025-07-29 | [🧠 CheckBox Data Binding Tutorial with ViewModel and Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠-CheckBox-Data-Binding-Tutorial-with-ViewModel-and-Database) |
 | 2025-07-29 | [🧠🥔Create a Generic UserControl in WPF (IKoukanView)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠🥔-Create-a-Generic-UserControl) |
