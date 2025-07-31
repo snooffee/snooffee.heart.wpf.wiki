@@ -162,3 +162,138 @@ public class LineStyleItem
 * ✔️ Selected display box: shows label + line (via `ControlTemplate` with `ContentTemplate`)
 
 ---
+
+
+# 🥔wavy lines
+
+## ✅ Extra Features
+
+1. **⬜ `IsWavy` support** – render wavy lines if the `LineStyleItem.IsWavy` is `true`
+2. **🎨 Line color support** – each line can have its own `Stroke` color
+3. **🧪 MVVM-ready version** – fully bindable `ViewModel` structure
+
+---
+
+### ✅ Step 1: Extend the `LineStyleItem` class
+
+```csharp
+public class LineStyleItem
+{
+    public string Label { get; set; }
+    public DoubleCollection DashArray { get; set; }
+    public bool IsWavy { get; set; }
+    public Brush LineColor { get; set; }
+
+    public override string ToString() => Label;
+}
+```
+
+---
+
+### ✅ Step 2: Update ViewModel (or code-behind)
+
+```csharp
+public ObservableCollection<LineStyleItem> LineStyles { get; set; }
+
+public YourUserControl()
+{
+    InitializeComponent();
+
+    LineStyles = new ObservableCollection<LineStyleItem>
+    {
+        new LineStyleItem { Label = "実線", DashArray = null, IsWavy = false, LineColor = Brushes.LightGray },
+        new LineStyleItem { Label = "点線1", DashArray = new DoubleCollection { 2, 2 }, IsWavy = false, LineColor = Brushes.Yellow },
+        new LineStyleItem { Label = "点線2", DashArray = new DoubleCollection { 4, 2 }, IsWavy = false, LineColor = Brushes.Orange },
+        new LineStyleItem { Label = "補助線", DashArray = new DoubleCollection { 1, 1 }, IsWavy = false, LineColor = Brushes.Cyan },
+        new LineStyleItem { Label = "波線", DashArray = null, IsWavy = true, LineColor = Brushes.LightPink }
+    };
+
+    BorderTypeComboBox.ItemsSource = LineStyles;
+    BorderTypeComboBox.SelectedItem = LineStyles[0];
+}
+```
+
+---
+
+### ✅ Step 3: Update the `LineStyleTemplate` in XAML
+
+Replace your `LineStyleTemplate` with this version that:
+
+* Chooses `Path` for straight lines
+* Draws wavy `Polyline` when `IsWavy` is `true`
+* Uses `LineColor` for stroke
+
+```xml
+<DataTemplate x:Key="LineStyleTemplate">
+    <StackPanel Orientation="Horizontal" Margin="4">
+        <TextBlock Text="{Binding Label}" Width="60" VerticalAlignment="Center"/>
+        <Canvas Width="100" Height="20">
+            <!-- Straight line -->
+            <Path Stroke="{Binding LineColor}" StrokeThickness="1" Visibility="{Binding IsWavy, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=False}">
+                <Path.Data>
+                    <PathGeometry>
+                        <PathFigure StartPoint="0,10" IsClosed="False">
+                            <PolyLineSegment Points="20,10 40,10 60,10 80,10 100,10" />
+                        </PathFigure>
+                    </PathGeometry>
+                </Path.Data>
+                <Path.StrokeDashArray>
+                    <Binding Path="DashArray"/>
+                </Path.StrokeDashArray>
+            </Path>
+
+            <!-- Wavy line -->
+            <Polyline Stroke="{Binding LineColor}" StrokeThickness="1"
+                      Visibility="{Binding IsWavy, Converter={StaticResource BoolToVisibilityConverter}}"
+                      Points="0,10 5,5 10,15 15,5 20,15 25,5 30,15 35,5 40,15 45,5 50,15 55,5 60,15 65,5 70,15 75,5 80,15 85,5 90,15 95,5 100,10"/>
+        </Canvas>
+    </StackPanel>
+</DataTemplate>
+```
+
+---
+
+### ✅ Step 4: Add the `BoolToVisibilityConverter`
+
+This is needed to toggle between the straight and wavy line.
+
+```xml
+<UserControl.Resources>
+    <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+</UserControl.Resources>
+```
+
+And in your code-behind or a separate file:
+
+```csharp
+public class BoolToVisibilityConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        bool val = (bool)value;
+        if (parameter?.ToString() == "False")
+            val = !val;
+        return val ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return (Visibility)value == Visibility.Visible;
+    }
+}
+```
+
+---
+
+### ✅ Summary of Changes
+
+| Feature         | Where it happens                   |
+| --------------- | ---------------------------------- |
+| 🔹 Label        | TextBlock in `LineStyleTemplate`   |
+| 🔹 Dashed Line  | `<Path>` with `DashArray`          |
+| 🔹 Wavy Line    | `<Polyline>` when `IsWavy == true` |
+| 🔹 Color        | `Stroke="{Binding LineColor}"`     |
+| 🔹 Selected box | Applied via `ControlTemplate`      |
+
+---
+
