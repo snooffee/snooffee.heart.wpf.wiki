@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-04 | [🧠 Set background color of a button when it's selected](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250801-(金)-🧠-Set-background-color-of-a-button-when-it's-selected) |
 | 2025-08-01 | [🧠 Binding Model instance to Created Object](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250801-(金)-🧠-Binding-Model-instance-to-Created-Object) |
 | 2025-07-31 | [🧠🥔 Create Centralized ResourceDictionary File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250731-(木)-🧠-Create-Centralized-ResourceDictionary-File) |
 | 2025-07-31 | [🧠🥔 Create Custom ComboBox with Canvas Object](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250731-(木)-🧠-Create-Custom-ComboBox-with-Canvas-Object) |
