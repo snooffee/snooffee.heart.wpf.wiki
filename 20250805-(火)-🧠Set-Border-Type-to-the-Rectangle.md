@@ -42,27 +42,49 @@ private void Draw2DSquare()
     double rectLeft = 130;
     double rectTop = 50;
 
-    // ✅ Get the selected line style based on BorderType
     var selectedStyle = GetSelectedLineStyle();
+
 
     var square = new Rectangle
     {
         Width = rectWidth,
         Height = rectHeight,
-        Stroke = selectedStyle?.LineColor ?? Brushes.Blue,
-        StrokeThickness = 2,
-        Fill = Brushes.LightBlue
+        Stroke = TryGetBrush(model.BorderBrush, Brushes.Blue),
+        StrokeThickness = TryGetDouble(model.BorderThickness, 2),
+        Fill = TryGetBrush(model.Background, Brushes.LightBlue),
     };
 
-    // ✅ Apply DashArray if it's not null
     if (selectedStyle?.DashArray != null)
     {
         square.StrokeDashArray = selectedStyle.DashArray;
     }
 
+
     Canvas.SetLeft(square, rectLeft);
     Canvas.SetTop(square, rectTop);
     Canvas2DPreview.Children.Add(square);
+
+    var text = new TextBlock
+    {
+        Text = model.Title,
+        Foreground = TryGetBrush(model.Foreground, Brushes.Black),
+        FontSize = TryGetDouble(model.FontSize, 14),
+        FontWeight = TryGetFontWeight(model.FontWeight, FontWeights.Bold),
+        FontStyle = TryGetFontStyle(model.FontStyle, FontStyles.Normal),
+        FontFamily = TryGetFontFamily(model.FontFamily, new FontFamily("Segoe UI"))
+    };
+
+    // Measure the actual size of the text
+    text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+    Size textSize = text.DesiredSize;
+
+    // Calculate centered position
+    double textLeft = rectLeft + (rectWidth - textSize.Width) / 2;
+    double textTop = rectTop + (rectHeight - textSize.Height) / 2;
+
+    Canvas.SetLeft(text, textLeft);
+    Canvas.SetTop(text, textTop);
+    Canvas2DPreview.Children.Add(text);
 }
 ```
 
