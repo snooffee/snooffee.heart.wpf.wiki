@@ -86,6 +86,12 @@ private void Draw2DSquare()
     Canvas.SetTop(text, textTop);
     Canvas2DPreview.Children.Add(text);
 }
+
+private LineStyleItem GetSelectedLineStyle()
+{
+    return LineStyles.FirstOrDefault(ls => ls.Label == model.BorderType);
+}
+
 ```
 
 ---
