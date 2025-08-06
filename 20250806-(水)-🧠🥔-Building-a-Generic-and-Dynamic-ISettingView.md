@@ -196,6 +196,117 @@ Make sure `views`, `labels`, and `sections` are populated accordingly.
 ---
 
 
+
+## ❗️ Problem: `model` is **local** inside the method
+
+In this block:
+
+```csharp
+T model = CreateDefaultModel<T>();
+```
+
+You are **declaring a new local variable** named `model` that **shadows** your field-level variable:
+
+```csharp
+ISettingModel model; // declared at class level
+```
+
+This means the **class-level** `model` (used in `SetFontSelection`) is **never assigned**, so it remains `null`. The local `model` variable inside the event handler is not visible to other methods.
+
+---
+
+## ✅ Fix: **Remove `T model = ...` and assign to the class-level `model`**
+
+Replace:
+
+```csharp
+T model = CreateDefaultModel<T>();
+```
+
+With:
+
+```csharp
+model = CreateDefaultModel<T>();
+```
+
+And also replace this:
+
+```csharp
+model = data.First();
+```
+
+---
+
+### ✅ Corrected Code Snippet:
+
+```csharp
+// class-level field
+ISettingModel model;
+
+private void RegisterButtonClickEvent<T>(Button button, string label, string section) where T : class, ISettingModel, new()
+{
+    button.Click += async (s, e) =>
+    {
+        isinit = true;
+
+        var clickedButton = (Button)s;
+
+        PropertySettingSection.Visibility = Visibility.Visible;
+
+        if (selectedButton != null && selectedButton != clickedButton)
+        {
+            selectedButton.Background = defaultButtonBackground;
+        }
+
+        selectedButton = clickedButton;
+        selectedButton.Background = selectedButtonBackground;
+
+        PropertySettingTitle.Content = $"{label} の線種・色の選択";
+
+        List<T> data = await viewModel.LoadDataFromDatabaseAsync<T>(
+            (Expression<Func<T, bool>>)(x => x.Title == label && x.Section == section),
+            TitleLabel.Content.ToString(),
+            "Spec",
+            "temp_cad.db"
+        );
+
+        // ⚠ Assign to class-level `model`, not local
+        model = CreateDefaultModel<T>();
+        if (data != null && data.Any())
+        {
+            model = data.First(); // assign to field
+        }
+
+        this.DataContext = model;
+
+        await Task.Run(() =>
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                var fontStyle = PotatoHelper.TryGetFontStyle(model.FontStyle, FontStyles.Normal);
+                var fontWeight = PotatoHelper.TryGetFontWeight(model.FontWeight, FontWeights.Bold);
+                SetFontSelection(fontStyle, fontWeight);
+
+                Draw2DSquare();
+                Draw3DCube();
+            });
+        });
+
+        isinit = false;
+    };
+}
+```
+
+---
+
+## ✅ Summary
+
+| Problem                               | Solution                                                 |
+| ------------------------------------- | -------------------------------------------------------- |
+| `model` is null in `SetFontSelection` | Remove `T model =` and use the class-level `model` field |
+| Local variable shadows field          | Fix variable scope                                       |
+
+
 ---
 ---
 
