@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-06 | [🧠🥔Building a Generic and Dynamic ISettingView](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250806-(水)-🧠🥔-Building-a-Generic-and-Dynamic-ISettingView) |
 | 2025-08-05 | [🧠Set Border Type to the Rectangle ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250805-(火)-🧠Set-Border-Type-to-the-Rectangle) |
 | 2025-08-05 | [🧠WPF ComboBox Binding with Custom ItemTemplate and SelectedValue ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250805-(火)-🧠WPF-ComboBox-Binding-with-Custom-ItemTemplate-and-SelectedValue) |
 | 2025-08-04 | [🧠🥔 Create ComboBox with Multiple Value ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250804-(月)-🧠🥔-Create-ComboBox-with-Multiple-Value) |
