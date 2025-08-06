@@ -1,3 +1,204 @@
+## ✨ Objective
+
+Build a user control that:
+
+* Dynamically binds to different view models (e.g., `EnvViewModel<T>`)
+* Uses dependency properties and reflection to set types at runtime
+* Creates reusable button-based interfaces for multiple settings
+
+---
+
+## 📖 Step-by-Step Implementation
+
+### 1. Define the `ISetting` Interface
+
+```csharp
+public interface ISetting
+{
+    void Initialize(
+        string title,
+        Dictionary<string, Func<System.Windows.Controls.UserControl>> allViews,
+        Dictionary<string, string> viewLabels,
+        Dictionary<string, string> viewSections,
+        Type modelType);
+}
+```
+
+---
+
+### 2. Create the `ISettingView.xaml` UserControl
+
+This file is assumed to include elements like `TitleLabel`, `BorderTypeComboBox`, `comboFontFamily`, and `comboFontWeight`, with proper XAML names.
+
+---
+
+### 3. Implement `ISettingView.xaml.cs`
+
+```csharp
+public partial class ISettingView : UserControl, ILoadFonts, ISetting
+{
+    public static readonly DependencyProperty ModelTypeProperty =
+        DependencyProperty.Register(
+            "ModelType",
+            typeof(Type),
+            typeof(ISettingView),
+            new PropertyMetadata(null, OnModelTypeChanged));
+
+    public Type ModelType
+    {
+        get => (Type)GetValue(ModelTypeProperty);
+        set => SetValue(ModelTypeProperty, value);
+    }
+
+    private static void OnModelTypeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var control = (ISettingView)d;
+        control.OnModelTypeChanged(e.NewValue as Type);
+    }
+
+    private Type modelType;
+    private dynamic viewModel;
+
+    private void OnModelTypeChanged(Type newType)
+    {
+        modelType = newType;
+    }
+
+    public ISettingView()
+    {
+        InitializeComponent();
+    }
+
+    public void Initialize(
+        string title,
+        Dictionary<string, Func<UserControl>> allViews,
+        Dictionary<string, string> viewLabels,
+        Dictionary<string, string> viewSections,
+        Type modelType)
+    {
+        try
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+
+            InitializeLineStyles();
+
+            var viewModelType = typeof(EnvViewModel<>).MakeGenericType(modelType);
+            viewModel = (dynamic)Activator.CreateInstance(viewModelType, title);
+
+            TitleLabel.Content = title;
+
+            BorderTypeComboBox.ItemsSource = LineStyleItem.GetDefaultLineStyles();
+            BorderTypeComboBox.SelectedIndex = 0;
+
+            LoadLocalFonts(comboFontFamily);
+            CreateFontStyleComboBox(comboFontWeight);
+
+            CreateButtons?.Invoke(allViews, viewLabels, viewSections);
+            SubscribeToEvents();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Error during initialization: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            Mouse.OverrideCursor = null;
+        }
+    }
+
+    public event Func<Color, Task>? ColorSelected;
+
+    public event Func<
+        Dictionary<string, Func<UserControl>>,
+        Dictionary<string, string>,
+        Dictionary<string, string>,
+        Task>? CreateButtons;
+
+    private void InitializeLineStyles()
+    {
+        LineStyles = new ObservableCollection<LineStyleItem>(LineStyleItem.GetDefaultLineStyles());
+    }
+
+    // You may implement LoadLocalFonts, CreateFontStyleComboBox, and SubscribeToEvents as needed.
+}
+```
+
+---
+
+### 4. Model and ViewModel Setup
+
+#### Example Model
+
+```csharp
+public class EnvInsatsuyousetteiModel : ISettingModel
+{
+    public string Section { get; set; } = "";
+    public string Background { get; set; } = "#aarrggbb";
+    public string Transparency { get; set; } = "100";
+    public string FontTransparency { get; set; } = "100";
+    public string FontFamily { get; set; } = "Arial";
+    public string FontSize { get; set; } = "11";
+    public string FontStyle { get; set; } = "太字"; // Bold
+    public string Foreground { get; set; } = "#000000";
+    public string BorderBrush { get; set; } = "#aarrggbb";
+    public string BorderThickness { get; set; } = "2";
+    public string BorderTransparency { get; set; } = "100";
+    public string BorderType { get; set; } = "実線"; // Solid
+}
+```
+
+#### ViewModel
+
+```csharp
+public class EnvViewModel<T> where T : ISettingModel, new()
+{
+    public string Title { get; set; }
+    public ObservableCollection<T> Items { get; set; } = new();
+
+    public EnvViewModel(string title)
+    {
+        Title = title;
+        Items.Add(new T()); // Default model instance
+    }
+}
+```
+
+---
+
+## 🚀 How to Use
+
+### Example Usage:
+
+```csharp
+var settingView = new ISettingView();
+settingView.Initialize(
+    title: "PrintSettings",
+    allViews: views,
+    viewLabels: labels,
+    viewSections: sections,
+    modelType: typeof(EnvInsatsuyousetteiModel)
+);
+```
+
+Make sure `views`, `labels`, and `sections` are populated accordingly.
+
+---
+
+## 🎓 Summary
+
+| Feature                | Benefit                                        |
+| ---------------------- | ---------------------------------------------- |
+| ⚡ Dynamic Type Loading | Uses reflection to create ViewModel<T>         |
+| ✨ Flexible Binding     | Works for any model implementing ISettingModel |
+| 📚 Interface Driven    | Clean abstraction using ISetting               |
+| ⚖ Reusability          | Write once, use anywhere in the app            |
+
+---
+
+
+---
+---
+
 1. Create the ISettingModel.cs
 ```csharp
 namespace Fw.Models
