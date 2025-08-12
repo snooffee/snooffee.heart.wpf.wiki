@@ -257,3 +257,136 @@ SharedComboBox.DisplayMemberPath = "Name";
 
 ---
 
+# 🥔Final code
+```csharp
+private void ParentTextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+{
+    var tb = sender as TextBox;
+    if (tb == null) return;
+
+    e.Handled = true; // we handle the click to show popup
+    _activeTextBox = tb;
+    _activeRow = tb.DataContext as MenuBinding;
+    _activeIsParentColumn = true;
+
+    // lazy-load or set the items for the combo
+    SharedComboBox.DisplayMemberPath = "Name"; // show MenuItemData.Name
+    if (SharedComboBox.ItemsSource != _activeRow?.ParentMenus)
+    {
+        SharedComboBox.ItemsSource = _activeRow?.ParentMenus;
+    }
+
+    OpenPopupUnderTextBox(tb);
+}
+private void ChildTextBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+{
+    if (sender is not TextBox tb) return;
+
+    e.Handled = true;
+    _activeTextBox = tb;
+    _activeRow = tb.DataContext as MenuBinding;
+    _activeIsParentColumn = false;
+
+    if (_activeRow == null) return;
+
+    var parentName = _activeRow.SelectedParent;
+    if (string.IsNullOrEmpty(parentName) || _parentActionsLookup == null)
+        return;
+
+    if (!_parentActionsLookup.TryGetValue(parentName, out var actions) || actions == null)
+        return;
+
+    // Set DisplayMemberPath only once or when needed (comment out if unnecessary)
+    //SharedComboBox.ClearValue(System.Windows.Controls.ComboBox.DisplayMemberPathProperty);
+    //SharedComboBox.DisplayMemberPath = null;
+
+    // Set ItemsSource only if different
+    //if (SharedComboBox.ItemsSource != actions)
+    //{
+    //    SharedComboBox.ItemsSource = actions;
+    //}
+
+    // Wrap strings so DisplayMemberPath = "Name" still works and no slowdown
+    var wrappedActions = new ObservableCollection<StringWrapper>(actions.Select(a => new StringWrapper(a)));
+
+    if (SharedComboBox.ItemsSource != wrappedActions)
+    {
+        SharedComboBox.ItemsSource = wrappedActions;
+    }
+
+    SharedComboBox.DisplayMemberPath = "Name";  // keep always set
+
+    OpenPopupUnderTextBox(tb);
+}
+
+
+
+
+// Open the Popup placed under the provided TextBox
+private void OpenPopupUnderTextBox(TextBox textBox)
+{
+    if (textBox == null) return;
+
+    SharedPopup.PlacementTarget = textBox;
+    SharedPopup.Placement = PlacementMode.Bottom;
+    SharedPopup.HorizontalOffset = 0;
+    SharedPopup.VerticalOffset = 0;
+
+    // Set width before opening
+    SharedComboBox.Width = Math.Max(textBox.ActualWidth, 120);
+
+    // Use Dispatcher to delay opening popup
+    if (!SharedPopup.IsOpen)
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            SharedPopup.IsOpen = true;
+            SharedComboBox.Focus();
+            SharedComboBox.IsDropDownOpen = true;
+        }), System.Windows.Threading.DispatcherPriority.Background);
+    }
+}
+
+
+
+// When user picks an item in the shared ComboBox
+private void SharedComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    if (_activeTextBox == null || _activeRow == null) return;
+
+    var sel = SharedComboBox.SelectedItem;
+    if (sel != null)
+    {
+        string chosenText = sel switch
+        {
+            ViewModels.MenuItem m => m.Name, // when parent list is shown
+            string s => s,            // when child list (actions) is shown
+            _ => sel.ToString()
+        };
+
+        // set the active TextBox text (updates binding)
+        _activeTextBox.Text = chosenText;
+
+        // update backing viewmodel property explicitly
+        if (_activeIsParentColumn)
+        {
+            _activeRow.SelectedParent = chosenText;
+            
+        }
+        else
+        {
+            _activeRow.SelectedChild = chosenText;
+        }
+    }
+
+    // close/hide popup
+    SharedComboBox.IsDropDownOpen = false;
+    SharedPopup.IsOpen = false;
+
+    // clear selection so next open starts fresh
+    SharedComboBox.SelectedItem = null;
+
+    _activeTextBox = null;
+    _activeRow = null;
+}
+```
