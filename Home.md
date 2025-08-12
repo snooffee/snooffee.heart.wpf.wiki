@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-12 | [🧠🥔Make WPF ComboBox Dropdown FAST](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250812-(火)-🧠🥔-Make-WPF-ComboBox-Dropdown-FAST) |
 | 2025-08-08 | [🧠🥔Efficient Lazy-Loading ComboBox Popup for Parent-Child Menus in WPF UserControl](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250808-(金)-🧠🥔-Efficient-Lazy-Loading-ComboBox-Popup-for-Parent-Child-Menus-in-WPF-UserControl) |
 | 2025-08-07 | [🧠Dynamically generate the rows contents in Grid using collection ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250807-(木)-🧠Dynamically-generate-the-rows-contents-in-Grid-using-collection) |
 | 2025-08-06 | [🧠WPF Transparency Control ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250806-(水)-🧠WPF-Transparency-Control) |
