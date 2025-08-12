@@ -390,3 +390,180 @@ private void SharedComboBox_SelectionChanged(object sender, SelectionChangedEven
     _activeRow = null;
 }
 ```
+```csharp
+using Fw.Helpers;
+using Fw.Models;
+using System.Collections.ObjectModel;
+
+namespace Fw.StaticMenu.DynamicMenuItem.ViewModels
+{
+    public class MenuItem
+    {
+        public string Name { get; set; }
+        public ObservableCollection<string> Actions { get; set; }
+    }
+    // MenuBinding used as DataContext for each row
+    public class MenuBinding : System.ComponentModel.INotifyPropertyChanged
+    {
+        public string TargetLabel { get; set; }
+
+        private string _selectedParent;
+        public string SelectedParent
+        {
+            get => _selectedParent;
+            set
+            {
+                if (_selectedParent != value)
+                {
+                    _selectedParent = value;
+                    OnPropertyChanged(nameof(SelectedParent));
+                    _ = UpdateModelAsync();  // fire-and-forget or handle carefully
+                }
+            }
+        }
+
+
+        private string _selectedChild;
+        public string SelectedChild
+        {
+            get => _selectedChild;
+            set
+            {
+                if (_selectedChild != value)
+                {
+                    _selectedChild = value;
+                    OnPropertyChanged(nameof(SelectedChild));
+                    _ = UpdateModelAsync();  // fire-and-forget or handle carefully
+                }
+            }
+        }
+
+        private async Task UpdateModelAsync()
+        {
+            var updateFields = new Dictionary<string, object>
+            {
+                { "IsEdited", 1 },
+                { "LastModified", DateTime.Now }
+            };
+
+            if (!string.IsNullOrEmpty(TargetLabel))
+            {
+                switch (TargetLabel)
+                {
+                    case var s when s == "A":
+                        updateFields["Akino1"] = SelectedParent;
+                        updateFields["Akino2"] = SelectedChild;
+                        break;
+                    case var s when s == "B":
+                        updateFields["Bkino1"] = SelectedParent;
+                        updateFields["Bkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "C":
+                        updateFields["Ckino1"] = SelectedParent;
+                        updateFields["Ckino2"] = SelectedChild;
+                        break;
+                    case var s when s == "D":
+                        updateFields["Dkino1"] = SelectedParent;
+                        updateFields["Dkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "E":
+                        updateFields["Ekino1"] = SelectedParent;
+                        updateFields["Ekino2"] = SelectedChild;
+                        break;
+                    case var s when s == "F":
+                        updateFields["Fkino1"] = SelectedParent;
+                        updateFields["Fkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "G":
+                        updateFields["Gkino1"] = SelectedParent;
+                        updateFields["Gkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "H":
+                        updateFields["Hkino1"] = SelectedParent;
+                        updateFields["Hkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "I":
+                        updateFields["Ikino1"] = SelectedParent;
+                        updateFields["Ikino2"] = SelectedChild;
+                        break;
+                    case var s when s == "J":
+                        updateFields["Jkino1"] = SelectedParent;
+                        updateFields["Jkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "K":
+                        updateFields["Kkino1"] = SelectedParent;
+                        updateFields["Kkino2"] = SelectedChild;
+                        break;
+                    case var s when s == "L":
+                        updateFields["Lkino1"] = SelectedParent;
+                        updateFields["Lkino2"] = SelectedChild;
+                        break;
+
+                }
+            }
+            await DbHelper.UpdateDatabaseWhereAsync<EnvYokutsukaukinoModel>(
+                updateFields,
+                new Dictionary<string, object> { ["Id"] = 1 }
+            );
+        }
+
+        // Parent menus (collection of MenuItemData objects)
+        public ObservableCollection<MenuItem> ParentMenus { get; set; }
+
+        // Child items for this row (strings)
+        public ObservableCollection<string> ChildItems { get; set; } = new ObservableCollection<string>();
+
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(string name) =>
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+    }
+
+
+    public class EnvYokutsukaukinoViewmodel
+    {
+        public ObservableCollection<MenuItem> MenuItems { get; set; }
+        public ObservableCollection<MenuBinding> MouseSettings { get; set; }
+
+        public EnvYokutsukaukinoViewmodel()
+        {
+            MenuItems = new ObservableCollection<MenuItem>
+            {
+                new MenuItem { Name = "ファイル", Actions = new ObservableCollection<string>{ "新規作成", "開く", "読込", "書出", "印刷", "終了" } },
+                new MenuItem { Name = "編集", Actions = new ObservableCollection<string>{ "戻る", "進む", "切取り", "コピー", "貼り付け" } },
+                new MenuItem { Name = "表示", Actions = new ObservableCollection<string>{ "全体を表示", "前の倍率", "選択面に垂直", "前", "上", "右", "後", "下", "左", "斜め上", "躯体の中から", "躯体の外から", "2D表示方向反転", "2Dガイド表示切替", "正射投影", "透視投影", "ウォークスルー", "キープラン", "構成ツリー", "プロパティ", "データ入力", "ステータスバー", "作業面一覧", "印刷用図一覧" } },
+                new MenuItem { Name = "設定", Actions = new ObservableCollection<string>{ "環境設定", "読込", "書出（全社共通）", "書出（工事毎）", "書出（個人毎）" } },
+                new MenuItem { Name = "ウィンドウ", Actions = new ObservableCollection<string>{ "3Dｳｨﾝﾄﾞｳ追加", "左右に並べる", "上下に並べる" } },
+                new MenuItem { Name = "ヘルプ", Actions = new ObservableCollection<string>{ "ヘルプ" } },
+                new MenuItem { Name = "基準用形状", Actions = new ObservableCollection<string>{ "点", "直線", "平面" } },
+                new MenuItem { Name = "2D形状作成", Actions = new ObservableCollection<string>{ "直線", "複線", "矩形", "円・円弧", "文字", "寸法", "2線", "点", "ハッチ", "塗りつぶし", "連続編集" } },
+                new MenuItem { Name = "2D形状編集", Actions = new ObservableCollection<string>{ "コーナー", "伸縮", "削除", "複写", "移動", "拡大縮小", "回転・反転", "頂点編集" } },
+                new MenuItem { Name = "3D形状編集", Actions = new ObservableCollection<string>{ "コーナー", "上端調整", "伸縮", "くり抜き", "削除", "複写", "階複写", "移動", "拡大縮小", "回転・反転", "頂点編集" } },
+                new MenuItem { Name = "基礎作成", Actions = new ObservableCollection<string>{ "基礎", "基礎柱", "基礎大梁", "基礎小梁", "基礎壁", "ピットスラブ", "土間スラブ", "スラブ段差", "スイープ", "回転", "ロフト", "型枠除外物" } },
+                new MenuItem { Name = "躯体作成", Actions = new ObservableCollection<string>{ "柱", "大梁", "小梁", "壁", "スラブ", "スラブ段差", "開口", "スイープ", "回転", "ロフト", "型枠除外物" } },
+                new MenuItem { Name = "打設・工区", Actions = new ObservableCollection<string>{ "打設", "工区" } },
+                new MenuItem { Name = "スラブ工法", Actions = new ObservableCollection<string>{ "スラブ工法指定" } },
+                new MenuItem { Name = "面木・目地棒", Actions = new ObservableCollection<string>{ "面木・目地棒" } },
+                new MenuItem { Name = "枠種・断熱材", Actions = new ObservableCollection<string>{ "枠種", "断熱材", "杉板" } },
+                new MenuItem { Name = "取合編集", Actions = new ObservableCollection<string>{ "表示", "追加", "変更", "削除" } },
+                new MenuItem { Name = "作業面選択", Actions = new ObservableCollection<string>{ "面選択" } },
+                new MenuItem { Name = "型枠・セパレータ", Actions = new ObservableCollection<string>{ "型枠配置", "セパレータ", "命名・変更" } },
+                new MenuItem { Name = "鋼管・金物", Actions = new ObservableCollection<string>{ "鋼管", "金物" } },
+                new MenuItem { Name = "支保工", Actions = new ObservableCollection<string>{ "AXビーム", "大引・根太・ﾊﾟｲﾌﾟｻﾎﾟｰﾄ" } },
+                new MenuItem { Name = "躯体積算", Actions = new ObservableCollection<string>{ "躯体面積" } },
+                new MenuItem { Name = "部材積算", Actions = new ObservableCollection<string>{ "部材数量" } },
+                new MenuItem { Name = "印刷用図", Actions = new ObservableCollection<string>{ "型枠加工図", "鋼管図", "スラブ図", "根巻図", "部材配布図", "平面図・断面図" } }
+            };
+        }
+    }
+
+    public class StringWrapper
+    {
+        public string Name { get; }
+        public StringWrapper(string name) => Name = name;
+        public override string ToString() => Name;
+    }
+
+
+}
+
+```
