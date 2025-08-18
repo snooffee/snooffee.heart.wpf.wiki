@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-18 | [🧠 Set Dynamic Created textBox Event ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Set-Dynamic-Created-textBox-Event) |
 | 2025-08-18 | [🧠 Add and Remove data from TempDB ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Add-and-Remove-data-from-TempDB) |
 | 2025-08-18 | [🧠 How to run EndInit() ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠How-to-run-EndInit()) |
 | 2025-08-13 | [🧠🥔🥔Auto-Updating WPF Model with Async Database Save](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250813-(水)-🧠🥔🥔-Auto-Updating-WPF-Model-with-Async-Database-Save) |
