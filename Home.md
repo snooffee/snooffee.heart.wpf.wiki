@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-21 | [🧠🥔 High-performance using Task.WhenAll](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250821-(木)-🧠🥔High-performance-using-Task.WhenAll) |
 | 2025-08-19 | [🧠🥔 Handling ComboBox Selection for Multiple Model Types](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250819-(火)-🧠🥔Handling-ComboBox-Selection-for-Multiple-Model-Types) |
 | 2025-08-18 | [🧠 Set Dynamic Created textBox Event ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Set-Dynamic-Created-textBox-Event) |
 | 2025-08-18 | [🧠 Add and Remove data from TempDB ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Add-and-Remove-data-from-TempDB) |
