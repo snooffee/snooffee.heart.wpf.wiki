@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-08-27 | [🧠🥔🥔Setup the BaseModel to Auto-Update Binding Data on PropertyChanged](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250827-(水)-🧠🥔🥔Setup-the-BaseModel-to-Auto-Update-Binding-Data-on-PropertyChanged) |
 | 2025-08-25 | [🥔 Setting the Window Items with RelayCommand ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250825-(月)-🥔Setting-the-Window-Items-with-RelayCommand) |
 | 2025-08-21 | [🧠🥔 High-performance using Task.WhenAll](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250821-(木)-🧠🥔High-performance-using-Task.WhenAll) |
 | 2025-08-19 | [🧠🥔 Handling ComboBox Selection for Multiple Model Types](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250819-(火)-🧠🥔Handling-ComboBox-Selection-for-Multiple-Model-Types) |
