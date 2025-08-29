@@ -395,3 +395,78 @@ In C#, the “remote control being nearby” = `using MyHelpers;`
   ```
 
 ---
+
+# Samples Usage
+```csharp
+public static async Task CopyTableAsync(Type type, string tempDbPath) 
+{ 
+   string tableName = GetTableNameByTypeFromDbSet(type); 
+   await CreateTempTableAsync(type, tempDbPath, tableName); 
+   var dataList = await FetchDataFromMainDbAsync(type); 
+   await InsertDataIntoTempDbAsync(type, dataList); 
+}
+
+
+public static async Task CopyTableAsync(Type type, string tempDbPath)
+{
+    // Step 1: Get table name (sync)
+    string tableName = GetTableNameByTypeFromDbSet(type);
+
+    // Step 2: Create temp table (async) → use AlsoAsync for chaining next step
+    await CreateTempTableAsync(type, tempDbPath, tableName)
+        .Run(_ => FetchDataFromMainDbAsync(type)
+            .RunAsync(dataList => InsertDataIntoTempDbAsync(type, dataList))
+        );
+}
+
+```
+```csharp
+public static async Task InsertDataIntoTempDbAsync(Type type, IEnumerable<object> data)
+{
+    var method = typeof(DbHelper)
+        .GetMethod(nameof(InsertAsync))
+        ?.MakeGenericMethod(type);
+
+    foreach (var item in data)
+    {
+        await (Task)method.Invoke(null, new object[] { item, "potato" });
+    }
+}
+
+
+public static async Task InsertDataIntoTempDbAsync(Type type, IEnumerable<object> data)
+{
+    var method = typeof(DbHelper)
+        .GetMethod(nameof(InsertAsync))
+        ?.MakeGenericMethod(type);
+
+    await Task.WhenAll(data.Select(item =>
+        ((Task)method.Invoke(null, new object[] { item, "potato" }))
+            .RunAsync(() => Task.CompletedTask) // Just to use Also; not really needed for plain Task
+    ));
+}
+
+
+```
+```csharp
+public static async Task UpdateDatabaseEFAsync<potato>(IEnumerable<potato> items, string? dbKey = null)
+where potato : class, IHasId, new()
+{
+    if (items == null || !items.Any())
+        return;
+
+    await DbContextHelper.UseTempDbContextAsync(async context =>
+    {
+        var set = context.Set<potato>();
+        var itemList = items.ToList();
+
+        var existingMap = await GetExistingEntityMapAsync(set, itemList);
+        var newItems = GetNewItems(itemList, existingMap);
+        await InsertNewItemsAsync(set, newItems);
+
+        UpdateExistingItems(context, itemList, existingMap);
+    });
+}
+
+```
+
