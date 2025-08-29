@@ -1,4 +1,4 @@
-# **Title:** Step-by-Step Tutorial: Displaying DXF Files on WPF Canvas with Zoom, Pan, and Import
+#  Displaying DXF Files on WPF Canvas with Zoom, Pan, and Import
 
 
 ## **1️⃣ Create a Canvas View in XAML**
