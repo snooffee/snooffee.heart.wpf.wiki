@@ -3,6 +3,8 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-01 | [🧠 Update Helper with Run / Also](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-Update-Helper-with-Run) |
+|------------|------------------------------------------------|
 | 2025-08-29 | [🧠🥔Read DXF and display on Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250829-(金)-🧠🥔Read-DXF-and-display-on-Canvas) |
 | 2025-08-29 | [🧠🥔Simplify Object Initialization in C# Using an Also Extension Method](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250829-(金)-🧠🥔Simplify-Object-Initialization-in-C#-Using-an-Also-Extension-Method) |
 | 2025-08-27 | [🧠🥔🥔Setup the BaseModel to Auto-Update Binding Data on PropertyChanged](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250827-(水)-🧠🥔🥔Setup-the-BaseModel-to-Auto-Update-Binding-Data-on-PropertyChanged) |
