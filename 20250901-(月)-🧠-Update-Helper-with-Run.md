@@ -90,3 +90,10 @@ public static async Task<List<potato>> LoadDataFromDatabaseAllTimeAsync<potato>(
     }
 }
 ```
+```csharp
+public static async Task<TResult> RunAsync<T, TResult>(this Task<T> task, Func<T, Task<TResult>> func)
+{
+    var result = await task.ConfigureAwait(false);
+    return await func(result).ConfigureAwait(false);
+}
+```
