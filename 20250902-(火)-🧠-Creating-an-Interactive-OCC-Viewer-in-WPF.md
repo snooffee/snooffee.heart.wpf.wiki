@@ -56,8 +56,10 @@ namespace OCCTProxy
         static void HideAxisTriad(IntPtr contextPtr, IntPtr viewPtr);
     };
 }
-
 ```
+
+### **OCCWrapper.cpp**
+```cpp
 #include "OCCWrapper.h"
 #include <WNT_Window.hxx>
 #include <OpenGl_GraphicDriver.hxx>
@@ -317,12 +319,6 @@ void OCCWrapper::HideAxisTriad(IntPtr contextPtr, IntPtr viewPtr)
     context->UpdateCurrentViewer();
     view->Redraw();
 }
-
----
-
-### **OCCWrapper.cpp**
-
-```cpp
 
 ```
 
