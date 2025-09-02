@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-02 | [🧠 Creating an Interactive OCC Viewer in WPF](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250902-(火)-🧠-Creating-an-Interactive-OCC-Viewer-in-WPF) |
 | 2025-09-01 | [🧠 Build and Run Open CASCADE Lesson_04 with CMake](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-Build-and-Run-Open-CASCADE-Lesson_04-with-CMake) |
 | 2025-09-01 | [🧠 DrawBox with OCC](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-DrawBox-with-OCC) |
 | 2025-09-01 | [🧠 Update Helper with Run / Also](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-Update-Helper-with-Run) |
