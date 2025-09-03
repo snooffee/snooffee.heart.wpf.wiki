@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-03 | [🧠 Using OCCBridge C++/CLI DLL in WPF with Direct Static Method Access](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250903-(水)-🧠-Using-OCCBridge-C++/CLI-DLL-in-WPF-with-Direct-Static-Method-Access) |
 | 2025-09-03 | [🧠 Setup the OCCBridge C++ Project](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
 | 2025-09-02 | [🧠 Control Box Properties from WPF TextBoxes & Auto Rotate ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250902-(火)-🧠-Control-Box-Properties-from-WPF-TextBoxes-&-Auto-Rotate) |
 | 2025-09-02 | [🧠 Creating an Interactive OCC Viewer in WPF](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250902-(火)-🧠-Creating-an-Interactive-OCC-Viewer-in-WPF) |
