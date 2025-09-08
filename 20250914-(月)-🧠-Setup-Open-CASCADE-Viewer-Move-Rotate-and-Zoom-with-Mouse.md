@@ -536,5 +536,449 @@ private async Task SetupMouseInteractions(Panel panel, ViewerHandle viewer)
 
 ## 🥔🚀 Code after Refactor
 ```csharp
+// =====================
+// Mouse interactions
+// =====================
+private async Task SetupMouseInteractions(Panel panel, ViewerHandle viewer)
+{
+    // Mouse state flags
+    var mouseState = new MouseState();
+
+    // Load shared settings
+    var potato = MainWindowViewModel.SharedEnvModel;
+    var _title = (string)Application.Current.Resources["str_sousahouhou"];
+    viewModelSousahouhou = new EnvViewModel<EnvSousahouhouModel>(_title);
+
+    List<EnvSousahouhouModel> data = await viewModelSousahouhou.LoadModelAsync((Expression<Func<EnvSousahouhouModel, bool>>)(x => x.Title == _title));
+
+    if (data == null || !data.Any()) return;
+
+    potato = data.First();
+
+    // ===== Mouse Events =====
+    panel.MouseUp += (s, e) => ResetMouseFlags(mouseState);
+
+    panel.MouseDown += (s, e) =>
+    {
+        if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+        mouseState.LastPos = e.Location;
+
+        bool ctrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
+        bool shift = (Control.ModifierKeys & Keys.Shift) == Keys.Shift;
+
+        SetMouseAction(viewer, e.Button, ctrl, shift, potato, mouseState);
+    };
+
+    panel.MouseMove += (s, e) => HandleMouseMove(viewer, e, mouseState);
+
+    panel.MouseWheel += (s, e) => HandleMouseWheel(viewer, e, mouseState, potato);
+}
+
+#region 🖱 Mouse State Class
+private class MouseState
+{
+    public bool LeftRotating, LeftPanning, LeftZoom;
+    public bool RightRotating, RightPanning, RightZoom;
+    public bool WheelRotating, WheelPanning, WheelZoom;
+    public System.Drawing.Point LastPos = System.Drawing.Point.Empty;
+
+    public void Reset()
+    {
+        LeftRotating = LeftPanning = LeftZoom =
+        RightRotating = RightPanning = RightZoom =
+        WheelRotating = WheelPanning = WheelZoom = false;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Reset Flags
+private void ResetMouseFlags(MouseState state)
+{
+    state.Reset();
+}
+#endregion
+
+#region 🔹 Helper: Set Mouse Action
+private void SetMouseAction(ViewerHandle viewer, MouseButtons button, bool ctrl, bool shift, EnvSousahouhouModel potato, MouseState state)
+{
+    var dragSetting = GetDragSetting(button, ctrl, shift, potato);
+
+    switch (button)
+    {
+        case MouseButtons.Left:
+            SetActionFlags(dragSetting, ref state.LeftRotating, ref state.LeftPanning, ref state.LeftZoom, viewer);
+            break;
+
+        case MouseButtons.Right:
+            SetActionFlags(dragSetting, ref state.RightRotating, ref state.RightPanning, ref state.RightZoom, viewer);
+            break;
+
+        case MouseButtons.Middle:
+            SetActionFlags(dragSetting, ref state.WheelRotating, ref state.WheelPanning, ref state.WheelZoom, viewer);
+            break;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Get Drag Setting (Generic)
+private string GetDragSetting(MouseButtons button, bool ctrl, bool shift, EnvSousahouhouModel potato)
+{
+    if (button == MouseButtons.Left)
+    {
+        if (ctrl && potato.LeftDrag2Ctrl) return potato.LeftDrag2;
+        if (shift && potato.LeftDrag2Shift) return potato.LeftDrag2;
+        if (ctrl && potato.LeftDrag3Ctrl) return potato.LeftDrag3;
+        if (shift && potato.LeftDrag3Shift) return potato.LeftDrag3;
+        return potato.LeftDrag1;
+    }
+    else if (button == MouseButtons.Right)
+    {
+        if (ctrl && potato.RightDrag2Ctrl) return potato.RightDrag2;
+        if (shift && potato.RightDrag2Shift) return potato.RightDrag2;
+        if (ctrl && potato.RightDrag3Ctrl) return potato.RightDrag3;
+        if (shift && potato.RightDrag3Shift) return potato.RightDrag3;
+        return potato.RightDrag1;
+    }
+    else // Middle
+    {
+        if (ctrl && potato.WheelDrag2Ctrl) return potato.WheelDrag2;
+        if (shift && potato.WheelDrag2Shift) return potato.WheelDrag2;
+        if (ctrl && potato.WheelDrag3Ctrl) return potato.WheelDrag3;
+        if (shift && potato.WheelDrag3Shift) return potato.WheelDrag3;
+        return potato.WheelDrag1;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Set Flags & Start Rotation
+private void SetActionFlags(string dragSetting, ref bool rotating, ref bool panning, ref bool zooming, ViewerHandle viewer)
+{
+    rotating = panning = zooming = false;
+
+    switch (dragSetting)
+    {
+        case "回転": // Rotate
+        case var s when s == (string)Application.Current.Resources["str_kaiten"]:
+            rotating = true;
+            break;
+
+        case "平行移動": // Pan
+        case var s when s == (string)Application.Current.Resources["str_heikouidou"]:
+            panning = true;
+            break;
+
+        case "拡大縮小": // Zoom
+        case var s when s == (string)Application.Current.Resources["str_kakudaishukushou"]:
+            zooming = true;
+            break;
+    }
+
+    if (rotating)
+    {
+        // viewer must be passed along with current mouse position later
+        // Rotation start happens in MouseDown with position
+    }
+}
+#endregion
+
+#region 🔹 Helper: Mouse Move
+private void HandleMouseMove(ViewerHandle viewer, MouseEventArgs e, MouseState state)
+{
+    if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+    int dx = e.X - state.LastPos.X;
+    int dy = e.Y - state.LastPos.Y;
+    double factor = 1.0 + dx * 0.001;
+
+    // Rotate
+    if ((state.LeftRotating && e.Button == MouseButtons.Left) ||
+        (state.RightRotating && e.Button == MouseButtons.Right) ||
+        (state.WheelRotating && e.Button == MouseButtons.Middle))
+    {
+        Rotate(viewer.ViewPtr, e.X, e.Y);
+    }
+
+    // Pan
+    if ((state.LeftPanning && e.Button == MouseButtons.Left) ||
+        (state.RightPanning && e.Button == MouseButtons.Right) ||
+        (state.WheelPanning && e.Button == MouseButtons.Middle))
+    {
+        if (dx != 0 || dy != 0)
+        {
+            Pan(viewer.ViewPtr, dx, -dy);
+            state.LastPos = e.Location;
+        }
+    }
+
+    // Zoom
+    if ((state.LeftZoom && e.Button == MouseButtons.Left) ||
+        (state.RightZoom && e.Button == MouseButtons.Right) ||
+        (state.WheelZoom && e.Button == MouseButtons.Middle))
+    {
+        Zoom(viewer.ViewPtr, factor);
+    }
+}
+#endregion
+
+#region 🔹 Helper: Mouse Wheel
+private void HandleMouseWheel(ViewerHandle viewer, MouseEventArgs e, MouseState state, EnvSousahouhouModel potato)
+{
+    if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+    double factor = e.Delta > 0 ? 1.2 : 0.8;
+    int dx = e.X - state.LastPos.X;
+    int dy = e.Y - state.LastPos.Y;
+    
+    var action = potato.WheelRotation1;
+    if (action == (string)Application.Current.Resources["str_kaiten"])
+        Rotate(viewer.ViewPtr, e.X, e.Y);
+    else if (action == (string)Application.Current.Resources["str_heikouidou"] && (dx != 0 || dy != 0))
+    {
+        Pan(viewer.ViewPtr, dx, -dy);
+        state.LastPos = e.Location;
+    }
+    else if (action == (string)Application.Current.Resources["str_kakudaishukushou"])
+        Zoom(viewer.ViewPtr, factor);
+}
+#endregion
+```
+
+# 🥔🚀🚀Final version
+```csharp
+// =====================
+// Mouse interactions
+// =====================
+private async Task SetupMouseInteractions(Panel panel, ViewerHandle viewer)
+{
+    // Mouse state flags
+    var mouseState = new MouseState();
+
+    // Load shared settings
+    var potato = MainWindowViewModel.SharedEnvModel;
+    var _title = (string)Application.Current.Resources["str_sousahouhou"];
+    viewModelSousahouhou = new EnvViewModel<EnvSousahouhouModel>(_title);
+
+    List<EnvSousahouhouModel> data = await viewModelSousahouhou.LoadModelAsync((Expression<Func<EnvSousahouhouModel, bool>>)(x => x.Title == _title));
+
+    if (data == null || !data.Any()) return;
+
+    potato = data.First();
+
+    // ===== Mouse Events =====
+    panel.MouseUp += (s, e) => ResetMouseFlags(mouseState);
+
+    panel.MouseDown += (s, e) =>
+    {
+        if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+        mouseState.LastPos = e.Location;
+
+        bool ctrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
+        bool shift = (Control.ModifierKeys & Keys.Shift) == Keys.Shift;
+
+        SetMouseAction(viewer, e.Button, ctrl, shift, potato, mouseState);
+    };
+
+    panel.MouseMove += (s, e) => HandleMouseMove(viewer, e, mouseState);
+
+    panel.MouseWheel += (s, e) => HandleMouseWheel(viewer, e, mouseState, potato);
+}
+
+#region 🖱 Mouse State Class
+private class MouseState
+{
+    public bool LeftRotating, LeftPanning, LeftZoom;
+    public bool RightRotating, RightPanning, RightZoom;
+    public bool WheelRotating, WheelPanning, WheelZoom;
+    public System.Drawing.Point LastPos = System.Drawing.Point.Empty;
+
+    public void Reset()
+    {
+        LeftRotating = LeftPanning = LeftZoom =
+        RightRotating = RightPanning = RightZoom =
+        WheelRotating = WheelPanning = WheelZoom = false;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Reset Flags
+private void ResetMouseFlags(MouseState state)
+{
+    state.Reset();
+}
+#endregion
+
+#region 🔹 Helper: Set Mouse Action
+private void SetMouseAction(ViewerHandle viewer, MouseButtons button, bool ctrl, bool shift, EnvSousahouhouModel potato, MouseState state)
+{
+    var dragSetting = GetDragSetting(button, ctrl, shift, potato);
+
+    switch (button)
+    {
+        case MouseButtons.Left:
+            SetActionFlags(dragSetting, ref state.LeftRotating, ref state.LeftPanning, ref state.LeftZoom, viewer);
+            break;
+
+        case MouseButtons.Right:
+            SetActionFlags(dragSetting, ref state.RightRotating, ref state.RightPanning, ref state.RightZoom, viewer);
+            break;
+
+        case MouseButtons.Middle:
+            SetActionFlags(dragSetting, ref state.WheelRotating, ref state.WheelPanning, ref state.WheelZoom, viewer);
+            break;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Get Drag Setting (Generic)
+private string GetDragSetting(MouseButtons button, bool ctrl, bool shift, EnvSousahouhouModel potato)
+{
+    if (button == MouseButtons.Left)
+    {
+        if (ctrl && potato.LeftDrag2Ctrl) return potato.LeftDrag2;
+        if (shift && potato.LeftDrag2Shift) return potato.LeftDrag2;
+        if (ctrl && potato.LeftDrag3Ctrl) return potato.LeftDrag3;
+        if (shift && potato.LeftDrag3Shift) return potato.LeftDrag3;
+        return potato.LeftDrag1;
+    }
+    else if (button == MouseButtons.Right)
+    {
+        if (ctrl && potato.RightDrag2Ctrl) return potato.RightDrag2;
+        if (shift && potato.RightDrag2Shift) return potato.RightDrag2;
+        if (ctrl && potato.RightDrag3Ctrl) return potato.RightDrag3;
+        if (shift && potato.RightDrag3Shift) return potato.RightDrag3;
+        return potato.RightDrag1;
+    }
+    else // Middle
+    {
+        if (ctrl && potato.WheelDrag2Ctrl) return potato.WheelDrag2;
+        if (shift && potato.WheelDrag2Shift) return potato.WheelDrag2;
+        if (ctrl && potato.WheelDrag3Ctrl) return potato.WheelDrag3;
+        if (shift && potato.WheelDrag3Shift) return potato.WheelDrag3;
+        return potato.WheelDrag1;
+    }
+}
+#endregion
+
+#region 🔹 Helper: Set Flags & Start Rotation
+private void SetActionFlags(string dragSetting, ref bool rotating, ref bool panning, ref bool zooming, ViewerHandle viewer)
+{
+    rotating = panning = zooming = false;
+
+    switch (dragSetting)
+    {
+        case "回転": // Rotate
+        case var s when s == (string)Application.Current.Resources["str_kaiten"]:
+            rotating = true;
+            break;
+
+        case "平行移動": // Pan
+        case var s when s == (string)Application.Current.Resources["str_heikouidou"]:
+            panning = true;
+            break;
+
+        case "拡大縮小": // Zoom
+        case var s when s == (string)Application.Current.Resources["str_kakudaishukushou"]:
+            zooming = true;
+            break;
+    }
+
+    if (rotating)
+    {
+        // viewer must be passed along with current mouse position later
+        // Rotation start happens in MouseDown with position
+    }
+}
+#endregion
+
+#region 🔹 Helper: Mouse Move
+private void HandleMouseMove(ViewerHandle viewer, MouseEventArgs e, MouseState state)
+{
+    if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+    int dx = e.X - state.LastPos.X;
+    int dy = e.Y - state.LastPos.Y;
+    double factor = 1.0 + dx * 0.001;
+
+    // Rotate
+    if ((state.LeftRotating && e.Button == MouseButtons.Left) ||
+        (state.RightRotating && e.Button == MouseButtons.Right) ||
+        (state.WheelRotating && e.Button == MouseButtons.Middle))
+    {
+        Rotate(viewer.ViewPtr, e.X, e.Y);
+    }
+
+    // Pan
+    if ((state.LeftPanning && e.Button == MouseButtons.Left) ||
+        (state.RightPanning && e.Button == MouseButtons.Right) ||
+        (state.WheelPanning && e.Button == MouseButtons.Middle))
+    {
+        if (dx != 0 || dy != 0)
+        {
+            Pan(viewer.ViewPtr, dx, -dy);
+            state.LastPos = e.Location;
+        }
+    }
+
+    // Zoom
+    if ((state.LeftZoom && e.Button == MouseButtons.Left) ||
+        (state.RightZoom && e.Button == MouseButtons.Right) ||
+        (state.WheelZoom && e.Button == MouseButtons.Middle))
+    {
+        Zoom(viewer.ViewPtr, factor);
+    }
+}
+#endregion
+
+#region 🔹 Helper: Mouse Wheel
+private void HandleMouseWheel(ViewerHandle viewer, MouseEventArgs e, MouseState state, EnvSousahouhouModel potato)
+{
+    if (viewer?.NativeHandle == IntPtr.Zero) return;
+
+    bool ctrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
+    bool shift = (Control.ModifierKeys & Keys.Shift) == Keys.Shift;
+
+    double factor = e.Delta > 0 ? 1.2 : 0.8;
+    int dx = e.X - state.LastPos.X;
+    int dy = e.Y - state.LastPos.Y;
+
+    string action = null;
+
+    // =========================
+    // Priority: Ctrl / Shift → WheelRotation2 / 3
+    // =========================
+    if (ctrl && potato.WheelRotation2Ctrl)
+        action = potato.WheelRotation2;
+    else if (shift && potato.WheelRotation2Shift)
+        action = potato.WheelRotation2;
+    else if (ctrl && potato.WheelRotation3Ctrl)
+        action = potato.WheelRotation3;
+    else if (shift && potato.WheelRotation3Shift)
+        action = potato.WheelRotation3;
+    else
+        action = potato.WheelRotation1;
+
+    // =========================
+    // Execute Action
+    // =========================
+    if (action == (string)Application.Current.Resources["str_kaiten"])
+    {
+        Rotate(viewer.ViewPtr, e.X, e.Y);
+    }
+    else if (action == (string)Application.Current.Resources["str_heikouidou"])
+    {
+        if (dx != 0 || dy != 0)
+        {
+            Pan(viewer.ViewPtr, dx, -dy);
+            state.LastPos = e.Location;
+        }
+    }
+    else if (action == (string)Application.Current.Resources["str_kakudaishukushou"])
+    {
+        Zoom(viewer.ViewPtr, factor);
+    }
+}
+#endregion
 
 ```
