@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-14 | [🧠 Concise coding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Concise-coding) |
 | 2025-09-14 | [🧠 Setup Open CASCADE Viewer Move, Rotate, and Zoom with Mouse](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250914-(月)-🧠-Setup-Open-CASCADE-Viewer-Move-Rotate-and-Zoom-with-Mouse) |
 | 2025-09-05 | [🧠 Using OCCBridge to Create 2D and 3D with thread-safe and safe disposal ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250905-(金)-🧠-Using-OCCBridge-to-Create-2D-and-3D-with-thread-safe-and-safe-disposal) |
 | 2025-09-03 | [🧠 Using OCCBridge C++/CLI DLL in WPF with Direct Static Method Access](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250903-(水)-🧠-Using-OCCBridge-C++/CLI-DLL-in-WPF-with-Direct-Static-Method-Access) |
