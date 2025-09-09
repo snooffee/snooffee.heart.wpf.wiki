@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-09 | [🧠🧠 Refactor OCCBridge](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250909-(火)-🧠🧠-Refactor-OCCBridge |
 | 2025-09-09 | [🧠🧠 Draw a 2D and 3D Box with Custom Line Styles (Solid, Dash, Dot) in Open CASCADE](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250909-(火)-🧠-Draw-a-2D-and-3D-Box-with-Custom-Line-Styles-(Solid,-Dash,-Dot)-in-Open-CASCADE) |
 | 2025-09-08 | [🧠 Concise coding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Concise-coding) |
 | 2025-09-08 | [🧠🧠 Setup Open CASCADE Viewer Move, Rotate, and Zoom with Mouse](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250914-(月)-🧠-Setup-Open-CASCADE-Viewer-Move-Rotate-and-Zoom-with-Mouse) |
