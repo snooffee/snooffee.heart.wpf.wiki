@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-11 | [🧠🧠 Read and Plot DXF in second](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250911-(木)-🧠🧠-Read-and-Plot-DXF-in-second)|
 | 2025-09-11 | [🧠🧠 Resolve atomic crash](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250911-(木)-🧠🧠-Resolve-atomic-crash)|
 | 2025-09-10 | [🧠 Double-Click Face Selection & Camera Alignment in WPF + Open CASCADE](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250910-(水)-🧠-Double-Click-Face-Selection-&-Camera-Alignment-in-WPF-+-Open-CASCADE)|
 | 2025-09-09 | [🧠🧠 Refactor OCCBridge](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250909-(火)-🧠🧠-Refactor-OCCBridge)|
