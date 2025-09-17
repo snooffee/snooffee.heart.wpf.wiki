@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-17 | [🧠Rendering DXF Lines with Correct Colors and Line Types in Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Rendering-DXF-Lines-with-Correct-Colors-and-Line-Types-in-Open-CASCADE)|
 | 2025-09-17 | [🧠Fix 文字化け (encoding) issue (Displaying Text in 3D Using C++/CLI + Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Fix-文字化け-(encoding)-issue)|
 | 2025-09-17 | [🧠`#include <msclr/marshal.h>` Setup ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-marshal.h-setup)|
 | 2025-09-16 | [🧠Load DXF in ReadJwwForm ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250916-(火)-🧠-Load-DXF-in-ReadJwwForm)|
