@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-22 | [🧠🥔🥔Render Zoomable Text as AIS_Shape (OCCT 7.8+))](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250922-(月)-🧠🥔-Render-Zoomable-Text-as-AIS_Shape-(OCCT-7.8+))|
 | 2025-09-18 | [🧠🥔Load and Display DXF Data in a WPF UserControl Using WindowsFormsHost)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250918-(木)-🧠🥔-Load-and-Display-DXF-Data-in-a-WPF-UserControl-Using-WindowsFormsHost)|
 | 2025-09-17 | [🧠Rendering DXF Lines with Correct Colors and Line Types in Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Rendering-DXF-Lines-with-Correct-Colors-and-Line-Types-in-Open-CASCADE)|
 | 2025-09-17 | [🧠Fix 文字化け (encoding) issue (Displaying Text in 3D Using C++/CLI + Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Fix-文字化け-(encoding)-issue)|
