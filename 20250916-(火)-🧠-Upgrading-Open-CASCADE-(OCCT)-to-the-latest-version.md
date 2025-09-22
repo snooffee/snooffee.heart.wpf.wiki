@@ -278,7 +278,7 @@ echo. > C:\dummy_freetype\lib\freetype.lib
 ```cmd
 cmake -G "Visual Studio 17 2022" -A x64 ^
   -DBUILD_MODULE_Draw=OFF ^
-  -DBUILD_MODULE_Visualization=OFF ^
+  -DBUILD_MODULE_Visualization=ON ^
   -D3RDPARTY_FREETYPE_INCLUDE_DIR_ft2build="C:/dummy_freetype/include" ^
   -D3RDPARTY_FREETYPE_INCLUDE_DIR_freetype2="C:/dummy_freetype/include" ^
   -D3RDPARTY_FREETYPE_LIBRARY="C:/dummy_freetype/lib/freetype.lib" ^
@@ -287,6 +287,7 @@ cmake -G "Visual Studio 17 2022" -A x64 ^
   -DBUILD_MODULE_OpencascadeFoundation=ON ^
   -DBUILD_MODULE_OpencascadeModelingData=ON ..
 ```
+## **Important: If you skip -DBUILD_MODULE_Visualization=ON, the OpenGl headers won’t exist.**
 
 This satisfies all required CMake variables. Since Draw/Visualization are OFF, **the dummy library will never actually be linked or used**.
 
