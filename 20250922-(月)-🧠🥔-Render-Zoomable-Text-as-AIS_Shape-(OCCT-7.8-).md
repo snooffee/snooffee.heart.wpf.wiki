@@ -1,6 +1,6 @@
-### 🚀 **Goal:** Replace `AIS_TextLabel` with `AIS_Shape`-based text so labels behave like model geometry and scale naturally with zoom. This guide shows the exact code, build settings, troubleshooting, and step‑by‑step setup. It assumes you use C++/CLI (C++/CLR) like in the original project.
+### 🚀 **Goal:** 
 
----
+Replace `AIS_TextLabel` with `AIS_Shape`-based text so labels behave like model geometry and scale naturally with zoom. 
 
 ## ✅ Short answer: Do you need OCCT 7.8?
 
