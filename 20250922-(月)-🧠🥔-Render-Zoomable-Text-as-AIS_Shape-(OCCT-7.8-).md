@@ -365,3 +365,255 @@ context->Display(aisText, Standard_True);
 
 Changing to `AIS_Shape` will not magically solve your zooming problem unless you actually generate real 3-D geometry of each letter. Then the text behaves like a solid and scales naturally with zoom. Otherwise, for annotations the easier and intended way is to stay with `AIS_TextLabel` and use `SetZoomable(Standard_True)` (OCCT ≥ 7.4) to make it scale with zoom.
 
+---
+# Final Debugged CODE by correct Text location
+
+## ShapeDrawer.cpp
+```cpp
+void ShapeDrawer::DrawTextBatch(
+    System::IntPtr viewerHandlePtr,
+    array<double>^ x,
+    array<double>^ y,
+    array<double>^ z,
+    array<System::String^>^ texts,
+    array<double>^ modelHeights,        // approximate model units
+    array<double>^ rotations,
+    array<double>^ widthFactors,
+    array<int>^ r,
+    array<int>^ g,
+    array<int>^ b,
+    array<double>^ transparency,
+    double sceneScale)
+{
+    if (viewerHandlePtr == System::IntPtr::Zero) return;
+
+    OCCBridge::NativeViewerHandle* native =
+        reinterpret_cast<OCCBridge::NativeViewerHandle*>(viewerHandlePtr.ToPointer());
+    if (!native || native->context.IsNull() || native->view.IsNull()) return;
+
+    Handle(AIS_InteractiveContext) context = native->context;
+    Handle(V3d_View) view = native->view;
+
+    marshal_context ctx;
+
+    int n = texts->Length;
+
+    for (int i = 0; i < n; ++i)
+    {
+        // base point in OCCT units
+        gp_Pnt basePnt(
+            x[i] * sceneScale,
+            y[i] * sceneScale,
+            z[i] * sceneScale
+        );
+
+        // normalize / get managed text
+        System::String^ managed = texts[i] == nullptr ? System::String::Empty : texts[i];
+        System::String^ normalized = NormalizeText(managed);
+
+        // convert managed wide string -> UTF-8 std::string
+        std::wstring wstr = ctx.marshal_as<std::wstring>(normalized);
+        int utf8len = ::WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), -1, nullptr, 0, nullptr, nullptr);
+        if (utf8len <= 0) continue;
+        std::string utf8;
+        utf8.resize(utf8len);
+        ::WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), -1, &utf8[0], utf8len, nullptr, nullptr);
+        if (!utf8.empty() && utf8.back() == '\0') utf8.pop_back();
+
+        // choose font size in MODEL UNITS (this will be the size of text in 3D)
+        double fontSize = 1.0;
+        if (modelHeights != nullptr && i < modelHeights->Length && modelHeights[i] > 0.0)
+            fontSize = modelHeights[i] * sceneScale;
+
+        // create Font_BRepFont (use a font name and aspect)
+        // Note: Font_FontAspect enumerators like Font_FA_Regular exist
+        NCollection_String occtFontName("Yu Gothic UI");
+        Font_BRepFont font(occtFontName, Font_FA_Regular, fontSize);
+
+        // builder
+        Font_BRepTextBuilder builder;
+
+        // placement: baseline origin at basePnt, Z-up
+        gp_Ax3 placement(basePnt, gp_Dir(0, 0, 1));
+
+        // text in OCCT type
+        NCollection_String occtText(utf8.c_str());
+
+        // H/V alignment: center both so the text is centered on basePnt
+        /*Graphic3d_HorizontalTextAlignment hAlign = Graphic3d_HTA_CENTER;
+        Graphic3d_VerticalTextAlignment   vAlign = Graphic3d_VTA_CENTER;*/
+        Graphic3d_HorizontalTextAlignment hAlign = Graphic3d_HTA_LEFT;   // left-aligned
+        Graphic3d_VerticalTextAlignment   vAlign = Graphic3d_VTA_BOTTOM; // baseline at insertion point
+
+        TopoDS_Shape textShape;
+        try {
+            // call the correct overload: (Font_BRepFont&, const NCollection_String&, const gp_Ax3&, HAlign, VAlign)
+            textShape = builder.Perform(font, occtText, placement, hAlign, vAlign);
+        }
+        catch (Standard_Failure& e) {
+            std::cerr << "[ShapeDrawer] Font_BRepTextBuilder::Perform failed: "
+                << e.GetMessageString() << std::endl;
+            continue;
+        }
+
+        if (textShape.IsNull()) continue;
+
+        // wrap into AIS_Shape
+        Handle(AIS_Shape) aisText = new AIS_Shape(textShape);
+
+        // color
+        Quantity_Color qcol(
+            (r != nullptr && i < r->Length ? r[i] / 255.0 : 0.5),
+            (g != nullptr && i < g->Length ? g[i] / 255.0 : 0.5),
+            (b != nullptr && i < b->Length ? b[i] / 255.0 : 0.5),
+            Quantity_TOC_RGB
+        );
+        aisText->SetColor(qcol);
+
+        // transparency
+        if (transparency != nullptr && i < transparency->Length)
+            aisText->SetTransparency(transparency[i]);
+
+        // Rotation (degrees)
+        if (rotations != nullptr && i < rotations->Length && std::abs(rotations[i]) > 1e-6)
+        {
+            gp_Trsf tr;
+            tr.SetRotation(gp_Ax1(basePnt, gp_Dir(0, 0, 1)), rotations[i] * M_PI / 180.0);
+            aisText->SetLocalTransformation(tr);
+        }
+
+        // Width factor (DXF 41)
+        if (widthFactors != nullptr && i < widthFactors->Length && std::abs(widthFactors[i] - 1.0) > 1e-6)
+        {
+            gp_Trsf trScale;
+            trScale.SetScale(basePnt, widthFactors[i]);
+            aisText->SetLocalTransformation(trScale);
+        }
+
+
+        // display and keep handle
+        context->Display(aisText, Standard_False);
+        native->ais2DShapes.push_back(aisText);
+    }
+
+    // after the loop
+    context->UpdateCurrentViewer();
+    view->Redraw();
+}
+
+```
+### ReadDxfForm.Designer.cs
+```csharp
+public async Task Load_DXF(string filePath)
+{
+    if (viewer == null) return; // viewer not ready yet
+
+    if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) return;
+
+    // parse on background thread
+    var (linesList, circlesList, textsListRaw) = await Task.Run(() => ParseDxfEntities(filePath));
+
+    // make sure viewer is present
+    if (viewer == null || viewer.NativeHandle == IntPtr.Zero) return;
+
+    // Clear existing shapes
+    if (viewer?.NativeHandle != IntPtr.Zero)
+        ClearAllShapes(viewer.NativeHandle);
+
+    _dxfShapeDict.Clear(); // <— clear previous IDs
+
+    const int batchSize = 5000;
+
+    // Draw lines in batches
+    var lineBatch = new List<(double x1, double y1, double x2, double y2, int color, string lineType)>(batchSize);
+    foreach (var line in linesList)
+    {
+        lineBatch.Add(line);
+        if (lineBatch.Count >= batchSize)
+        {
+            DrawLineBatch(lineBatch);
+            lineBatch.Clear();
+            await Task.Yield();
+        }
+    }
+    if (lineBatch.Count > 0) DrawLineBatch(lineBatch);
+
+    // 5️⃣ Draw circles in batches
+    var circleBatch = new List<(double cx, double cy, double r, int color, string lineType)>(batchSize);
+    foreach (var circle in circlesList)
+    {
+        circleBatch.Add(circle);
+        if (circleBatch.Count >= batchSize)
+        {
+            DrawCircleBatch(circleBatch);
+            circleBatch.Clear();
+            await Task.Yield();
+        }
+    }
+    if (circleBatch.Count > 0) DrawCircleBatch(circleBatch);
+
+    // --- Prepare Texts for DrawTextBatch ---
+    if (textsListRaw != null && textsListRaw.Count > 0 && viewer?.NativeHandle != IntPtr.Zero)
+    {
+        int n = textsListRaw.Count;
+
+        double[] x = textsListRaw.Select(t => t.x).ToArray();
+        double[] y = textsListRaw.Select(t => t.y).ToArray();
+        double[] z = new double[n]; // 2D DXF, Z = 0
+        /********** make sure the source file of DXF was save as UTF-8 *****/
+        string[] textVals = textsListRaw.Select(t => t.value ?? "").ToArray();
+
+        // Clamp text height to safe range (OCCT friendly)
+        //double[] heights = textsListRaw.Select(t => Math.Min(Math.Max(t.height, 4.0), 20.0)).ToArray();
+        double[] heights = textsListRaw.Select(t => t.height).ToArray();
+        double[] rotations = textsListRaw.Select(t => t.rotation).ToArray();
+
+        // Default width factor = 1.0
+        double[] widthFactors = Enumerable.Repeat(1.0, n).ToArray();
+
+        // DXF color index -> RGB (simple mapping)
+        var rgbList = textsListRaw.Select(t => AcadColorToRgb(t.color)).ToArray();
+        int[] r = rgbList.Select(c => (int)c.r).ToArray();
+        int[] g = rgbList.Select(c => (int)c.g).ToArray();
+        int[] b = rgbList.Select(c => (int)c.b).ToArray();
+
+        double[] transparency = new double[n]; // opaque
+
+        ShapeDrawer.DrawTextBatch(
+            viewer.NativeHandle,
+            x, y, z,
+            textVals,
+            heights,
+            rotations,
+            widthFactors,
+            r, g, b,
+            transparency,
+            1.0 // scene scale
+        );
+    }
+
+    if (viewer?.ViewPtr != IntPtr.Zero)
+    {
+        // Make sure FitAll runs on UI thread and after host layout
+        await Application.Current.Dispatcher.InvokeAsync(async () =>
+        {
+            ResizeViewer(viewer.NativeHandle, this.Width, this.Height);
+
+            // ✅ reset camera to +Z, no twist, fit all
+            OCCBridge.ViewHelper.ResetView(viewer.ViewPtr);
+
+            SetShaded(viewer.NativeHandle);
+
+            var title = (string)Application.Current.Resources["str_sousahouhou"];
+            viewModelSousahouhou = new EnvViewModel<EnvSousahouhouModel>(title);
+            var data = await viewModelSousahouhou.LoadModelAsync((Expression<Func<EnvSousahouhouModel, bool>>)(x => x.Title == title));
+            if (data is null) return;
+            Attach(HostPanel, viewer, data.First());
+        });
+
+    }
+
+    // 8️⃣ Final info
+    //MessageBox.Show($"Parsed: {linesList.Count} LINE(s), {circlesList.Count} CIRCLE(s), {textsListRaw.Count} TEXT(s).");
+}
+```
