@@ -2224,3 +2224,642 @@ namespace OCCBridge {
 }
 
 ```
+
+---
+## 🍄PointDrawer.h
+```cpp
+#pragma once
+#include <vcclr.h>
+using namespace System;
+
+namespace OCCBridge
+{
+    public ref class PointDrawer
+    {
+    public:
+        // Draw a single point
+        static void DrawPoint(
+            IntPtr ctxPtr,
+            double x, double y, double z,
+            int r, int g, int b, double transparency);
+
+        // Draw multiple points in batch
+        static array<int>^ DrawPointBatch(
+            IntPtr ctxPtr,
+            array<double>^ x,
+            array<double>^ y,
+            array<double>^ z,
+            array<int>^ r,
+            array<int>^ g,
+            array<int>^ b,
+            array<double>^ transparency);
+
+        // Create a point and return pointer (IntPtr)
+        static System::IntPtr MakePoint(double x, double y, double z);
+    };
+}
+
+```
+## 🍄PointDrawer.cpp
+```cpp
+#include "pch.h"
+#include "NativeViewerHandle.h"
+#include "PointDrawer.h"
+
+#include <AIS_InteractiveContext.hxx>
+#include <AIS_Point.hxx>
+#include <Geom_CartesianPoint.hxx> // Use Geom_CartesianPoint instead of Geom_Point
+#include <V3d_Viewer.hxx>
+#include <V3d_View.hxx>
+
+using namespace OCCBridge;
+
+void PointDrawer::DrawPoint(
+    IntPtr ctxPtr,
+    double x, double y, double z,
+    int r, int g, int b, double transparency)
+{
+    if (ctxPtr == IntPtr::Zero) return;
+
+    AIS_InteractiveContext* rawCtx = static_cast<AIS_InteractiveContext*>(ctxPtr.ToPointer());
+    if (!rawCtx) return;
+
+    Handle(AIS_InteractiveContext) ctx(rawCtx);
+
+    gp_Pnt p(x, y, z);
+    Handle(Geom_CartesianPoint) geomPoint = new Geom_CartesianPoint(p);
+    Handle(AIS_Point) aisPoint = new AIS_Point(geomPoint);
+
+    aisPoint->SetWidth(4.0); // optional: make point visible
+
+    Quantity_Color qcol(r / 255.0, g / 255.0, b / 255.0, Quantity_TOC_RGB);
+    ctx->SetColor(aisPoint, qcol, Standard_False);
+    ctx->SetTransparency(aisPoint, transparency, Standard_False);
+    ctx->Display(aisPoint, Standard_False);
+
+    ctx->UpdateCurrentViewer();
+}
+
+array<int>^ PointDrawer::DrawPointBatch(
+    IntPtr ctxPtr,
+    array<double>^ x,
+    array<double>^ y,
+    array<double>^ z,
+    array<int>^ r,
+    array<int>^ g,
+    array<int>^ b,
+    array<double>^ transparency)
+{
+    if (ctxPtr == IntPtr::Zero) return gcnew array<int>(0);
+
+    AIS_InteractiveContext* rawCtx = static_cast<AIS_InteractiveContext*>(ctxPtr.ToPointer());
+    if (!rawCtx) return gcnew array<int>(0);
+
+    Handle(AIS_InteractiveContext) ctx(rawCtx);
+
+    int n = x->Length;
+    auto ids = gcnew array<int>(n);
+
+    for (int i = 0; i < n; ++i)
+    {
+        gp_Pnt p(x[i], y[i], z[i]);
+        Handle(Geom_CartesianPoint) geomPoint = new Geom_CartesianPoint(p);
+        Handle(AIS_Point) aisPoint = new AIS_Point(geomPoint);
+
+        aisPoint->SetWidth(4.0);
+
+        double dr = (r != nullptr && i < r->Length) ? r[i] / 255.0 : 0.5;
+        double dg = (g != nullptr && i < g->Length) ? g[i] / 255.0 : 0.5;
+        double db = (b != nullptr && i < b->Length) ? b[i] / 255.0 : 0.5;
+        Quantity_Color qcol(dr, dg, db, Quantity_TOC_RGB);
+
+        ctx->SetColor(aisPoint, qcol, Standard_False);
+
+        if (transparency != nullptr && i < transparency->Length)
+            ctx->SetTransparency(aisPoint, transparency[i], Standard_False);
+
+        ctx->Display(aisPoint, Standard_False);
+        ids[i] = (int)aisPoint.get();
+    }
+
+    ctx->UpdateCurrentViewer();
+    return ids;
+}
+
+System::IntPtr PointDrawer::MakePoint(double x, double y, double z)
+{
+    gp_Pnt p(x, y, z);
+    Handle(Geom_CartesianPoint) geomPoint = new Geom_CartesianPoint(p);
+    Handle(AIS_Point) aisPoint = new AIS_Point(geomPoint);
+    aisPoint->SetWidth(4.0);
+    return System::IntPtr(aisPoint.get());
+}
+
+```
+
+---
+
+# 🥔ReadDxfForm.cs
+```csharp
+using DXFReader.Core.Header;
+using Fw.CADDrawing;
+using Fw.Data;
+using Fw.Data.Shape;
+using Fw.Models;
+using Fw.StaticMenu.DynamicMenuItem.ViewModels;
+using Fw.Workspace.ShapeDisplay.Document;
+using OCCBridge;
+using System.Globalization;
+using System.IO;
+using System.Linq.Expressions;
+using System.Timers;
+using System.Windows.Shapes;
+using static Fw.Helpers.MouseInteraction;
+using static OCCBridge.MouseHandler;
+using static OCCBridge.ShapeDrawer;
+using static OCCBridge.TextDrawer;
+using static OCCBridge.LineDrawer;
+using static OCCBridge.ViewerManager;
+using Application = System.Windows.Application;
+
+namespace Fw.Workspace.ShapeDisplay.Forms
+{
+    partial class ReadDxfForm
+    {
+        public Panel HostPanel { get; }
+
+        public ReadDxfForm(FwData fwData, MainWindowViewModel vm)
+        {
+            HostPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.None
+            };
+
+            // wait for handle before creating viewer
+            HostPanel.HandleCreated += (s, e) => InitializeViewer();
+        }
+
+        #region Countdown Overlay
+        private Panel loadingOverlay;
+        private Label countdownLabel;
+        private System.Windows.Forms.Timer countdownTimer;
+        private int countdownValue;
+
+        private void InitializeCountdownOverlay()
+        {
+            if (HostPanel == null) return;
+
+            // Overlay panel
+            loadingOverlay = new Panel
+            {
+                BackColor = Color.Black,
+                Dock = DockStyle.Fill,
+                Visible = false
+            };
+
+            // Label to show countdown number
+            countdownLabel = new Label
+            {
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Arial", 36, FontStyle.Bold),
+                ForeColor = Color.White,
+                Dock = DockStyle.Fill,
+                Text = "読み込み中．．．"
+            };
+
+            loadingOverlay.Controls.Add(countdownLabel);
+            HostPanel.Controls.Add(loadingOverlay);
+            loadingOverlay.BringToFront();
+
+            // Timer
+            //countdownTimer = new System.Windows.Forms.Timer
+            //{
+            //    Interval = 1000 // 1 second
+            //};
+            //countdownTimer.Tick += CountdownTimer_Tick;
+        }
+
+        private void CountdownTimer_Tick(object? sender, EventArgs e)
+        {
+            if (countdownValue > 0)
+            {
+                countdownValue--;
+                countdownLabel.Text = countdownValue.ToString();
+            }
+            else
+            {
+                countdownTimer.Stop();
+                loadingOverlay.Visible = false;
+            }
+        }
+
+        // Call this to start countdown
+        private void StartCountdown(int seconds)
+        {
+            if (loadingOverlay == null) InitializeCountdownOverlay();
+
+            countdownValue = seconds;
+            //countdownLabel.Text = countdownValue.ToString();
+            loadingOverlay.Visible = true;
+            //countdownTimer.Start();
+        }
+        #endregion
+
+        public void InitializeViewer()
+        {
+            if (viewer != null) return; 
+
+            var handle = HostPanel.Handle;
+            var width = Math.Max(HostPanel.Width, 1);
+            var height = Math.Max(HostPanel.Height, 1);
+
+            viewer = ViewerManager.CreateViewer(handle, width, height);
+        }
+
+        #region DXF Helper
+        EnvViewModel<EnvSousahouhouModel> viewModelSousahouhou;
+        public ViewerHandle viewer { get; private set; }
+
+        public void SetViewer(ViewerHandle viewerHandle)
+        {
+            viewer = viewerHandle;
+        }
+
+        // ----- Parser that returns line & circle lists -----
+        private (
+         List<(double x, double y, int color)> points, 
+         List<(double x1, double y1, double x2, double y2, int color, string linetype)> lines,
+         List<(double cx, double cy, double r, int color, string linetype)> circles,
+         List<(double x, double y, string value, double height, double rotation, int color)> texts)
+        ParseDxfEntities(string filePath)
+        {
+            var pointsList = new List<(double, double, int)>();
+            var linesList = new List<(double, double, double, double, int, string)>();
+            var circlesList = new List<(double, double, double, int, string)>();
+            var textsList = new List<(double, double, string, double, double, int)>();
+
+            using var sr = new StreamReader(filePath);
+            bool inEntities = false;
+            string? pushCode = null;
+            string? pushValue = null;
+
+            while (true)
+            {
+                string? code, value;
+                if (pushCode != null)
+                {
+                    code = pushCode; value = pushValue;
+                    pushCode = pushValue = null;
+                }
+                else
+                {
+                    code = sr.ReadLine();
+                    value = sr.ReadLine();
+                    if (code == null || value == null) break;
+                    code = code.Trim();
+                    value = value.Trim();
+                }
+
+                if (!inEntities)
+                {
+                    if (code == "0" && value.Equals("SECTION", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string? code2 = sr.ReadLine();
+                        string? value2 = sr.ReadLine();
+                        if (code2 == null || value2 == null) break;
+                        code2 = code2.Trim(); value2 = value2.Trim();
+                        if (code2 == "2" && value2.Equals("ENTITIES", StringComparison.OrdinalIgnoreCase))
+                            inEntities = true;
+                    }
+                    continue;
+                }
+
+                if (code == "0")
+                {
+                    var entity = value.ToUpperInvariant();
+                    if (entity == "ENDSEC") break;
+
+                    double x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+                    double cx = 0, cy = 0, r = 0;
+                    double tx = 0, ty = 0, height = 0, rotation = 0;
+                    string textValue = "";
+                    double px = 0, py = 0;
+                    int color = 7;
+                    string linetype = "CONTINUOUS"; // DXFデフォルト線種
+
+                    bool isPoint = entity == "POINT";
+                    bool isLine = entity == "LINE";
+                    bool isCircle = entity == "CIRCLE";
+                    bool isText = entity == "TEXT";
+
+                    while (true)
+                    {
+                        string? c = sr.ReadLine();
+                        string? v = sr.ReadLine();
+                        if (c == null || v == null) break;
+                        c = c.Trim(); v = v.Trim();
+                        if (c == "0") { pushCode = c; pushValue = v; break; }
+
+                        if (isPoint)
+                        {
+                            switch (c)
+                            {
+                                case "10": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out px); break;
+                                case "20": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out py); break;
+                                case "62": int.TryParse(v, out color); break;
+                            }
+                        }
+                        else if (isLine)
+                        {
+                            switch (c)
+                            {
+                                case "10": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out x1); break;
+                                case "20": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out y1); break;
+                                case "11": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out x2); break;
+                                case "21": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out y2); break;
+                                case "62": int.TryParse(v, out color); break;
+                                case "6": linetype = v; break; // DXFの線種コード
+                            }
+                        }
+                        else if (isCircle)
+                        {
+                            switch (c)
+                            {
+                                case "10": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out cx); break;
+                                case "20": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out cy); break;
+                                case "40": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out r); break;
+                                case "62": int.TryParse(v, out color); break;
+                            }
+                        }
+                        else if (isText)
+                        {
+                            switch (c)
+                            {
+                                case "10": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out tx); break;
+                                case "20": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out ty); break;
+                                case "1": textValue = v; break;
+                                case "40": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out height); break;
+                                case "50": double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out rotation); break;
+                                case "62": int.TryParse(v, out color); break;
+                            }
+                        }
+                    }
+
+                    if (isPoint) pointsList.Add((px, py, color));
+                    if (isLine) linesList.Add((x1, y1, x2, y2, color, linetype));
+                    if (isCircle) circlesList.Add((cx, cy, r, color, linetype));
+                    if (isText) textsList.Add((tx, ty, textValue, height, rotation, color));
+                }
+            }
+
+            return (pointsList, linesList, circlesList, textsList);
+        }
+
+        // ----- Color mapper -----
+        private static (byte r, byte g, byte b) AcadColorToRgb(int index)
+        {
+            return index switch
+            {
+                1 => (255, 0, 0),
+                2 => (255, 255, 0),
+                3 => (0, 255, 0),
+                4 => (0, 255, 255),
+                5 => (0, 0, 255),
+                6 => (255, 0, 255),
+                7 => (128, 128, 128),
+                _ => (128, 128, 128)
+            };
+        }
+
+        // ----- Read file off UI thread & batch draw -----
+        public async Task Load_DXF(string filePath)
+        {
+            if (viewer == null) return; // viewer not ready yet
+
+            if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) return;
+
+            try
+            {
+                StartCountdown(60);
+
+                // parse on background thread
+                var (pointsList, linesList, circlesList, textsListRaw) = await Task.Run(() => ParseDxfEntities(filePath));
+
+                // make sure viewer is present
+                if (viewer == null || viewer.NativeHandle == IntPtr.Zero) return;
+
+                // Clear existing shapes
+                if (viewer?.NativeHandle != IntPtr.Zero)
+                    ClearAllShapes(viewer.NativeHandle);
+
+                _dxfShapeDict.Clear(); // <— clear previous IDs
+
+                const int batchSize = 5000;
+
+                var pointBatch = new List<(double x, double y, int color)>(batchSize);
+                foreach (var pt in pointsList)
+                {
+                    pointBatch.Add(pt);
+                    if (pointBatch.Count >= batchSize)
+                    {
+                        await DrawPointBatch(pointBatch);
+                        pointBatch.Clear();
+                        await Task.Yield();
+                    }
+                }
+                if (pointBatch.Count > 0) await DrawPointBatch(pointBatch);
+
+                // Draw lines in batches
+                var lineBatch = new List<(double x1, double y1, double x2, double y2, int color, string lineType)>(batchSize);
+                foreach (var line in linesList)
+                {
+                    lineBatch.Add(line);
+                    if (lineBatch.Count >= batchSize)
+                    {
+                        await DrawLineBatch(lineBatch);
+                        lineBatch.Clear();
+                        await Task.Yield();
+                    }
+                }
+                if (lineBatch.Count > 0) await DrawLineBatch(lineBatch);
+
+                // 5️⃣ Draw circles in batches
+                var circleBatch = new List<(double cx, double cy, double r, int color, string lineType)>(batchSize);
+                foreach (var circle in circlesList)
+                {
+                    circleBatch.Add(circle);
+                    if (circleBatch.Count >= batchSize)
+                    {
+                        await DrawCircleBatch(circleBatch);
+                        circleBatch.Clear();
+                        await Task.Yield();
+                    }
+                }
+                if (circleBatch.Count > 0) await DrawCircleBatch(circleBatch);
+
+                // --- Prepare Texts for DrawTextBatch ---
+                if (textsListRaw != null && textsListRaw.Count > 0 && viewer?.NativeHandle != IntPtr.Zero)
+                {
+                    int n = textsListRaw.Count;
+
+                    double[] x = textsListRaw.Select(t => t.x).ToArray();
+                    double[] y = textsListRaw.Select(t => t.y).ToArray();
+                    double[] z = new double[n]; // 2D DXF, Z = 0
+                    /********** make sure the source file of DXF was save as UTF-8 *****/
+                    string[] textVals = textsListRaw.Select(t => t.value ?? "").ToArray();
+
+                    // Clamp text height to safe range (OCCT friendly)
+                    //double[] heights = textsListRaw.Select(t => Math.Min(Math.Max(t.height, 4.0), 20.0)).ToArray();
+                    double[] heights = textsListRaw.Select(t => t.height).ToArray();
+                    double[] rotations = textsListRaw.Select(t => t.rotation).ToArray();
+
+                    // Default width factor = 1.0
+                    double[] widthFactors = Enumerable.Repeat(1.0, n).ToArray();
+
+                    // DXF color index -> RGB (simple mapping)
+                    var rgbList = textsListRaw.Select(t => AcadColorToRgb(t.color)).ToArray();
+                    int[] r = rgbList.Select(c => (int)c.r).ToArray();
+                    int[] g = rgbList.Select(c => (int)c.g).ToArray();
+                    int[] b = rgbList.Select(c => (int)c.b).ToArray();
+
+                    double[] transparency = new double[n]; // opaque
+
+                    DrawTextBatch(
+                        viewer.NativeHandle,
+                        x, y, z,
+                        textVals,
+                        heights,
+                        rotations,
+                        widthFactors,
+                        r, g, b,
+                        transparency,
+                        1.0 // scene scale
+                    );
+                }
+
+                if (viewer?.ViewPtr != IntPtr.Zero)
+                {
+                    // Make sure FitAll runs on UI thread and after host layout
+                    await Application.Current.Dispatcher.InvokeAsync(async () =>
+                    {
+                        ResizeViewer(viewer.NativeHandle, this.Width, this.Height);
+
+                        // ✅ reset camera to +Z, no twist, fit all
+                        OCCBridge.ViewHelper.ResetView(viewer.ViewPtr);
+
+                        SetShaded(viewer.NativeHandle);
+
+                        var title = (string)Application.Current.Resources["str_sousahouhou"];
+                        viewModelSousahouhou = new EnvViewModel<EnvSousahouhouModel>(title);
+                        var data = await viewModelSousahouhou.LoadModelAsync((Expression<Func<EnvSousahouhouModel, bool>>)(x => x.Title == title));
+                        if (data is null) return;
+                        Attach(HostPanel, viewer, data.First());
+                    });
+
+                }
+            }
+            finally
+            {
+                loadingOverlay.Visible = false;
+                ShapeDrawer.ResetView(viewer.NativeHandle);
+            }
+        }
+
+        private async Task DrawPointBatch(List<(double x, double y, int color)> batch)
+        {
+            if (batch == null || batch.Count == 0 || viewer?.ContextPtr == IntPtr.Zero)
+                return;
+
+            int n = batch.Count;
+            double[] xArr = batch.Select(p => p.x).ToArray();
+            double[] yArr = batch.Select(p => p.y).ToArray();
+            double[] zArr = new double[n]; // 2D, so Z=0
+
+            var rgb = batch.Select(p => AcadColorToRgb(p.color)).ToArray();
+            int[] rArr = rgb.Select(c => (int)c.r).ToArray();
+            int[] gArr = rgb.Select(c => (int)c.g).ToArray();
+            int[] bArr = rgb.Select(c => (int)c.b).ToArray();
+            double[] tArr = new double[n]; // no transparency
+
+            var ids = PointDrawer.DrawPointBatch(
+                viewer.ContextPtr,
+                xArr, yArr, zArr,
+                rArr, gArr, bArr,
+                tArr);
+
+            for (int i = 0; i < ids.Length; i++)
+                _dxfShapeDict[ids[i]] = new { Type = "Point", Data = batch[i] };
+        }
+
+
+        private async Task DrawLineBatch(List<(double x1, double y1, double x2, double y2, int color, string lineType)> batch)
+        {
+            if (batch == null || batch.Count == 0 || viewer?.ContextPtr == IntPtr.Zero)
+                return;
+
+            int n = batch.Count;
+            double[] x1Arr = batch.Select(b => b.x1).ToArray();
+            double[] y1Arr = batch.Select(b => b.y1).ToArray();
+            double[] z1Arr = new double[n];
+            double[] x2Arr = batch.Select(b => b.x2).ToArray();
+            double[] y2Arr = batch.Select(b => b.y2).ToArray();
+            double[] z2Arr = new double[n];
+            int[] rArr = batch.Select(b => (int)AcadColorToRgb(b.color).r).ToArray();
+            int[] gArr = batch.Select(b => (int)AcadColorToRgb(b.color).g).ToArray();
+            int[] bArr = batch.Select(b => (int)AcadColorToRgb(b.color).b).ToArray();
+            double[] tArr = new double[n];
+
+            string[] lineTypeArr = batch.Select(b => b.lineType ?? "CONTINUOUS").ToArray();
+
+            var ids = LineDrawer.DrawLineBatch(
+                viewer.ContextPtr,
+                x1Arr, y1Arr, z1Arr,
+                x2Arr, y2Arr, z2Arr,
+                lineTypeArr,
+                rArr, gArr, bArr, tArr);
+            for (int i = 0; i < ids.Length; i++)
+                _dxfShapeDict[ids[i]] = new { Type = "Line", Data = batch[i] };
+
+        }
+
+        private async Task DrawCircleBatch(List<(double cx, double cy, double r, int color, string lineType)> batch)
+        {
+            if (batch == null || batch.Count == 0 || viewer?.ContextPtr == IntPtr.Zero)
+                return;
+
+            int n = batch.Count;
+            double[] xArr = batch.Select(c => c.cx).ToArray();
+            double[] yArr = batch.Select(c => c.cy).ToArray();
+            double[] zArr = new double[n];
+            double[] rArr = batch.Select(c => c.r).ToArray();
+            int[] cR = batch.Select(c => (int)AcadColorToRgb(c.color).r).ToArray();
+            int[] cG = batch.Select(c => (int)AcadColorToRgb(c.color).g).ToArray();
+            int[] cB = batch.Select(c => (int)AcadColorToRgb(c.color).b).ToArray();
+            double[] tArr = new double[n];
+
+            string[] lineTypeArr = batch.Select(b => b.lineType ?? "CONTINUOUS").ToArray();
+
+            var ids = CircleDrawer.DrawCircleBatch(
+                viewer.ContextPtr,
+                xArr, yArr, zArr,
+                rArr,
+                lineTypeArr,
+                cR, cG, cB, tArr);
+            for (int i = 0; i < ids.Length; i++)
+                _dxfShapeDict[ids[i]] = new { Type = "Circle", Data = batch[i] };
+
+        }
+        #endregion
+
+        #region Give DXF entity an ID
+        private readonly Dictionary<int, object> _dxfShapeDict = new();
+        private int _nextShapeId = 1; // incremental unique ID for each shape
+
+
+        #endregion
+
+    }
+}
+```
