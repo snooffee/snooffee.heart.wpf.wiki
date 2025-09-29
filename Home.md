@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-28 | [🧠🥔🥔Read and Parse the POLYLINE Entity from a DXF File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250928-(月)-🧠🥔-Read-and-Parse-the-POLYLINE-Entity-from-a-DXF-File)|
 | 2025-09-24 | [🧠Refactor ShapeDrawer](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250924-(水)-🧠-Refactor-ShapeDrawer)|
 | 2025-09-22 | [🧠🥔🥔Render Zoomable Text as AIS_Shape (OCCT 7.8+))](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250922-(月)-🧠🥔-Render-Zoomable-Text-as-AIS_Shape-(OCCT-7.8+))|
 | 2025-09-18 | [🧠🥔Load and Display DXF Data in a WPF UserControl Using WindowsFormsHost)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250918-(木)-🧠🥔-Load-and-Display-DXF-Data-in-a-WPF-UserControl-Using-WindowsFormsHost)|
