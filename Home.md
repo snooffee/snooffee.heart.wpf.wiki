@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-09-30 | [🧠Setup the Entity color on select and hover ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Setup-the-Entity-color-on-select-and-hover) |
 | 2025-09-30 | [🧠Select and Deselect target Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Select-and-Deselect-target-Entity) |
 | 2025-09-28 | [🧠🥔🥔Read and Parse the POLYLINE Entity from a DXF File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250928-(月)-🧠🥔-Read-and-Parse-the-POLYLINE-Entity-from-a-DXF-File)|
 | 2025-09-24 | [🧠Refactor ShapeDrawer](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250924-(水)-🧠-Refactor-ShapeDrawer)|
