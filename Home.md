@@ -3,6 +3,9 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-10-01 | [🧠🥔Setup add-migration ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-add-migration) |
+| 2025-10-01 | [🧠🥔Setup Mouse Interaction OCC to Select and unselect Single Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-Mouse-Interaction-OCC-to-Select-and-unselect-Single-Entity) |
+|------------|------------------------------------------------|
 | 2025-09-30 | [🧠Setup the Entity color on select and hover ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Setup-the-Entity-color-on-select-and-hover) |
 | 2025-09-30 | [🧠Select and Deselect target Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Select-and-Deselect-target-Entity) |
 | 2025-09-28 | [🧠🥔🥔Read and Parse the POLYLINE Entity from a DXF File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250928-(月)-🧠🥔-Read-and-Parse-the-POLYLINE-Entity-from-a-DXF-File)|
