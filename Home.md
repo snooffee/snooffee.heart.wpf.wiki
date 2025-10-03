@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-10-03 | [🧠🥔Setup Multiple Select Entities with Mouse Drag ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251003-(金)-🧠🥔-Setup-Multiple-Select-Entities-with-Mouse-Drag) |
 | 2025-10-01 | [🧠🥔Setup add-migration ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-add-migration) |
 | 2025-10-01 | [🧠🥔Setup Mouse Interaction OCC to Select and unselect Single Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-Mouse-Interaction-OCC-to-Select-and-unselect-Single-Entity) |
 |------------|------------------------------------------------|
