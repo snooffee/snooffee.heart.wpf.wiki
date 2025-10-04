@@ -3,210 +3,210 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
-| 2025-10-03 | [🧠🥔Setup Multiple Select Entities with Mouse Drag ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251003-(金)-🧠🥔-Setup-Multiple-Select-Entities-with-Mouse-Drag) |
-| 2025-10-01 | [🧠🥔Setup add-migration ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-add-migration) |
-| 2025-10-01 | [🧠🥔Setup Mouse Interaction OCC to Select and unselect Single Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20251001-(水)-🧠-Setup-Mouse-Interaction-OCC-to-Select-and-unselect-Single-Entity) |
+| 2025-10-03 | [🧠🥔Setup Multiple Select Entities with Mouse Drag ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251003-(金)-🧠🥔-Setup-Multiple-Select-Entities-with-Mouse-Drag) |
+| 2025-10-01 | [🧠🥔Setup add-migration ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251001-(水)-🧠-Setup-add-migration) |
+| 2025-10-01 | [🧠🥔Setup Mouse Interaction OCC to Select and unselect Single Entity ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251001-(水)-🧠-Setup-Mouse-Interaction-OCC-to-Select-and-unselect-Single-Entity) |
 |------------|------------------------------------------------|
-| 2025-09-30 | [🧠Setup the Entity color on select and hover ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Setup-the-Entity-color-on-select-and-hover) |
-| 2025-09-30 | [🧠Select and Deselect target Entity ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250930-(火)-🧠-Select-and-Deselect-target-Entity) |
-| 2025-09-28 | [🧠🥔🥔Read and Parse the POLYLINE Entity from a DXF File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250928-(月)-🧠🥔-Read-and-Parse-the-POLYLINE-Entity-from-a-DXF-File)|
-| 2025-09-24 | [🧠Refactor ShapeDrawer](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250924-(水)-🧠-Refactor-ShapeDrawer)|
-| 2025-09-22 | [🧠🥔🥔Render Zoomable Text as AIS_Shape (OCCT 7.8+))](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250922-(月)-🧠🥔-Render-Zoomable-Text-as-AIS_Shape-(OCCT-7.8+))|
-| 2025-09-18 | [🧠🥔Load and Display DXF Data in a WPF UserControl Using WindowsFormsHost)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250918-(木)-🧠🥔-Load-and-Display-DXF-Data-in-a-WPF-UserControl-Using-WindowsFormsHost)|
-| 2025-09-17 | [🧠Rendering DXF Lines with Correct Colors and Line Types in Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Rendering-DXF-Lines-with-Correct-Colors-and-Line-Types-in-Open-CASCADE)|
-| 2025-09-17 | [🧠Fix 文字化け (encoding) issue (Displaying Text in 3D Using C++/CLI + Open CASCADE)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-Fix-文字化け-(encoding)-issue)|
-| 2025-09-17 | [🧠`#include <msclr/marshal.h>` Setup ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250917-(水)-🧠-marshal.h-setup)|
-| 2025-09-16 | [🧠Load DXF in ReadJwwForm ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250916-(火)-🧠-Load-DXF-in-ReadJwwForm)|
-| 2025-09-16 | [🧠Upgrading Open CASCADE (OCCT) to the latest version ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250916-(火)-🧠-Upgrading-Open-CASCADE-(OCCT)-to-the-latest-version)|
-| 2025-09-11 | [🧠🧠 Read and Plot DXF in second](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250911-(木)-🧠🧠-Read-and-Plot-DXF-in-second)|
-| 2025-09-11 | [🧠🧠 Resolve atomic crash](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250911-(木)-🧠🧠-Resolve-atomic-crash)|
-| 2025-09-10 | [🧠 Double-Click Face Selection & Camera Alignment in WPF + Open CASCADE](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250910-(水)-🧠-Double-Click-Face-Selection-&-Camera-Alignment-in-WPF-+-Open-CASCADE)|
-| 2025-09-09 | [🧠🧠 Refactor OCCBridge](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250909-(火)-🧠🧠-Refactor-OCCBridge)|
-| 2025-09-09 | [🧠🧠 Draw a 2D and 3D Box with Custom Line Styles (Solid, Dash, Dot) in Open CASCADE](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250909-(火)-🧠-Draw-a-2D-and-3D-Box-with-Custom-Line-Styles-(Solid,-Dash,-Dot)-in-Open-CASCADE) |
-| 2025-09-08 | [🧠 Concise coding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Concise-coding) |
-| 2025-09-08 | [🧠🧠 Setup Open CASCADE Viewer Move, Rotate, and Zoom with Mouse](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250914-(月)-🧠-Setup-Open-CASCADE-Viewer-Move-Rotate-and-Zoom-with-Mouse) |
-| 2025-09-05 | [🧠 Using OCCBridge to Create 2D and 3D with thread-safe and safe disposal ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250905-(金)-🧠-Using-OCCBridge-to-Create-2D-and-3D-with-thread-safe-and-safe-disposal) |
-| 2025-09-03 | [🧠 Using OCCBridge C++/CLI DLL in WPF with Direct Static Method Access](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250903-(水)-🧠-Using-OCCBridge-C++/CLI-DLL-in-WPF-with-Direct-Static-Method-Access) |
-| 2025-09-03 | [🧠 Setup the OCCBridge C++ Project](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
-| 2025-09-02 | [🧠 Control Box Properties from WPF TextBoxes & Auto Rotate ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250902-(火)-🧠-Control-Box-Properties-from-WPF-TextBoxes-&-Auto-Rotate) |
-| 2025-09-02 | [🧠 Creating an Interactive OCC Viewer in WPF](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250902-(火)-🧠-Creating-an-Interactive-OCC-Viewer-in-WPF) |
-| 2025-09-01 | [🧠 Build and Run Open CASCADE Lesson_04 with CMake](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-Build-and-Run-Open-CASCADE-Lesson_04-with-CMake) |
-| 2025-09-01 | [🧠 DrawBox with OCC](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-DrawBox-with-OCC) |
-| 2025-09-01 | [🧠 Update Helper with Run / Also](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250901-(月)-🧠-Update-Helper-with-Run) |
+| 2025-09-30 | [🧠Setup the Entity color on select and hover ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250930-(火)-🧠-Setup-the-Entity-color-on-select-and-hover) |
+| 2025-09-30 | [🧠Select and Deselect target Entity ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250930-(火)-🧠-Select-and-Deselect-target-Entity) |
+| 2025-09-28 | [🧠🥔🥔Read and Parse the POLYLINE Entity from a DXF File](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250928-(月)-🧠🥔-Read-and-Parse-the-POLYLINE-Entity-from-a-DXF-File)|
+| 2025-09-24 | [🧠Refactor ShapeDrawer](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250924-(水)-🧠-Refactor-ShapeDrawer)|
+| 2025-09-22 | [🧠🥔🥔Render Zoomable Text as AIS_Shape (OCCT 7.8+))](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250922-(月)-🧠🥔-Render-Zoomable-Text-as-AIS_Shape-(OCCT-7.8+))|
+| 2025-09-18 | [🧠🥔Load and Display DXF Data in a WPF UserControl Using WindowsFormsHost)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250918-(木)-🧠🥔-Load-and-Display-DXF-Data-in-a-WPF-UserControl-Using-WindowsFormsHost)|
+| 2025-09-17 | [🧠Rendering DXF Lines with Correct Colors and Line Types in Open CASCADE)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250917-(水)-🧠-Rendering-DXF-Lines-with-Correct-Colors-and-Line-Types-in-Open-CASCADE)|
+| 2025-09-17 | [🧠Fix 文字化け (encoding) issue (Displaying Text in 3D Using C++/CLI + Open CASCADE)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250917-(水)-🧠-Fix-文字化け-(encoding)-issue)|
+| 2025-09-17 | [🧠`#include <msclr/marshal.h>` Setup ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250917-(水)-🧠-marshal.h-setup)|
+| 2025-09-16 | [🧠Load DXF in ReadJwwForm ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250916-(火)-🧠-Load-DXF-in-ReadJwwForm)|
+| 2025-09-16 | [🧠Upgrading Open CASCADE (OCCT) to the latest version ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250916-(火)-🧠-Upgrading-Open-CASCADE-(OCCT)-to-the-latest-version)|
+| 2025-09-11 | [🧠🧠 Read and Plot DXF in second](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250911-(木)-🧠🧠-Read-and-Plot-DXF-in-second)|
+| 2025-09-11 | [🧠🧠 Resolve atomic crash](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250911-(木)-🧠🧠-Resolve-atomic-crash)|
+| 2025-09-10 | [🧠 Double-Click Face Selection & Camera Alignment in WPF + Open CASCADE](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250910-(水)-🧠-Double-Click-Face-Selection-&-Camera-Alignment-in-WPF-+-Open-CASCADE)|
+| 2025-09-09 | [🧠🧠 Refactor OCCBridge](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250909-(火)-🧠🧠-Refactor-OCCBridge)|
+| 2025-09-09 | [🧠🧠 Draw a 2D and 3D Box with Custom Line Styles (Solid, Dash, Dot) in Open CASCADE](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250909-(火)-🧠-Draw-a-2D-and-3D-Box-with-Custom-Line-Styles-(Solid,-Dash,-Dot)-in-Open-CASCADE) |
+| 2025-09-08 | [🧠 Concise coding](https://github.com/snooffee/snooffee.heart.wpf/wiki/Concise-coding) |
+| 2025-09-08 | [🧠🧠 Setup Open CASCADE Viewer Move, Rotate, and Zoom with Mouse](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250914-(月)-🧠-Setup-Open-CASCADE-Viewer-Move-Rotate-and-Zoom-with-Mouse) |
+| 2025-09-05 | [🧠 Using OCCBridge to Create 2D and 3D with thread-safe and safe disposal ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250905-(金)-🧠-Using-OCCBridge-to-Create-2D-and-3D-with-thread-safe-and-safe-disposal) |
+| 2025-09-03 | [🧠 Using OCCBridge C++/CLI DLL in WPF with Direct Static Method Access](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Using-OCCBridge-C++/CLI-DLL-in-WPF-with-Direct-Static-Method-Access) |
+| 2025-09-03 | [🧠 Setup the OCCBridge C++ Project](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
+| 2025-09-02 | [🧠 Control Box Properties from WPF TextBoxes & Auto Rotate ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250902-(火)-🧠-Control-Box-Properties-from-WPF-TextBoxes-&-Auto-Rotate) |
+| 2025-09-02 | [🧠 Creating an Interactive OCC Viewer in WPF](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250902-(火)-🧠-Creating-an-Interactive-OCC-Viewer-in-WPF) |
+| 2025-09-01 | [🧠 Build and Run Open CASCADE Lesson_04 with CMake](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250901-(月)-🧠-Build-and-Run-Open-CASCADE-Lesson_04-with-CMake) |
+| 2025-09-01 | [🧠 DrawBox with OCC](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250901-(月)-🧠-DrawBox-with-OCC) |
+| 2025-09-01 | [🧠 Update Helper with Run / Also](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250901-(月)-🧠-Update-Helper-with-Run) |
 |------------|------------------------------------------------|
-| 2025-08-29 | [🧠🥔Read DXF and display on Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250829-(金)-🧠🥔Read-DXF-and-display-on-Canvas) |
-| 2025-08-29 | [🧠🥔Simplify Object Initialization in C# Using an Also Extension Method](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250829-(金)-🧠🥔Simplify-Object-Initialization-in-C#-Using-an-Also-Extension-Method) |
-| 2025-08-27 | [🧠🥔🥔Setup the BaseModel to Auto-Update Binding Data on PropertyChanged](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250827-(水)-🧠🥔🥔Setup-the-BaseModel-to-Auto-Update-Binding-Data-on-PropertyChanged) |
-| 2025-08-25 | [🥔 Setting the Window Items with RelayCommand ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250825-(月)-🥔Setting-the-Window-Items-with-RelayCommand) |
-| 2025-08-21 | [🧠🥔 High-performance using Task.WhenAll](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250821-(木)-🧠🥔High-performance-using-Task.WhenAll) |
-| 2025-08-19 | [🧠🥔 Handling ComboBox Selection for Multiple Model Types](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250819-(火)-🧠🥔Handling-ComboBox-Selection-for-Multiple-Model-Types) |
-| 2025-08-18 | [🧠 Set Dynamic Created textBox Event ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Set-Dynamic-Created-textBox-Event) |
-| 2025-08-18 | [🧠 Add and Remove data from TempDB ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠Add-and-Remove-data-from-TempDB) |
-| 2025-08-18 | [🧠 How to run EndInit() ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250818-(月)-🧠How-to-run-EndInit()) |
-| 2025-08-13 | [🧠🥔🥔Auto-Updating WPF Model with Async Database Save](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250813-(水)-🧠🥔🥔-Auto-Updating-WPF-Model-with-Async-Database-Save) |
-| 2025-08-12 | [🧠🥔Make WPF ComboBox Dropdown FAST](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250812-(火)-🧠🥔-Make-WPF-ComboBox-Dropdown-FAST) |
-| 2025-08-08 | [🧠🥔Efficient Lazy-Loading ComboBox Popup for Parent-Child Menus in WPF UserControl](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250808-(金)-🧠🥔-Efficient-Lazy-Loading-ComboBox-Popup-for-Parent-Child-Menus-in-WPF-UserControl) |
-| 2025-08-07 | [🧠Dynamically generate the rows contents in Grid using collection ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250807-(木)-🧠Dynamically-generate-the-rows-contents-in-Grid-using-collection) |
-| 2025-08-06 | [🧠WPF Transparency Control ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250806-(水)-🧠WPF-Transparency-Control) |
-| 2025-08-06 | [🧠🥔Building a Generic and Dynamic ISettingView](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250806-(水)-🧠🥔-Building-a-Generic-and-Dynamic-ISettingView) |
-| 2025-08-05 | [🧠Set Border Type to the Rectangle ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250805-(火)-🧠Set-Border-Type-to-the-Rectangle) |
-| 2025-08-05 | [🧠WPF ComboBox Binding with Custom ItemTemplate and SelectedValue ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250805-(火)-🧠WPF-ComboBox-Binding-with-Custom-ItemTemplate-and-SelectedValue) |
-| 2025-08-04 | [🧠🥔 Create ComboBox with Multiple Value ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250804-(月)-🧠🥔-Create-ComboBox-with-Multiple-Value) |
-| 2025-08-04 | [🧠 Set background color of a button when it's selected](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250801-(金)-🧠-Set-background-color-of-a-button-when-it's-selected) |
-| 2025-08-01 | [🧠 Binding Model instance to Created Object](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250801-(金)-🧠-Binding-Model-instance-to-Created-Object) |
+| 2025-08-29 | [🧠🥔Read DXF and display on Canvas](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250829-(金)-🧠🥔Read-DXF-and-display-on-Canvas) |
+| 2025-08-29 | [🧠🥔Simplify Object Initialization in C# Using an Also Extension Method](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250829-(金)-🧠🥔Simplify-Object-Initialization-in-C#-Using-an-Also-Extension-Method) |
+| 2025-08-27 | [🧠🥔🥔Setup the BaseModel to Auto-Update Binding Data on PropertyChanged](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250827-(水)-🧠🥔🥔Setup-the-BaseModel-to-Auto-Update-Binding-Data-on-PropertyChanged) |
+| 2025-08-25 | [🥔 Setting the Window Items with RelayCommand ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250825-(月)-🥔Setting-the-Window-Items-with-RelayCommand) |
+| 2025-08-21 | [🧠🥔 High-performance using Task.WhenAll](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250821-(木)-🧠🥔High-performance-using-Task.WhenAll) |
+| 2025-08-19 | [🧠🥔 Handling ComboBox Selection for Multiple Model Types](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250819-(火)-🧠🥔Handling-ComboBox-Selection-for-Multiple-Model-Types) |
+| 2025-08-18 | [🧠 Set Dynamic Created textBox Event ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250818-(月)-🧠Set-Dynamic-Created-textBox-Event) |
+| 2025-08-18 | [🧠 Add and Remove data from TempDB ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250818-(月)-🧠Add-and-Remove-data-from-TempDB) |
+| 2025-08-18 | [🧠 How to run EndInit() ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250818-(月)-🧠How-to-run-EndInit()) |
+| 2025-08-13 | [🧠🥔🥔Auto-Updating WPF Model with Async Database Save](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250813-(水)-🧠🥔🥔-Auto-Updating-WPF-Model-with-Async-Database-Save) |
+| 2025-08-12 | [🧠🥔Make WPF ComboBox Dropdown FAST](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250812-(火)-🧠🥔-Make-WPF-ComboBox-Dropdown-FAST) |
+| 2025-08-08 | [🧠🥔Efficient Lazy-Loading ComboBox Popup for Parent-Child Menus in WPF UserControl](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250808-(金)-🧠🥔-Efficient-Lazy-Loading-ComboBox-Popup-for-Parent-Child-Menus-in-WPF-UserControl) |
+| 2025-08-07 | [🧠Dynamically generate the rows contents in Grid using collection ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250807-(木)-🧠Dynamically-generate-the-rows-contents-in-Grid-using-collection) |
+| 2025-08-06 | [🧠WPF Transparency Control ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250806-(水)-🧠WPF-Transparency-Control) |
+| 2025-08-06 | [🧠🥔Building a Generic and Dynamic ISettingView](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250806-(水)-🧠🥔-Building-a-Generic-and-Dynamic-ISettingView) |
+| 2025-08-05 | [🧠Set Border Type to the Rectangle ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250805-(火)-🧠Set-Border-Type-to-the-Rectangle) |
+| 2025-08-05 | [🧠WPF ComboBox Binding with Custom ItemTemplate and SelectedValue ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250805-(火)-🧠WPF-ComboBox-Binding-with-Custom-ItemTemplate-and-SelectedValue) |
+| 2025-08-04 | [🧠🥔 Create ComboBox with Multiple Value ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250804-(月)-🧠🥔-Create-ComboBox-with-Multiple-Value) |
+| 2025-08-04 | [🧠 Set background color of a button when it's selected](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250801-(金)-🧠-Set-background-color-of-a-button-when-it's-selected) |
+| 2025-08-01 | [🧠 Binding Model instance to Created Object](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250801-(金)-🧠-Binding-Model-instance-to-Created-Object) |
 |------------|------------------------------------------------|
-| 2025-07-31 | [🧠🥔 Create Centralized ResourceDictionary File](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250731-(木)-🧠-Create-Centralized-ResourceDictionary-File) |
-| 2025-07-31 | [🧠🥔 Create Custom ComboBox with Canvas Object](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250731-(木)-🧠-Create-Custom-ComboBox-with-Canvas-Object) |
-| 2025-07-30 | [🧠 Create ComboBox Helper](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250730-(水)-🧠-Create-ComboBox-Helper) |
-| 2025-07-30 | [🧠 Create ComboBox in Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250730-(水)-🧠-Create-ComboBox-in-Canvas) |
-| 2025-07-29 | [🧠🥔 Read and Update TempDatabase](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠-Read-and-Update-TempDatabase) |
-| 2025-07-29 | [🧠 CheckBox Data Binding Tutorial with ViewModel and Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠-CheckBox-Data-Binding-Tutorial-with-ViewModel-and-Database) |
-| 2025-07-29 | [🧠🥔Create a Generic UserControl in WPF (IKoukanView)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250729-(火)-🧠🥔-Create-a-Generic-UserControl) |
-| 2025-07-25 | [🧠Ways to Access Another UserControl’s Method Without Direct Reference](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250725-(金)-🧠Ways-to-Access-Another-UserControl’s-Method-Without-Direct-Reference) |
-| 2025-07-24 | [🧠Use a Generic Function to Get Beam Data by Group ID](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250724-(木)-🧠Use-a-Generic-Function-to-Get-Beam-Data-by-Group-ID) |
-| 2025-07-10 | [🧠Excluding Interactive UI Elements Like Buttons from RenderTargetBitmap in WPF](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🧠-Excluding-Interactive-UI-Elements-Like-Buttons-from-RenderTargetBitmap-in-WPF) |
-| 2025-07-10 | [🧠Dynamically Adding Buttons for Missing Beam Positions in a WPF Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🧠-Dynamically-Adding-Buttons-for-Missing-Beam-Positions-in-a-WPF-Canvas) |
-| 2025-07-10 | [🍄Set the Beam label decimal point based on condition ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🍄-Set-the-Beam-label-decimal-point-based-on-condition) |
-| 2025-07-10 | [🍄`BeamView` Select Row and Update Data ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250710-(木)-🍄-`BeamView`-Select-Row-and-Update-Data) |
-| 2025-07-09 | [🧠🥔Async Events, Custom Delegates & Generics `(Force the WPF UI to Refresh Instantly)` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250709-(水)-🧠🥔-Async-Events,-Custom-Delegates-&-Generics) |
-| 2025-07-08 | [🧠🐞 Remove Canvas Elements](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-🧠🐞-Remove-Canvas-Elements) |
-| 2025-07-08 | [📐 Drawing 2D Line with mouse click](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-📐-Drawing-2D-with-mouse-click) |
-| 2025-07-08 | [📐 Drawing 2D Line, Circle, Rectangle in WPF with Open CASCADE + AvalonDock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-📐-Drawing-2D-Line,-Circle,-Rectangle-in-WPF-with-Open-CASCADE-+-AvalonDock) |
-| 2025-07-08 | [🧠 Evaluating String Math Expressions in C# Using DataTable.Compute](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250708-(火)-🧠-Evaluating-String-Math-Expressions-in-C#-Using-DataTable.Compute) |
-| 2025-07-07 | [🧠 Enter Formulas in DataGrid Cells `.GetValueOrDefault()`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250707-(月)-🧠-Enter-Formulas-in-DataGrid-Cells) |
-| 2025-07-03 | [🧠Get the max order and add one](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250703-(木)-🧠-Get-the-max-order-and-add-one) |
-| 2025-07-03 | [🧠Handling ComboBox Changes with Backup of Values ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250703-(木)-🧠-Handling-ComboBox-Changes-with-Backup-of-Values) |
-| 2025-07-02 | [🧠🥔 UpdateDataAsync in EnvMengiView](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250702-(水)-🧠🥔-UpdateDataAsync-in-EnvMengiView) |
-| 2025-07-02 | [🧠🥔 Generic Item Add Helper](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250702-(水)-🧠🥔-Generic-Item-Add-Helper) |
-| 2025-07-01 | [🧠🥔 Use LINQ to check Empty value (Master LINQ) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-Use-LINQ-to-check-Empty-value) |
-| 2025-07-01 | [🧠 Include `ZeroToEmptyStringConverter` into `CreateCellTemplate` ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-Include-`ZeroToEmptyStringConverter`-into-`CreateCellTemplate`) |
-| 2025-07-01 | [🧠 `await` inside a constructor](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250701-(火)-🧠-await-inside-a-constructor) |
+| 2025-07-31 | [🧠🥔 Create Centralized ResourceDictionary File](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250731-(木)-🧠-Create-Centralized-ResourceDictionary-File) |
+| 2025-07-31 | [🧠🥔 Create Custom ComboBox with Canvas Object](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250731-(木)-🧠-Create-Custom-ComboBox-with-Canvas-Object) |
+| 2025-07-30 | [🧠 Create ComboBox Helper](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250730-(水)-🧠-Create-ComboBox-Helper) |
+| 2025-07-30 | [🧠 Create ComboBox in Canvas](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250730-(水)-🧠-Create-ComboBox-in-Canvas) |
+| 2025-07-29 | [🧠🥔 Read and Update TempDatabase](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250729-(火)-🧠-Read-and-Update-TempDatabase) |
+| 2025-07-29 | [🧠 CheckBox Data Binding Tutorial with ViewModel and Database](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250729-(火)-🧠-CheckBox-Data-Binding-Tutorial-with-ViewModel-and-Database) |
+| 2025-07-29 | [🧠🥔Create a Generic UserControl in WPF (IKoukanView)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250729-(火)-🧠🥔-Create-a-Generic-UserControl) |
+| 2025-07-25 | [🧠Ways to Access Another UserControl’s Method Without Direct Reference](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250725-(金)-🧠Ways-to-Access-Another-UserControl’s-Method-Without-Direct-Reference) |
+| 2025-07-24 | [🧠Use a Generic Function to Get Beam Data by Group ID](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250724-(木)-🧠Use-a-Generic-Function-to-Get-Beam-Data-by-Group-ID) |
+| 2025-07-10 | [🧠Excluding Interactive UI Elements Like Buttons from RenderTargetBitmap in WPF](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250710-(木)-🧠-Excluding-Interactive-UI-Elements-Like-Buttons-from-RenderTargetBitmap-in-WPF) |
+| 2025-07-10 | [🧠Dynamically Adding Buttons for Missing Beam Positions in a WPF Canvas](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250710-(木)-🧠-Dynamically-Adding-Buttons-for-Missing-Beam-Positions-in-a-WPF-Canvas) |
+| 2025-07-10 | [🍄Set the Beam label decimal point based on condition ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250710-(木)-🍄-Set-the-Beam-label-decimal-point-based-on-condition) |
+| 2025-07-10 | [🍄`BeamView` Select Row and Update Data ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250710-(木)-🍄-`BeamView`-Select-Row-and-Update-Data) |
+| 2025-07-09 | [🧠🥔Async Events, Custom Delegates & Generics `(Force the WPF UI to Refresh Instantly)` ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250709-(水)-🧠🥔-Async-Events,-Custom-Delegates-&-Generics) |
+| 2025-07-08 | [🧠🐞 Remove Canvas Elements](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250708-(火)-🧠🐞-Remove-Canvas-Elements) |
+| 2025-07-08 | [📐 Drawing 2D Line with mouse click](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250708-(火)-📐-Drawing-2D-with-mouse-click) |
+| 2025-07-08 | [📐 Drawing 2D Line, Circle, Rectangle in WPF with Open CASCADE + AvalonDock](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250708-(火)-📐-Drawing-2D-Line,-Circle,-Rectangle-in-WPF-with-Open-CASCADE-+-AvalonDock) |
+| 2025-07-08 | [🧠 Evaluating String Math Expressions in C# Using DataTable.Compute](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250708-(火)-🧠-Evaluating-String-Math-Expressions-in-C#-Using-DataTable.Compute) |
+| 2025-07-07 | [🧠 Enter Formulas in DataGrid Cells `.GetValueOrDefault()`](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250707-(月)-🧠-Enter-Formulas-in-DataGrid-Cells) |
+| 2025-07-03 | [🧠Get the max order and add one](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250703-(木)-🧠-Get-the-max-order-and-add-one) |
+| 2025-07-03 | [🧠Handling ComboBox Changes with Backup of Values ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250703-(木)-🧠-Handling-ComboBox-Changes-with-Backup-of-Values) |
+| 2025-07-02 | [🧠🥔 UpdateDataAsync in EnvMengiView](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250702-(水)-🧠🥔-UpdateDataAsync-in-EnvMengiView) |
+| 2025-07-02 | [🧠🥔 Generic Item Add Helper](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250702-(水)-🧠🥔-Generic-Item-Add-Helper) |
+| 2025-07-01 | [🧠🥔 Use LINQ to check Empty value (Master LINQ) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250701-(火)-🧠-Use-LINQ-to-check-Empty-value) |
+| 2025-07-01 | [🧠 Include `ZeroToEmptyStringConverter` into `CreateCellTemplate` ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250701-(火)-🧠-Include-`ZeroToEmptyStringConverter`-into-`CreateCellTemplate`) |
+| 2025-07-01 | [🧠 `await` inside a constructor](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250701-(火)-🧠-await-inside-a-constructor) |
 |------------|------------------------------------------------|
-| 2025-06-30 | [🧠🥔 DataGrid (Conditional Input Fields & Input Validation)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Conditional-Input-Fields-&-Input-Validation-in-WPF-DataGrid) |
-| 2025-06-30 | [🧠 Async Data Loading in WPF Constructors Using Loaded Event](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Async-Data-Loading-in-WPF-Constructors-Using-Loaded-Event) |
-| 2025-06-30 | [🧠 Trigger a Function When Pressing ENTER After Editing a Row in a WPF DataGrid ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250630-(月)-🧠-Trigger-a-Function-When-Pressing-ENTER-After-Editing-a-Row-in-a-WPF-DataGrid) |
-| 2025-06-27 | [🧠 Handle Empty Values in DataGrid Using -999 with Converter and Warning Message](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250627-(金)-🧠🥔-Handle-Empty-Values-in-DataGrid-Using--999-with-Converter-and-Warning-Message) |
-| 2025-06-27 | [🧠🥔 Smart ComboBox Setup in WPF with Tag Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250627-(金)-🧠🥔-Smart-ComboBox-Setup-in-WPF-with-Tag-Binding) |
-| 2025-06-26 | [🧠🥔 ComboBox with Selectable and Custom Input](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-🧠🥔-ComboBox-with-Selectable-and-Custom-Input) |
-| 2025-06-26 | [🧠 WPF Button Styling Guide – Unified Styling with Dynamic Triggers ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-🧠-WPF-Button-Styling-Guide–Unified-Styling-with-Dynamic-Triggers) |
-| 2025-06-26 | [✏ Remedy Setting Spec with feature branch Remedy_Spec](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250626-(木)-✏-Remedy-Setting-Spec-with-feature-branch-Remedy_Spec) |
-| 2025-06-25 | [🧠 2D Canvas to 3D Helix Toolkit + Geometry3Sharp (Boolean operations)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250625-(水)-🧠-2D-Canvas-to-3D-Helix-Toolkit) |
-| 2025-06-25 | [🧠 2D Drawing Save to SQLite ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250625-(水)-🧠-2D-Drawing-Save-to-SQLite) |
-| 2025-06-25 | [🧠 2D Drawing ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250625-(水)-🧠-2D-Drawing) |
-| 2025-06-24 | [🧠 Plot Graph with Python ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250624-(火)-🧠-Plot-Graph-with-Python) |
-| 2025-06-19 | [🚀 Further Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Further-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
-| 2025-06-19 | [🚀 Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
-| 2025-06-19 | [🚀 Batching, Async, and Streaming Save Your App's Life](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Batching,-Async,-and-Streaming-Save-Your-App's-Life) |
-| 2025-06-19 | [🚀 Optimizing Code ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250619-(木)-🚀-Optimizing-Code) |
-| 2025-06-17 | [🚀 Skipping Large Tables in EF Core Data Sync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250617-(火)-🚀-Skipping-Large-Tables-in-EF-Core-Data-Sync) |
-| 2025-06-16 | [🐞 Timestamp Handling Strategy](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🐞-Timestamp-Handling-Strategy) |
-| 2025-06-16 | [🧠  WPF UI/UX Refinement](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-WPF-UI-UX-Refinement) |
-| 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
-| 2025-06-13 | [🧠 Add SyncHelper with automatic and manual database sync functionality](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-🧠-Add-SyncHelper-with-automatic-and-manual-database-sync-functionality) |
-| 2025-06-13 | [<strong>🥔 Refactor: separate helper classes into individual files </strong>](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-🥔-Refactor:-separate-helper-classes-into-individual-files) |
-| 2025-06-13 | [🧠 Create a Shared Resource](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250613-(金)-Create-a-Shared-Resource) |
-| 2025-06-12 | [🚀 Improve performance by changing `linear search O(N²)` to use the `dictionary’s key for O(1)` lookup ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250612-(木)-🚀-Improve-performance-by-changing-`linear-search-O(N²)`-to-use-the-dictionary’s-key-for-O(1)-lookup) |
-| 2025-06-11 | [🐞 Solve overlapping beams or duplicated draws](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-Solve-overlapping-beams-or-duplicated-draws) |
-| 2025-06-11 | [🐞 PostgreSQL Table Creation & LastModified Timestamp Handling](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250611-(水)-🐞-PostgreSQL-Table-Creation-&-LastModified-Timestamp-Handling) |
-| 2025-06-10 | [🐞 Debug `AddOrUpdateRecords` for Bulk Upsert (Insert + Update) with Composite Key (Id, Spec)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250610-(火)-🐞-Debug-`AddOrUpdateRecords`-for-Bulk-Upsert-with-Composite-Key) |
-| 2025-06-09 | [🧠 `InsertRowsAsync` the better version](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-`InsertRowsAsync`-the-better-version) |
-| 2025-06-09 | [🚀 `CreateTableAsync` with Composite Primary Key and Index ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-CreateTableAsync-with-Composite-Primary-Key-and-Index) |
-| 2025-06-09 | [🐞 Debug `PullUpdatesFromPostgres` for Bulk insert ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250609-(月)-🐞-Debug-PullUpdatesFromPostgres-for-Bulk-insert) |
-| 2025-06-07 | [🚀 High-Performance Bulk Insert from PostgreSQL to SQLite in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-PostgreSQL-to-SQLite-in-C#-using-Npgsql's-Binary-COPY) |
-| 2025-06-06 | [🚀 High-Performance Bulk Insert from SQLite to PostgreSQL in C# using Npgsql's Binary COPY](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-SQLite-to-PostgreSQL-in-C#-using-Npgsql's-Binary-COPY) |
-| 2025-06-05 | [🐞 Debug ID(int) Integer out of range in PostgreSQL ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250605-(木)-Debug-ID(int)-Integer-out-of-range-in-PostgreSQL) |
-| 2025-06-04 | [🧠 Setup Connection of Azure PostgreSQL in VS Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250604-(水)-Setup-Connection-of-Azure-PostgreSQL-in-VS-Code) |
-| 2025-06-04 | [🐞 Debug OnApplyAsync() to Fix async database save on app close to prevent freeze](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250604-(水)-Debug-OnApplyAsync()-to-Fix-async-database-save-on-app-close-to-prevent-freeze) |
-| 2025-06-03 | [🐞 Prevent RadioButton_StatusChanged on Initialization](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Prevent-RadioButton_StatusChanged-on-Initialization) |
-| 2025-06-03 | [🐞 Debug `RadioButton_StatusChanged`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Debug-RadioButton_StatusChanged) |
-| 2025-06-03 | [🚀 Refactor `UpdateDatabaseEFAsync`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250603-(火)-Refactor-UpdateDatabaseEFAsync) |
-| 2025-06-02 | [🐞 Convert String to TimeStamp](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Convert-String-to-TimeStamp) |
-| 2025-06-02 | [🐞 Prevent SQLite Database Locked Errors by Setting journal_mode to WAL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Prevent-SQLite-Database-Locked-Errors-by-Setting-journal_mode-to-WAL) |
-| 2025-06-02 | [🧠 View Azure PostgreSQL Data in Azure Cloud Shell](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-View-Azure-PostgreSQL-Data-in-Azure-Cloud-Shell) |
-| 2025-06-02 | [🧠 Connect to Azure Database for PostgreSQL flexible servers](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Connect-to-Azure-Database-for-PostgreSQL-flexible-servers) |
-| 2025-06-02 | [🐞 Fix .NET SDK Version and Stabilize CI Workflow for FwCAD](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250602-(月)-Fix-.NET-SDK-Version-and-Stabilize-CI-Workflow-for-FwCAD) |
+| 2025-06-30 | [🧠🥔 DataGrid (Conditional Input Fields & Input Validation)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250630-(月)-🧠-Conditional-Input-Fields-&-Input-Validation-in-WPF-DataGrid) |
+| 2025-06-30 | [🧠 Async Data Loading in WPF Constructors Using Loaded Event](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250630-(月)-🧠-Async-Data-Loading-in-WPF-Constructors-Using-Loaded-Event) |
+| 2025-06-30 | [🧠 Trigger a Function When Pressing ENTER After Editing a Row in a WPF DataGrid ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250630-(月)-🧠-Trigger-a-Function-When-Pressing-ENTER-After-Editing-a-Row-in-a-WPF-DataGrid) |
+| 2025-06-27 | [🧠 Handle Empty Values in DataGrid Using -999 with Converter and Warning Message](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250627-(金)-🧠🥔-Handle-Empty-Values-in-DataGrid-Using--999-with-Converter-and-Warning-Message) |
+| 2025-06-27 | [🧠🥔 Smart ComboBox Setup in WPF with Tag Binding](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250627-(金)-🧠🥔-Smart-ComboBox-Setup-in-WPF-with-Tag-Binding) |
+| 2025-06-26 | [🧠🥔 ComboBox with Selectable and Custom Input](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250626-(木)-🧠🥔-ComboBox-with-Selectable-and-Custom-Input) |
+| 2025-06-26 | [🧠 WPF Button Styling Guide – Unified Styling with Dynamic Triggers ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250626-(木)-🧠-WPF-Button-Styling-Guide–Unified-Styling-with-Dynamic-Triggers) |
+| 2025-06-26 | [✏ Remedy Setting Spec with feature branch Remedy_Spec](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250626-(木)-✏-Remedy-Setting-Spec-with-feature-branch-Remedy_Spec) |
+| 2025-06-25 | [🧠 2D Canvas to 3D Helix Toolkit + Geometry3Sharp (Boolean operations)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250625-(水)-🧠-2D-Canvas-to-3D-Helix-Toolkit) |
+| 2025-06-25 | [🧠 2D Drawing Save to SQLite ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250625-(水)-🧠-2D-Drawing-Save-to-SQLite) |
+| 2025-06-25 | [🧠 2D Drawing ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250625-(水)-🧠-2D-Drawing) |
+| 2025-06-24 | [🧠 Plot Graph with Python ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250624-(火)-🧠-Plot-Graph-with-Python) |
+| 2025-06-19 | [🚀 Further Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250619-(木)-🚀-Further-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
+| 2025-06-19 | [🚀 Improve `SyncLocalEditsToPostgresAsync` to handle huge data](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250619-(木)-🚀-Improve-`SyncLocalEditsToPostgresAsync`-to-handle-huge-data) |
+| 2025-06-19 | [🚀 Batching, Async, and Streaming Save Your App's Life](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250619-(木)-🚀-Batching,-Async,-and-Streaming-Save-Your-App's-Life) |
+| 2025-06-19 | [🚀 Optimizing Code ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250619-(木)-🚀-Optimizing-Code) |
+| 2025-06-17 | [🚀 Skipping Large Tables in EF Core Data Sync](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250617-(火)-🚀-Skipping-Large-Tables-in-EF-Core-Data-Sync) |
+| 2025-06-16 | [🐞 Timestamp Handling Strategy](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250616-(月)-🐞-Timestamp-Handling-Strategy) |
+| 2025-06-16 | [🧠  WPF UI/UX Refinement](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250616-(月)-🧠-WPF-UI-UX-Refinement) |
+| 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
+| 2025-06-13 | [🧠 Add SyncHelper with automatic and manual database sync functionality](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-🧠-Add-SyncHelper-with-automatic-and-manual-database-sync-functionality) |
+| 2025-06-13 | [<strong>🥔 Refactor: separate helper classes into individual files </strong>](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-🥔-Refactor:-separate-helper-classes-into-individual-files) |
+| 2025-06-13 | [🧠 Create a Shared Resource](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-Create-a-Shared-Resource) |
+| 2025-06-12 | [🚀 Improve performance by changing `linear search O(N²)` to use the `dictionary’s key for O(1)` lookup ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250612-(木)-🚀-Improve-performance-by-changing-`linear-search-O(N²)`-to-use-the-dictionary’s-key-for-O(1)-lookup) |
+| 2025-06-11 | [🐞 Solve overlapping beams or duplicated draws](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250611-(水)-🐞-Solve-overlapping-beams-or-duplicated-draws) |
+| 2025-06-11 | [🐞 PostgreSQL Table Creation & LastModified Timestamp Handling](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250611-(水)-🐞-PostgreSQL-Table-Creation-&-LastModified-Timestamp-Handling) |
+| 2025-06-10 | [🐞 Debug `AddOrUpdateRecords` for Bulk Upsert (Insert + Update) with Composite Key (Id, Spec)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250610-(火)-🐞-Debug-`AddOrUpdateRecords`-for-Bulk-Upsert-with-Composite-Key) |
+| 2025-06-09 | [🧠 `InsertRowsAsync` the better version](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250609-(月)-`InsertRowsAsync`-the-better-version) |
+| 2025-06-09 | [🚀 `CreateTableAsync` with Composite Primary Key and Index ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250609-(月)-CreateTableAsync-with-Composite-Primary-Key-and-Index) |
+| 2025-06-09 | [🐞 Debug `PullUpdatesFromPostgres` for Bulk insert ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250609-(月)-🐞-Debug-PullUpdatesFromPostgres-for-Bulk-insert) |
+| 2025-06-07 | [🚀 High-Performance Bulk Insert from PostgreSQL to SQLite in C# using Npgsql's Binary COPY](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-PostgreSQL-to-SQLite-in-C#-using-Npgsql's-Binary-COPY) |
+| 2025-06-06 | [🚀 High-Performance Bulk Insert from SQLite to PostgreSQL in C# using Npgsql's Binary COPY](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250606-(金)-High-Performance-Bulk-Insert-from-SQLite-to-PostgreSQL-in-C#-using-Npgsql's-Binary-COPY) |
+| 2025-06-05 | [🐞 Debug ID(int) Integer out of range in PostgreSQL ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250605-(木)-Debug-ID(int)-Integer-out-of-range-in-PostgreSQL) |
+| 2025-06-04 | [🧠 Setup Connection of Azure PostgreSQL in VS Code](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250604-(水)-Setup-Connection-of-Azure-PostgreSQL-in-VS-Code) |
+| 2025-06-04 | [🐞 Debug OnApplyAsync() to Fix async database save on app close to prevent freeze](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250604-(水)-Debug-OnApplyAsync()-to-Fix-async-database-save-on-app-close-to-prevent-freeze) |
+| 2025-06-03 | [🐞 Prevent RadioButton_StatusChanged on Initialization](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250603-(火)-Prevent-RadioButton_StatusChanged-on-Initialization) |
+| 2025-06-03 | [🐞 Debug `RadioButton_StatusChanged`](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250603-(火)-Debug-RadioButton_StatusChanged) |
+| 2025-06-03 | [🚀 Refactor `UpdateDatabaseEFAsync`](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250603-(火)-Refactor-UpdateDatabaseEFAsync) |
+| 2025-06-02 | [🐞 Convert String to TimeStamp](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250602-(月)-Convert-String-to-TimeStamp) |
+| 2025-06-02 | [🐞 Prevent SQLite Database Locked Errors by Setting journal_mode to WAL](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250602-(月)-Prevent-SQLite-Database-Locked-Errors-by-Setting-journal_mode-to-WAL) |
+| 2025-06-02 | [🧠 View Azure PostgreSQL Data in Azure Cloud Shell](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250602-(月)-View-Azure-PostgreSQL-Data-in-Azure-Cloud-Shell) |
+| 2025-06-02 | [🧠 Connect to Azure Database for PostgreSQL flexible servers](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250602-(月)-Connect-to-Azure-Database-for-PostgreSQL-flexible-servers) |
+| 2025-06-02 | [🐞 Fix .NET SDK Version and Stabilize CI Workflow for FwCAD](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250602-(月)-Fix-.NET-SDK-Version-and-Stabilize-CI-Workflow-for-FwCAD) |
 |------------|------------------------------------------------|
-| 2025-05-29 | [🐞 SQLite->Postgresql->SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250529-(木)-SQLite-to-Postgresql-to-SQLite) |
-| 2025-05-28 | [🔎 Synchronizing Edited Rows Between SQLite and PostgreSQL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Synchronizing-Edited-Rows-Between-SQLite-and-PostgreSQL) |
-| 2025-05-28 | [🧠 Pull and Push Database](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Pull-and-Push-Database) |
-| 2025-05-28 | [🧠 Drop All Tables PostgreSQL Schema](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Drop-All-Tables-PostgreSQL-Schema) |
-| 2025-05-28 | [🧠 Copy All Tables from SQLite to PostgreSQL](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Copy-All-Tables-from-SQLite-to-PostgreSQL) |
-| 2025-05-28 | [🧠 Azure database services ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250528-(水)-Azure-database-services) |
-| 2025-05-27 | [🧠 Command Prompt commands ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250527-(火)-Command-Prompt-commands) |
-| 2025-05-27 | [🧠 Install Azure Cosmos DB Emulator (Windows)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250527-(火)-Install-Azure-Cosmos-DB-Emulator) |
-| 2025-05-22 | [🧠 Copy All Tables to SQLite DB](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Copy-All-Tables-to-SQLite-DB) |
-| 2025-05-22 | [🛠️ Git (list and clear stashed staged files)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/git) |
-| 2025-05-22 | [🧠 SQLite + Json free (KoukanBeam)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/SQLite-+-Json-free-(KoukanBeam)) |
-| 2025-05-21 | [🧠 Why Interface (to enable pre-set properties for generic type T )](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Why-Interface) |
-| 2025-05-21 | [🧠 Delete SQLite DB with EF Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Delete-SQLite-DB-with-EF-Core) |
-| 2025-05-21 | [🧠 Update SQLite DB with EF Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250521-(火)-Update-SQLite-DB-with-EF-Core) |
-| 2025-05-20 | [🧠 Create a Generic OnEditDataGridCell Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-OnEditDataGridCell-Command-Using-ViewModel-Type) |
-| 2025-05-20 | [🧠 Create a Generic LoadData Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-LoadData-Command-Using-ViewModel-Type) |
-| 2025-05-20 | [🧠 Create a Generic Delete Command Using ViewModel Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Create-a-Generic-Delete-Command-Using-ViewModel-Type) |
-| 2025-05-20 | [🧠 Lambda Expression](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250520-Lambda-Expression) |
-| 2025-05-19 | [🧠 OptimizedSync<T> to Sync Temp DB → Main DB in EF Core with Dynamic Model Type](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250519-OptimizedSync<T>-to-Sync-Temp-DB-→-Main-DB-in-EF-Core-with-Dynamic-Model-Type) |
-| 2025-05-19 | [🧠 SQLite + EF Core Temp DB Handling (prevent file lock) ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250519-SQLite-+-EF-Core-Temp-DB-Handling) |
-| 2025-05-16 | [🧠 EF Core Update with Values and Conditions ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-EF-Core-Update-with-Values-and-Conditions) |
-| 2025-05-16 | [🧠 Entity Framework Core (EF Core) Update Database ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Entity-Framework-Core-Update-Database) |
-| 2025-05-16 | [🐞 Avoiding 'UNIQUE constraint failed' in EF Core: A Step-by-Step Guide with SQLite](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Avoiding-UNIQUE-constraint-failed-in-EF-Core-A-Step-by-Step-Guide-with-SQLite) |
-| 2025-05-16 | [🧠 Entity Framework Core (EF Core) vs SQL query ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250516-Entity-Framework-Core-vs-SQL-query) |
-| 2025-05-15 | [🧠 Create Temporary SqliteDB Table ](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250515-Create-Temporary-SqliteDB-Table) |
-| 2025-05-15 | [🧠 Auto Create the database at runtime (update-database)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250515-Auto-Create-the-database-at-runtime) |
-| 2025-05-14 | [🐞 DataGrid RowHeight Reset Back Issue](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-DataGrid-RowHeight-Reset-Back-Issue) |
-| 2025-05-14 | [🧠 MVVM Properties GET SET](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-MVVM-Properties-GET-SET) |
-| 2025-05-14 | [🐞 Safely Access ItemsSource After Data Binding](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250514-Safely-Access-ItemsSource-After-Data-Binding) |
-| 2025-05-13 | [🎯 Canvas static elements defined in XAML get removed Solution](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Canvas-static-elements-defined-in-XAML-get-removed-Solution) |
-| 2025-05-12 | [🐞 Upload and Store Image Data as Byte Arrays in SQLite Using EF Core (with Size Limit Fix!)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Upload-and-Store-Image-Data-as-Byte-Arrays-in-SQLite-Using-EF-Core) |
-| 2025-05-09 | [🐞 Fixing JSON Number-to-String Conversion Errors in ASP.NET Core](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Fixing-JSON-Number-to-String-Conversion-Errors-in-ASP.NET-Core) |
-| 2025-05-09 | [🎯 Setup Generic CRUD operations](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Setup-Generic-CRUD-operations) |
-| 2025-05-08 | [🎯 Save JSON data into database using SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Save-JSON-data-into-database-using-SignalR) |
-| 2025-05-08 | [🎯 Create the FwCadServer ASP.NET Core Web API project with EF Core and SignalR](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-FwCadServer-ASP.NET-Core-Web-API-project-with-EF-Core-and-SignalR) |
-| 2025-05-08 | [🧠 Saving JSON data into SQLite database (custom reflection-based method)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Saving-JSON-data-into-SQLite-database-custom-reflection-based-method) |
-| 2025-05-07 | [🧠 Azure Functions + Azure Web PubSub + SQLite with Azure Blob Storage (Local Architecture Simulation)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Azure-Functions-+-Azure-Web-PubSub-+-SQLite-with-Azure-Blob-Storage) |
-| 2025-05-07 | [🧠 Force cell edit to commit before calling method (DataGrid)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Force-cell-edit-to-commit-before-calling-method) |
-| 2025-05-02 | [🧠 Extract the label text (Regular Expression)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Extract-text-Regular-Expression) |
-| 2025-05-02 | [🧠 async Task (Dispatcher.Yield)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task-Dispatcher.Yield) |
-| 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
-| 2025-05-01 | [🧠 async Task](https://github.com/heartlanguage2024/heartlanguage2024/wiki/async-Task) |
+| 2025-05-29 | [🐞 SQLite->Postgresql->SQLite](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250529-(木)-SQLite-to-Postgresql-to-SQLite) |
+| 2025-05-28 | [🔎 Synchronizing Edited Rows Between SQLite and PostgreSQL](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250528-(水)-Synchronizing-Edited-Rows-Between-SQLite-and-PostgreSQL) |
+| 2025-05-28 | [🧠 Pull and Push Database](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250528-(水)-Pull-and-Push-Database) |
+| 2025-05-28 | [🧠 Drop All Tables PostgreSQL Schema](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250528-(水)-Drop-All-Tables-PostgreSQL-Schema) |
+| 2025-05-28 | [🧠 Copy All Tables from SQLite to PostgreSQL](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250528-(水)-Copy-All-Tables-from-SQLite-to-PostgreSQL) |
+| 2025-05-28 | [🧠 Azure database services ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250528-(水)-Azure-database-services) |
+| 2025-05-27 | [🧠 Command Prompt commands ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250527-(火)-Command-Prompt-commands) |
+| 2025-05-27 | [🧠 Install Azure Cosmos DB Emulator (Windows)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250527-(火)-Install-Azure-Cosmos-DB-Emulator) |
+| 2025-05-22 | [🧠 Copy All Tables to SQLite DB](https://github.com/snooffee/snooffee.heart.wpf/wiki/Copy-All-Tables-to-SQLite-DB) |
+| 2025-05-22 | [🛠️ Git (list and clear stashed staged files)](https://github.com/snooffee/snooffee.heart.wpf/wiki/git) |
+| 2025-05-22 | [🧠 SQLite + Json free (KoukanBeam)](https://github.com/snooffee/snooffee.heart.wpf/wiki/SQLite-+-Json-free-(KoukanBeam)) |
+| 2025-05-21 | [🧠 Why Interface (to enable pre-set properties for generic type T )](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250521-(火)-Why-Interface) |
+| 2025-05-21 | [🧠 Delete SQLite DB with EF Core](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250521-(火)-Delete-SQLite-DB-with-EF-Core) |
+| 2025-05-21 | [🧠 Update SQLite DB with EF Core](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250521-(火)-Update-SQLite-DB-with-EF-Core) |
+| 2025-05-20 | [🧠 Create a Generic OnEditDataGridCell Command Using ViewModel Type](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250520-Create-a-Generic-OnEditDataGridCell-Command-Using-ViewModel-Type) |
+| 2025-05-20 | [🧠 Create a Generic LoadData Command Using ViewModel Type](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250520-Create-a-Generic-LoadData-Command-Using-ViewModel-Type) |
+| 2025-05-20 | [🧠 Create a Generic Delete Command Using ViewModel Type](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250520-Create-a-Generic-Delete-Command-Using-ViewModel-Type) |
+| 2025-05-20 | [🧠 Lambda Expression](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250520-Lambda-Expression) |
+| 2025-05-19 | [🧠 OptimizedSync<T> to Sync Temp DB → Main DB in EF Core with Dynamic Model Type](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250519-OptimizedSync<T>-to-Sync-Temp-DB-→-Main-DB-in-EF-Core-with-Dynamic-Model-Type) |
+| 2025-05-19 | [🧠 SQLite + EF Core Temp DB Handling (prevent file lock) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250519-SQLite-+-EF-Core-Temp-DB-Handling) |
+| 2025-05-16 | [🧠 EF Core Update with Values and Conditions ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250516-EF-Core-Update-with-Values-and-Conditions) |
+| 2025-05-16 | [🧠 Entity Framework Core (EF Core) Update Database ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250516-Entity-Framework-Core-Update-Database) |
+| 2025-05-16 | [🐞 Avoiding 'UNIQUE constraint failed' in EF Core: A Step-by-Step Guide with SQLite](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250516-Avoiding-UNIQUE-constraint-failed-in-EF-Core-A-Step-by-Step-Guide-with-SQLite) |
+| 2025-05-16 | [🧠 Entity Framework Core (EF Core) vs SQL query ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250516-Entity-Framework-Core-vs-SQL-query) |
+| 2025-05-15 | [🧠 Create Temporary SqliteDB Table ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250515-Create-Temporary-SqliteDB-Table) |
+| 2025-05-15 | [🧠 Auto Create the database at runtime (update-database)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250515-Auto-Create-the-database-at-runtime) |
+| 2025-05-14 | [🐞 DataGrid RowHeight Reset Back Issue](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250514-DataGrid-RowHeight-Reset-Back-Issue) |
+| 2025-05-14 | [🧠 MVVM Properties GET SET](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250514-MVVM-Properties-GET-SET) |
+| 2025-05-14 | [🐞 Safely Access ItemsSource After Data Binding](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250514-Safely-Access-ItemsSource-After-Data-Binding) |
+| 2025-05-13 | [🎯 Canvas static elements defined in XAML get removed Solution](https://github.com/snooffee/snooffee.heart.wpf/wiki/Canvas-static-elements-defined-in-XAML-get-removed-Solution) |
+| 2025-05-12 | [🐞 Upload and Store Image Data as Byte Arrays in SQLite Using EF Core (with Size Limit Fix!)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Upload-and-Store-Image-Data-as-Byte-Arrays-in-SQLite-Using-EF-Core) |
+| 2025-05-09 | [🐞 Fixing JSON Number-to-String Conversion Errors in ASP.NET Core](https://github.com/snooffee/snooffee.heart.wpf/wiki/Fixing-JSON-Number-to-String-Conversion-Errors-in-ASP.NET-Core) |
+| 2025-05-09 | [🎯 Setup Generic CRUD operations](https://github.com/snooffee/snooffee.heart.wpf/wiki/Setup-Generic-CRUD-operations) |
+| 2025-05-08 | [🎯 Save JSON data into database using SignalR](https://github.com/snooffee/snooffee.heart.wpf/wiki/Save-JSON-data-into-database-using-SignalR) |
+| 2025-05-08 | [🎯 Create the FwCadServer ASP.NET Core Web API project with EF Core and SignalR](https://github.com/snooffee/snooffee.heart.wpf/wiki/Create-FwCadServer-ASP.NET-Core-Web-API-project-with-EF-Core-and-SignalR) |
+| 2025-05-08 | [🧠 Saving JSON data into SQLite database (custom reflection-based method)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Saving-JSON-data-into-SQLite-database-custom-reflection-based-method) |
+| 2025-05-07 | [🧠 Azure Functions + Azure Web PubSub + SQLite with Azure Blob Storage (Local Architecture Simulation)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Azure-Functions-+-Azure-Web-PubSub-+-SQLite-with-Azure-Blob-Storage) |
+| 2025-05-07 | [🧠 Force cell edit to commit before calling method (DataGrid)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Force-cell-edit-to-commit-before-calling-method) |
+| 2025-05-02 | [🧠 Extract the label text (Regular Expression)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Extract-text-Regular-Expression) |
+| 2025-05-02 | [🧠 async Task (Dispatcher.Yield)](https://github.com/snooffee/snooffee.heart.wpf/wiki/async-Task-Dispatcher.Yield) |
+| 2025-05-02 | [🎯 Set the Text of the Beam label TextBlock](https://github.com/snooffee/snooffee.heart.wpf/wiki/Set-the-Text-of-the-Beam-label-TextBlock) |
+| 2025-05-01 | [🧠 async Task](https://github.com/snooffee/snooffee.heart.wpf/wiki/async-Task) |
 |------------|------------------------------------------------|
-| 2025-04-30 | [🧠 XAML Binding to Conditional Visibility and Dynamic Text with Converters](https://github.com/heartlanguage2024/heartlanguage2024/wiki/XAML-Binding-to-Conditional-Visibility-and-Dynamic-Text-with-Converters) |
-| 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs (🧠event-driven programming)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
-| 2025-04-28 | [🎯 ProgressRing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/ProgressRing) |
-| 2025-04-28 | [🎯 Disable Entire Canvas to prevent user interaction during processing](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Disable-Entire-Canvas-to-prevent-user-interaction-during-processing) |
-| 2025-04-28 | [🧠 Await Async not necessary case](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Await-Async) |
-| 2025-04-28 | [🎯 Invoke Parent Method to Reload Data](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Invoke-Parent-Method-to-Reload-Data) |
-| 2025-04-25 | [🎯 Temporarily clear space around a beam before resizing it (Edit Beam Width](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Temporarily-clear-space-around-a-beam-before-resizing-it) |
-| 2025-04-25 | [🎯 Move a particular child’s Canvas.Left position (Add new Beam)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Move-a-particular-child’s-Canvas.Left-position) |
-| 2025-04-25 | [🐞🐞 File locking issue when building WPF apps](https://github.com/heartlanguage2024/heartlanguage2024/wiki/File-locking-issue-when-building-WPF-apps) |
-| 2025-04-24 | [🎯 WPF DataGrid Validation: `LengthMin` Must Be ≤ `LengthMax` (Dispatcher)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/WPF-DataGrid-Validation) |
-| 2025-04-24 | [🎯 Set IsReadOnlyProperty DataGridTextColumn](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Set-IsReadOnlyProperty-DataGridTextColumn) |
-| 2025-04-24 | [🎯 await vs wait](https://github.com/heartlanguage2024/heartlanguage2024/wiki/await-vs-wait) |
-| 2025-04-23 | [🎯 Refactor Code](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Refactor-Code) |
-| 2025-04-22 | [🌐 Dynamic Site with GitHub Pages and Actions](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-Dynamic-Site-with-GitHub-Pages-and-Actions) |
-| 2025-04-22 | [🐞🐞 Re-register Explorer.exe](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Re-register-Explorer.exe) |
-| 2025-04-21 | [🎯 Refactor SetComboBoxItems](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Refactor-SetComboBoxItems) |
-| 2025-04-21 | [🎯 Get Canvas Properties](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Get-Canvas-Properties) |
-| 2025-04-21 | [🎯 Pass data list to other class](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Pass-Data-to-Other-Class) |
-| 2025-04-21 | [🎯 Model add migration](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Model-add-migration) |
-| 2025-04-21 | [✅ Auto or Manually Kill the Process / Task : `taskkill /PID 27088 /F`](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Clear-Task)|
-| 2025-04-19 | [🎯 Dynamically Populating a ComboBox Item](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Dynamically-Populating-a-ComboBox-Item) |
-| 2025-04-18 | [🎯 Dynamic Partition Markers Drawing on Canvas](https://github.com/heartlanguage2024/heartlanguage2024/wiki/DrawPartitionScale) |
-| 2025-04-18 | [🌐 Web Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Web-Server) |
-| 2025-04-18 | [🌐 Send JSON from WPF to WebSocket and Insert into SQLite table](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Send-JSON-from-WPF-to-WebSocket-and-Insert-into-SQLite-Table) |
-| 2025-04-18 | [🌐 Create SQLite Table with SQLite CLI](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Create-SQLite-Table-with-SQLite-CLI) |
-| 2025-04-17 | [Build Full Working .NET 6+ Web API + WebSocket Server](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Build-Full-Working-.NET-6+-Web-API-WebSocket-Server) |
-| 2025-04-17 | [Central Web API Architecture](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Central-Web-API-Architecture) |
-| 2025-04-17 | [🔌 WPF App Startup: Asynchronous Database Connection for Fast & Smooth User Experience](https://github.com/heartlanguage2024/heartlanguage2024/wiki/WPF-App-Startup-Asynchronous-Database-Connection-for-Fast-User-Experience) |
-| 2025-04-16 | [Running Actions-Runner on GitHub](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Running-Actions-Runner-on-GitHub) |
-| 2025-04-15 | [EF Core Bulk Insert/Update](https://github.com/heartlanguage2024/heartlanguage2024/wiki/EF-Core-Bulk-Insert-Update) |
-| 2025-04-14 | [RelayCommand](https://github.com/heartlanguage2024/heartlanguage2024/wiki/RelayCommand) |
-| 2025-04-11 | [Displaying Title in ComboBox Dropdown while Binding Dim3 Value](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Displaying-Title-in-ComboBox-Dropdown-while-Binding-Dim3-Value) |
-| 2025-04-10 | [Dynamically setting the idPropertyName](https://github.com/heartlanguage2024/heartlanguage2024/wiki/Dynamically-Setting-idPropertyName) |
-| 2025-04-10 | [📐Importing CAD JSON Data into SQLite with Model Defaults](https://github.com/heartlanguage2024/heartlanguage2024/wiki/📐20250410-Updating-JSON-Data-into-SQLite-Database) |
-| 2025-04-09 | [📐Reading a JWW CAD File and Saving as JSON in a WPF Application](https://github.com/heartlanguage2024/heartlanguage2024/wiki/📐20250409-Reading-a-JWW-CAD-File-and-Saving-it-as-JSON-in-a-WPF-Application) |
-| 2025-04-08 | [GitHub Actions Self-Hosted Runner Hangs During Test Execution (SQLite Access)](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250408) |
-| 2025-04-07 | [Using NUnit for WPF Tests in GitHub Actions](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250407) |
-| 2025-04-04 | [Test Execution Still Failure in GitHub Actions](https://github.com/heartlanguage2024/heartlanguage2024/wiki/20250404) |
+| 2025-04-30 | [🧠 XAML Binding to Conditional Visibility and Dynamic Text with Converters](https://github.com/snooffee/snooffee.heart.wpf/wiki/XAML-Binding-to-Conditional-Visibility-and-Dynamic-Text-with-Converters) |
+| 2025-04-30 | [🎯 Simplifying Event Handling with RoutedEventArgs (🧠event-driven programming)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Simplifying-Event-Handling-with-RoutedEventArgs) |
+| 2025-04-28 | [🎯 ProgressRing](https://github.com/snooffee/snooffee.heart.wpf/wiki/ProgressRing) |
+| 2025-04-28 | [🎯 Disable Entire Canvas to prevent user interaction during processing](https://github.com/snooffee/snooffee.heart.wpf/wiki/Disable-Entire-Canvas-to-prevent-user-interaction-during-processing) |
+| 2025-04-28 | [🧠 Await Async not necessary case](https://github.com/snooffee/snooffee.heart.wpf/wiki/Await-Async) |
+| 2025-04-28 | [🎯 Invoke Parent Method to Reload Data](https://github.com/snooffee/snooffee.heart.wpf/wiki/Invoke-Parent-Method-to-Reload-Data) |
+| 2025-04-25 | [🎯 Temporarily clear space around a beam before resizing it (Edit Beam Width](https://github.com/snooffee/snooffee.heart.wpf/wiki/Temporarily-clear-space-around-a-beam-before-resizing-it) |
+| 2025-04-25 | [🎯 Move a particular child’s Canvas.Left position (Add new Beam)](https://github.com/snooffee/snooffee.heart.wpf/wiki/Move-a-particular-child’s-Canvas.Left-position) |
+| 2025-04-25 | [🐞🐞 File locking issue when building WPF apps](https://github.com/snooffee/snooffee.heart.wpf/wiki/File-locking-issue-when-building-WPF-apps) |
+| 2025-04-24 | [🎯 WPF DataGrid Validation: `LengthMin` Must Be ≤ `LengthMax` (Dispatcher)](https://github.com/snooffee/snooffee.heart.wpf/wiki/WPF-DataGrid-Validation) |
+| 2025-04-24 | [🎯 Set IsReadOnlyProperty DataGridTextColumn](https://github.com/snooffee/snooffee.heart.wpf/wiki/Set-IsReadOnlyProperty-DataGridTextColumn) |
+| 2025-04-24 | [🎯 await vs wait](https://github.com/snooffee/snooffee.heart.wpf/wiki/await-vs-wait) |
+| 2025-04-23 | [🎯 Refactor Code](https://github.com/snooffee/snooffee.heart.wpf/wiki/Refactor-Code) |
+| 2025-04-22 | [🌐 Dynamic Site with GitHub Pages and Actions](https://github.com/snooffee/snooffee.heart.wpf/wiki/Create-Dynamic-Site-with-GitHub-Pages-and-Actions) |
+| 2025-04-22 | [🐞🐞 Re-register Explorer.exe](https://github.com/snooffee/snooffee.heart.wpf/wiki/Re-register-Explorer.exe) |
+| 2025-04-21 | [🎯 Refactor SetComboBoxItems](https://github.com/snooffee/snooffee.heart.wpf/wiki/Refactor-SetComboBoxItems) |
+| 2025-04-21 | [🎯 Get Canvas Properties](https://github.com/snooffee/snooffee.heart.wpf/wiki/Get-Canvas-Properties) |
+| 2025-04-21 | [🎯 Pass data list to other class](https://github.com/snooffee/snooffee.heart.wpf/wiki/Pass-Data-to-Other-Class) |
+| 2025-04-21 | [🎯 Model add migration](https://github.com/snooffee/snooffee.heart.wpf/wiki/Model-add-migration) |
+| 2025-04-21 | [✅ Auto or Manually Kill the Process / Task : `taskkill /PID 27088 /F`](https://github.com/snooffee/snooffee.heart.wpf/wiki/Clear-Task)|
+| 2025-04-19 | [🎯 Dynamically Populating a ComboBox Item](https://github.com/snooffee/snooffee.heart.wpf/wiki/Dynamically-Populating-a-ComboBox-Item) |
+| 2025-04-18 | [🎯 Dynamic Partition Markers Drawing on Canvas](https://github.com/snooffee/snooffee.heart.wpf/wiki/DrawPartitionScale) |
+| 2025-04-18 | [🌐 Web Server](https://github.com/snooffee/snooffee.heart.wpf/wiki/Web-Server) |
+| 2025-04-18 | [🌐 Send JSON from WPF to WebSocket and Insert into SQLite table](https://github.com/snooffee/snooffee.heart.wpf/wiki/Send-JSON-from-WPF-to-WebSocket-and-Insert-into-SQLite-Table) |
+| 2025-04-18 | [🌐 Create SQLite Table with SQLite CLI](https://github.com/snooffee/snooffee.heart.wpf/wiki/Create-SQLite-Table-with-SQLite-CLI) |
+| 2025-04-17 | [Build Full Working .NET 6+ Web API + WebSocket Server](https://github.com/snooffee/snooffee.heart.wpf/wiki/Build-Full-Working-.NET-6+-Web-API-WebSocket-Server) |
+| 2025-04-17 | [Central Web API Architecture](https://github.com/snooffee/snooffee.heart.wpf/wiki/Central-Web-API-Architecture) |
+| 2025-04-17 | [🔌 WPF App Startup: Asynchronous Database Connection for Fast & Smooth User Experience](https://github.com/snooffee/snooffee.heart.wpf/wiki/WPF-App-Startup-Asynchronous-Database-Connection-for-Fast-User-Experience) |
+| 2025-04-16 | [Running Actions-Runner on GitHub](https://github.com/snooffee/snooffee.heart.wpf/wiki/Running-Actions-Runner-on-GitHub) |
+| 2025-04-15 | [EF Core Bulk Insert/Update](https://github.com/snooffee/snooffee.heart.wpf/wiki/EF-Core-Bulk-Insert-Update) |
+| 2025-04-14 | [RelayCommand](https://github.com/snooffee/snooffee.heart.wpf/wiki/RelayCommand) |
+| 2025-04-11 | [Displaying Title in ComboBox Dropdown while Binding Dim3 Value](https://github.com/snooffee/snooffee.heart.wpf/wiki/Displaying-Title-in-ComboBox-Dropdown-while-Binding-Dim3-Value) |
+| 2025-04-10 | [Dynamically setting the idPropertyName](https://github.com/snooffee/snooffee.heart.wpf/wiki/Dynamically-Setting-idPropertyName) |
+| 2025-04-10 | [📐Importing CAD JSON Data into SQLite with Model Defaults](https://github.com/snooffee/snooffee.heart.wpf/wiki/📐20250410-Updating-JSON-Data-into-SQLite-Database) |
+| 2025-04-09 | [📐Reading a JWW CAD File and Saving as JSON in a WPF Application](https://github.com/snooffee/snooffee.heart.wpf/wiki/📐20250409-Reading-a-JWW-CAD-File-and-Saving-it-as-JSON-in-a-WPF-Application) |
+| 2025-04-08 | [GitHub Actions Self-Hosted Runner Hangs During Test Execution (SQLite Access)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250408) |
+| 2025-04-07 | [Using NUnit for WPF Tests in GitHub Actions](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250407) |
+| 2025-04-04 | [Test Execution Still Failure in GitHub Actions](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250404) |
 | 2025-04-03 | [Setup and run test on action-runner](#setup-and-run-test-on-action-runner) |
 | 2025-04-02 | [Solving the workflow setting for the C++ project](#solving-the-workflow-setting-for-the-c-project) |
 | 2025-04-01 | [GitHub Actions Workflow Automation and Deployment](#github-actions-workflow-automation-and-deployment) |
