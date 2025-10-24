@@ -104,7 +104,7 @@
 | 2025-06-16 | [🧠  WPF UI/UX Refinement](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250616-(月)-🧠-WPF-UI-UX-Refinement) |
 | 2025-06-16 | [🧠 Add retry mechanism with SERIALIZABLE isolation to UpdateDicRowsAsync](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250616-(月)-🧠-Add-retry-mechanism-with-SERIALIZABLE-isolation-to-UpdateDicRowsAsync) |
 | 2025-06-13 | [🧠 Add SyncHelper with automatic and manual database sync functionality](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-🧠-Add-SyncHelper-with-automatic-and-manual-database-sync-functionality) |
-| 2025-06-13 | [<strong>🥔 Refactor: separate helper classes into individual files </strong>](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-🥔-Refactor:-separate-helper-classes-into-individual-files) |
+| 2025-06-13 | [<strong>🥔 Refactor: separate helper classes into individual files </strong>](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-🥔-Refactor-separate-helper-classes-into-individual-files) |
 | 2025-06-13 | [🧠 Create a Shared Resource](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250613-(金)-Create-a-Shared-Resource) |
 | 2025-06-12 | [🚀 Improve performance by changing `linear search O(N²)` to use the `dictionary’s key for O(1)` lookup ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250612-(木)-🚀-Improve-performance-by-changing-`linear-search-O(N²)`-to-use-the-dictionary’s-key-for-O(1)-lookup) |
 | 2025-06-11 | [🐞 Solve overlapping beams or duplicated draws](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250611-(水)-🐞-Solve-overlapping-beams-or-duplicated-draws) |
