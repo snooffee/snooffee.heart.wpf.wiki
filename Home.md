@@ -3,6 +3,25 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-10-24 | [🥔Read & Draw DXF Dimension Entities in WPF + OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251024-(金)-🥔Read-&-Draw-DXF-Dimension-Entities-in-WPF-+-OCC) |
+| 2025-10-24 | [🧠🥔🥔OCC Face-to-Face Mate ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251024-(金)-🧠🥔🥔OCC-Face-to-Face-Mate) |
+| 2025-10-23 | [🧠🥔🥔OpenCascade 3D Model Rotating ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠🥔🥔-OpenCascade-3D-Model-Rotating) |
+| 2025-10-23 | [🧠 SPLINE](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠SPLINE) |
+| 2025-10-23 | [🧠🥔🥔OpenCascade 3D Model Moving ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠🥔🥔-OpenCascade-3D-Model-Moving) |
+| 2025-10-23 | [🧠🥔🥔Boolean Basic OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠🥔🥔-Boolean-Basic-OCC) |
+| 2025-10-23 | [🧠Moving Extrusion Code into a Reusable ShapeExtruder (native setup) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠-Moving-Extrusion-Code-into-a-Reusable-ShapeExtruder-(native-setup)) |
+| 2025-10-22 | [🧠🥔🥔Building Interactive Extrusion Preview with Mouse Movement ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251022-(水)-🧠🥔🥔-Building-Interactive-Extrusion-Preview-with-Mouse-Movement) |
+| 2025-10-22 | [🧠🥔🥔Fixing non-orthogonal wire construction in Open CASCADE Extrude ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251022-(水)-🧠🥔🥔-Fixing-non-orthogonal-wire-construction-in-Open-CASCADE-Extrude) |
+| 2025-10-21 | [🧠🥔🥔Read SPLINE DXF and Plot on Screen ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251021-(火)-🧠🥔🥔-Read-SPLINE-DXF-and-Plot-on-Screen) |
+| 2025-10-21 | [🧠🥔🥔Extrude 2D to 3D with Auto-fix wire ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251021-(火)-🧠🥔🥔-Extrude-2D-to-3D-with-Auto-fix-wire) |
+| 2025-10-15 | [🧠🥔Extrude CIRCLE TopoDS_Shape](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251015-(水)-🧠🥔-Extrude-CIRCLE-TopoDS_Shape) |
+| 2025-10-09 | [🧠🥔Plotting the Marker at the Origin or Center of a Line](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251009-(木)-🧠🥔-Plotting-the-Marker-at-the-Origin-or-Center-of-a-Line) |
+| 2025-10-09 | [🥔Setup the Cursor on Hover](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251009-(木)-🥔-Setup-the-Cursor-on-Hover) |
+| 2025-10-09 | [🥔Store the line drawn using DrawLine function into `native->persistedLines`](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251009-(木)-🥔-Store-the-line-drawn-using-DrawLine-function-into-`native->persistedLines`) |
+| 2025-10-08 | [🧠🥔TRIM LINE with OCC](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251008-(水)-🧠🥔-TRIM-LINE-with-OCC) |
+| 2025-10-07 | [🧠🥔Draw Circle with OCC (Corrected Draw Line) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251007-(火)-🧠🥔-Draw-Circle-with-OCC-(Corrected-DrawLine)) |
+| 2025-10-07 | [🧠🥔Draw Line with OCC (Corrected Coordinate) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251007-(火)-🧠🥔-Draw-Line-with-OCC-(Corrected-Coordinate)) |
+| 2025-10-06 | [🥔Draw Line with OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251006-(月)-🥔-Draw-Line-with-OCC) |
 | 2025-10-03 | [🧠🥔Setup OCC Rubber-band ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251003-(金)-🧠🥔-Setup-OCC-Rubber-band) |
 | 2025-10-03 | [🧠🥔Setup Multiple Select Entities with Mouse Drag ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251003-(金)-🧠🥔-Setup-Multiple-Select-Entities-with-Mouse-Drag) |
 | 2025-10-01 | [🧠🥔Setup add-migration ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251001-(水)-🧠-Setup-add-migration) |
