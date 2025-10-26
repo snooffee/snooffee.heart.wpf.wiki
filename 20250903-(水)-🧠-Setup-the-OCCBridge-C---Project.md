@@ -166,6 +166,55 @@ public:
 
 ---
 
+### 1️⃣ Add the required assembly reference
+
+1. In **Solution Explorer**, right-click your WPF project → **Add** → **Reference…**
+2. In the **Reference Manager** window:
+
+   * Go to **Assemblies → Framework**
+   * Check these two:
+
+     * `WindowsFormsIntegration`
+     * `System.Windows.Forms`
+3. Click **OK**.
+
+> `System.Windows.Forms` is needed for WinForms controls.
+> `WindowsFormsIntegration` is needed for `WindowsFormsHost`.
+
+---
+
+### 2️⃣ Clean and rebuild
+
+After adding references:
+
+1. Right-click solution → **Clean Solution**
+2. Right-click solution → **Rebuild Solution**
+
+---
+
+### 3️⃣ Correct the XAML namespace
+
+Your XAML namespace should match the assemblies you referenced:
+
+```xml
+xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+```
+
+✅ This is correct if you added the references above.
+
+---
+
+### 4️⃣ Use `WindowsFormsHost` in XAML
+
+Now your `WindowsFormsHost` should be recognized:
+
+```xml
+<wfi:WindowsFormsHost x:Name="OcHost" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+```
+
+---
+
 ✅ **Tips:**
 
 1. Keep **all paths relative** (`$(SolutionDir)`), not absolute, for portability.
