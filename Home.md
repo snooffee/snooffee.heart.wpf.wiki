@@ -47,7 +47,7 @@
 | 2025-09-08 | [🧠🧠 Setup Open CASCADE Viewer Move, Rotate, and Zoom with Mouse](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250914-(月)-🧠-Setup-Open-CASCADE-Viewer-Move-Rotate-and-Zoom-with-Mouse) |
 | 2025-09-05 | [🧠 Using OCCBridge to Create 2D and 3D with thread-safe and safe disposal ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250905-(金)-🧠-Using-OCCBridge-to-Create-2D-and-3D-with-thread-safe-and-safe-disposal) |
 | 2025-09-03 | [🧠 Using OCCBridge C++/CLI DLL in WPF with Direct Static Method Access](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Using-OCCBridge-C++/CLI-DLL-in-WPF-with-Direct-Static-Method-Access) |
-| 2025-09-03 | [🧠 Setup the OCCBridge C++ Project](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
+| 2025-09-03 | [★🧠🥔 Setup the OCCBridge C++ Project🥔](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
 | 2025-09-02 | [🧠 Control Box Properties from WPF TextBoxes & Auto Rotate ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250902-(火)-🧠-Control-Box-Properties-from-WPF-TextBoxes-&-Auto-Rotate) |
 | 2025-09-02 | [🧠 Creating an Interactive OCC Viewer in WPF](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250902-(火)-🧠-Creating-an-Interactive-OCC-Viewer-in-WPF) |
 | 2025-09-01 | [🧠 Build and Run Open CASCADE Lesson_04 with CMake](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250901-(月)-🧠-Build-and-Run-Open-CASCADE-Lesson_04-with-CMake) |
