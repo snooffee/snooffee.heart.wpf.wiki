@@ -1,3 +1,184 @@
+# 🥔 PotatoProject: Step-by-Step Setup with OCCT & C++/CLI
+
+## 1️⃣ Create a blank solution
+
+1. Open **Visual Studio** → **File → New → Project** → search **“Blank Solution”**.
+2. Name it `PotatoProject` and choose a location (e.g., `C:\Projects\PotatoProject`).
+3. Click **Create**.
+
+**Why:** A blank solution is just a container for multiple projects. We’ll have:
+
+```
+PotatoProject/
+├─ Potato/         <- WPF C# project
+├─ OCCBridge/      <- C++/CLI project (builds DLL)
+├─ OpenCascade/    <- OCCT headers & libraries
+```
+
+---
+
+## 2️⃣ Install required C++ workloads
+
+1. Open **Visual Studio Installer** → click **Modify**.
+2. Under **Workloads**, ensure these are installed:
+
+   * ✅ Desktop development with C++
+   * ✅ .NET desktop development
+3. Under **Individual components**, ensure:
+
+   * ✅ C++/CLI support for your build toolset (e.g., v143)
+   * ✅ .NET Framework 4.8 targeting pack (or 4.7.2)
+
+**Why:** C++/CLI allows you to bridge native C++ (OCCT) with C# (WPF). Without it, `/clr` projects won’t build.
+
+---
+
+## 3️⃣ Download OpenCascade and add to solution
+
+1. Go to [OpenCascade download page](https://www.opencascade.com/content/latest-release) → download **Windows binaries**.
+2. Extract the folder to your solution:
+
+```
+PotatoProject/
+└─ OpenCascade/
+   ├─ inc/        <- header files (e.g., WNT_Window.hxx)
+   └─ win64/vc14/lib/ <- .lib files
+```
+
+**Why:** OCCT headers and libs are needed to compile native OCCT code. Keeping them inside the solution makes paths relative and portable.
+
+---
+
+## 4️⃣ Create the C++/CLI project
+
+1. Right-click **Solution → Add → New Project**
+2. Choose **C++ → CLR → Class Library (.NET Framework)** → name it `OCCBridge`.
+3. Click **Create**.
+
+**Why:** This project will build a DLL that exposes OCCT functionality to your C# WPF project.
+
+---
+
+## 4️⃣ Configure C++/CLI project properties
+
+### 4.1 C/C++ → General → Additional Include Directories
+
+* Path:
+
+```
+$(SolutionDir)OpenCascade\inc;%(AdditionalIncludeDirectories)
+```
+
+* Explanation:
+
+  * `$(SolutionDir)` → root folder of your solution
+  * `OpenCascade\inc` → contains OCCT headers
+  * `%(AdditionalIncludeDirectories)` → keeps default include paths
+* This allows code like:
+
+```cpp
+#include <WNT_Window.hxx>
+```
+
+---
+
+### 4.2 C/C++ → General → Precompiled Headers
+
+* If you use **pch.h**:
+
+  * Precompiled Header → **Use (/Yu)**
+  * Precompiled Header File → **pch.h**
+* Make sure your source file includes:
+
+```cpp
+#include "pch.h"
+```
+
+**Why:** Precompiled headers speed up compilation. Visual Studio expects `pch.h` at the top if `/Yu` is set.
+
+---
+
+### 4.3 C/C++ → Language → Common Language Runtime Support
+
+* Set to: **/clr**
+
+**Why:** Enables **C++/CLI**, allowing you to expose native OCCT handles to C#.
+
+---
+
+### 4.4 Linker → General → Additional Library Directories
+
+* Path:
+
+```
+$(SolutionDir)OpenCascade\win64\vc14\lib;%(AdditionalLibraryDirectories)
+```
+
+* Explanation:
+
+  * Tells linker where to find OCCT `.lib` files.
+
+---
+
+### 4.5 Linker → Input → Additional Dependencies
+
+* Add all required libraries:
+
+```
+TKernel.lib
+TKMath.lib
+TKG2d.lib
+TKG3d.lib
+TKBRep.lib
+TKGeomBase.lib
+TKGeomAlgo.lib
+TKTopAlgo.lib
+TKPrim.lib
+TKV3d.lib
+TKOpenGl.lib
+TKService.lib
+TKMesh.lib
+opengl32.lib
+glu32.lib
+TKBool.lib
+TKBO.lib
+TKShHealing.lib
+```
+
+**Why:** These are **OCCT static libraries** your DLL depends on. `opengl32.lib` and `glu32.lib` are for OpenGL rendering.
+
+---
+
+## 5️⃣ Optional: Enable C++/CLI for WPF interop
+
+* Make sure your **OCCBridge** project exposes managed classes:
+
+```cpp
+public ref class OCCWrapper
+{
+public:
+    void Initialize();
+};
+```
+
+* Build → you’ll get `OCCBridge.dll`
+* Reference it in your **Potato WPF** project → call native OCCT functions safely.
+
+---
+
+✅ **Tips:**
+
+1. Keep **all paths relative** (`$(SolutionDir)`), not absolute, for portability.
+2. Make sure **C++/CLI** is enabled before building.
+3. If you get errors like `/clr and /EHs incompatible`, check **Project Properties → C/C++ → Code Generation → Exception Handling**.
+4. Always include `pch.h` if `/Yu` is used.
+
+---
+
+
+
+# OLD Version
+
 ## **1️⃣ Folder structure**
 
 We are assuming your solution looks like this:
