@@ -3,6 +3,14 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-10-30 | [🧠🥔🥔Drawing Ellipse OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔Drawing-Ellipse-OCC) |
+| 2025-10-30 | [🧠🥔OCC Dimensioning ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔OCC-Dimensioning) |
+| 2025-10-29 | [★🥔🥔★Create OCC Project Potacad ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251029-(水)-★🥔🥔★Create-OCC-Project-Potacad) |
+| 2025-10-28 | [🧠🥔🥔Drawing Rectangles OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251028-(火)-🧠🥔🥔Drawing-Rectangles-OCC) |
+| 2025-10-28 | [🧠Create File Loading Dialog](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251028-(火)-🧠Create-File-Loading-Dialog) |
+| 2025-10-28 | [🧠🥔Setting NativeViewerHandle* native at other class ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251028-(火)-🧠🥔Setting-NativeViewerHandle-native-at-helper-class) |
+| 2025-10-27 | [🧠🥔Revolve 2D to 3D OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251027-(月)-🧠🥔Revolve-2D-to-3D-OCC) |
+| 2025-10-27 | [🧠🐞🥔Fix face to face mate after rotate ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251027-(月)-🧠🐞🥔Fix-face-to-face-mate-after-rotate) |
 | 2025-10-24 | [🥔Read & Draw DXF Dimension Entities in WPF + OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251024-(金)-🥔Read-&-Draw-DXF-Dimension-Entities-in-WPF-+-OCC) |
 | 2025-10-24 | [🧠🥔🥔OCC Face-to-Face Mate ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251024-(金)-🧠🥔🥔OCC-Face-to-Face-Mate) |
 | 2025-10-23 | [🧠🥔🥔OpenCascade 3D Model Rotating ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251023-(木)-🧠🥔🥔-OpenCascade-3D-Model-Rotating) |
