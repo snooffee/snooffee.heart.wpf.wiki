@@ -1075,3 +1075,26 @@ Now, every time Windows starts, your script will execute automatically! 🎉
 </details>
 
 ---
+
+
+```
+TKernel.lib
+TKMath.lib
+TKG2d.lib
+TKG3d.lib
+TKBRep.lib
+TKGeomBase.lib
+TKGeomAlgo.lib
+TKTopAlgo.lib
+TKPrim.lib
+TKV3d.lib
+TKOpenGl.lib
+TKService.lib
+TKMesh.lib
+opengl32.lib
+glu32.lib
+TKBool.lib
+TKBO.lib
+TKShHealing.lib
+
+```
