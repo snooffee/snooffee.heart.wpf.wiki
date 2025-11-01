@@ -145,6 +145,29 @@ Explanation:
 
 * Run `Potacad` → the C++/CLI DLL and OpenCascade DLLs should load automatically without manual copying.
 
+
+```
+TKernel.lib
+TKMath.lib
+TKG2d.lib
+TKG3d.lib
+TKBRep.lib
+TKGeomBase.lib
+TKGeomAlgo.lib
+TKTopAlgo.lib
+TKPrim.lib
+TKV3d.lib
+TKOpenGl.lib
+TKService.lib
+TKMesh.lib
+opengl32.lib
+glu32.lib
+TKBool.lib
+TKBO.lib
+TKShHealing.lib
+```
+
+
 ---
 
 ## 2️⃣ Step 2: C++/CLI Bridge Implementation
