@@ -1,4 +1,4 @@
-# 🏗️ Tutorial: Building a Professional WPF + Open CASCADE (OCC) Viewer Application
+# 🏗️ Building  WPF + Open CASCADE (OCC) Viewer Application
 
 This tutorial will guide you step by step to create a **C# WPF application** with a **native C++ Open CASCADE backend** using a **C++/CLI bridge**, supporting DXF import, mouse interaction, and live 3D visualization.
 
@@ -21,6 +21,13 @@ Potacad.sln
 │   ├── PotaOCC.h
 │   ├── PotaOCC.cpp
 │   └── ...
+│
+├── OpenCascade
+│   ├── inc
+│   └── win64
+│       └── vc14
+│            ├── bin
+│            └── lib
 │
 ├── x64
 │   └── Debug
