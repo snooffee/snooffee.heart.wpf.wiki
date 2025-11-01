@@ -145,7 +145,7 @@ Explanation:
 
 * Run `Potacad` → the C++/CLI DLL and OpenCascade DLLs should load automatically without manual copying.
 
-
+* `PotaOCC` Linker → Input setting
 ```
 TKernel.lib
 TKMath.lib
