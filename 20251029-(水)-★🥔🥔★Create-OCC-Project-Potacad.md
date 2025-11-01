@@ -10,17 +10,22 @@ This tutorial will guide you step by step to create a **C# WPF application** wit
 ### Recommended Structure
 
 ```
-FwCAD.sln
+Potacad.sln
 │
-├── FwCAD (WPF Project, C#)
+├── Potacad (WPF Project, C#)
 │   ├── MainWindow.xaml
 │   ├── MainWindow.xaml.cs
 │   └── ...
 │
-└── OCCBridge (C++/CLI Project)
-    ├── OCCBridge.h
-    ├── OCCBridge.cpp
-    └── ...
+├── PotaOCC (C++/CLI Project)
+│   ├── PotaOCC.h
+│   ├── PotaOCC.cpp
+│   └── ...
+│
+├── x64
+│   └── Debug
+│
+└── Potacad.sln
 ```
 
 ### Steps:
