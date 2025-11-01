@@ -3,6 +3,7 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-10-31 | [🧠LWPOLYLINE ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251031-(金)-🧠LWPOLYLINE) |
 | 2025-10-30 | [🧠🥔🥔Drawing Ellipse OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔Drawing-Ellipse-OCC) |
 | 2025-10-30 | [🧠🥔OCC Dimensioning ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔OCC-Dimensioning) |
 | 2025-10-29 | [★🥔🥔★Create OCC Project Potacad ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251029-(水)-★🥔🥔★Create-OCC-Project-Potacad) |
