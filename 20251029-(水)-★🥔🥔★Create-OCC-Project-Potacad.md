@@ -34,8 +34,7 @@ Potacad.sln
 │
 └── Potacad.sln
 ```
-
-## **Potacad + PotaOCC Setup Tutorial**
+**STEP by STEP Setup**
 
 ### **1️⃣ Create the WPF Project**
 
