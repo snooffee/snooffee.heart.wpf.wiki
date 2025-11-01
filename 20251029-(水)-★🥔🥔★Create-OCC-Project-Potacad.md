@@ -35,29 +35,116 @@ Potacad.sln
 └── Potacad.sln
 ```
 
-### Steps:
+## **Potacad + PotaOCC Setup Tutorial**
 
-1. **Create the WPF Project**
+### **1️⃣ Create the WPF Project**
 
-   * Visual Studio → Create new → WPF App (.NET Framework) → Name: `FwCAD`
+* Visual Studio → Create new → **WPF App (.NET Framework)** → Name: `Potacad`.
 
-2. **Create the C++/CLI Bridge**
+---
 
-   * Visual Studio → Add → New Project → C++/CLI Class Library (.NET Framework) → Name: `OCCBridge`
+### **2️⃣ Create the C++/CLI Bridge**
 
-3. **Set Target Framework**
+* Visual Studio → Add → **New Project → C++/CLI Class Library (.NET Framework)** → Name: `Potacad`.
 
-   * Both projects → Project Properties → Target Framework = `.NET Framework 4.8` (must match)
+---
 
-4. **Add References**
+### **3️⃣ Set Target Framework**
 
-   * FwCAD → Add Reference → `OCCBridge`
+* Both projects → **Project Properties → Target Framework** = `.NET Framework 4.8` (must match).
 
-5. **Set Platform**
+---
 
-   * Both projects → Configuration Manager → Platform = `x64`
+### **4️⃣ Add References**
 
-6. Very Important that is Rebuild the **Solution**
+* `Potacad` → **Add Reference → Projects → PotaOCC**
+  (This lets WPF use the C++/CLI DLL).
+
+---
+
+### **5️⃣ Set Platform to x64**
+
+* **Configuration Manager** → Set both projects → **Platform** = `x64`.
+
+---
+
+### **6️⃣ Set Output Directory to the Same Folder**
+
+**For `PotaOCC` (C++/CLI)**
+
+1. Right-click `PotaOCC` → **Properties → Configuration Properties → General → Output Directory**
+2. Set to:
+
+```
+$(SolutionDir)x64\Debug\
+```
+
+3. Optional: Set **Intermediate Directory**:
+
+```
+$(SolutionDir)x64\Debug\obj\
+```
+
+**For `Potacad` (WPF)**
+
+1. Right-click `Potacad` → **Properties → Build → Output Path**
+2. Set to:
+
+```
+$(SolutionDir)x64\Debug\
+```
+
+> ✅ This ensures both DLL/EXE files are in the same folder, so WPF can load the C++/CLI DLL automatically.
+
+---
+
+### **7️⃣ Set Project Dependencies**
+
+* Right-click **Solution → Project Dependencies**
+* Set `Potacad` to **depend on PotaOCC**
+  (ensures PotaOCC builds first).
+
+---
+
+### **8️⃣ Copy OpenCascade DLLs Automatically**
+
+1. OpenCascade binaries are here:
+
+```
+$(SolutionDir)OpenCascade\win64\vc14\bin
+```
+
+2. Add **Post-Build Event** in `PotaOCC`:
+
+```
+xcopy /Y /I /S "$(SolutionDir)OpenCascade\win64\vc14\bin\*.dll" "$(SolutionDir)x64\Debug\"
+```
+
+Explanation:
+
+* `/Y` → overwrite without prompt
+* `/I` → treat destination as folder
+* `/S` → copy recursively (optional)
+* `*.dll` → all DLLs
+* `$(SolutionDir)x64\Debug\` → unified output folder
+
+> ✅ Alternatively, you can add this post-build step to `Potacad` if you prefer.
+
+---
+
+### **9️⃣ Build the Solution**
+
+* Rebuild **Solution** → check `x64\Debug\` → you should see:
+
+  * `Potacad.exe`
+  * `PotaOCC.dll`
+  * All OpenCascade DLLs from `OpenCascade\win64\vc14\bin`
+
+---
+
+### **10️⃣ Verify Runtime**
+
+* Run `Potacad` → the C++/CLI DLL and OpenCascade DLLs should load automatically without manual copying.
 
 ---
 
