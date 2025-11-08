@@ -3,6 +3,16 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-11-07 | [🧠Refactor PotatoHelper.cs ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251107-(金)-🧠Refactor-PotatoHelper.cs) |
+| 2025-11-07 | [🧠🥔Update the PostgresUpload Code for ULID ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251107-(金)-🧠🥔Update-the-PostgresUpload-Code-for-ULID) |
+| 2025-11-06 | [🧠ULID ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251106-(木)-🧠ULID) |
+| 2025-11-05 | [🧠🥔Setup namespaces ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251105-(水)-🧠🥔Setup-namespaces) |
+| 2025-11-05 | [🧠🥔Hover & Click Face Highlighting in OCCT (AIS_Shape overlay) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251105-(水)-🧠🥔Hover-Click-Face-Highlighting-in-OCCT-AIS_Shape-overlay) |
+| 2025-11-05 | [🧠🥔Create Zoom Window by drags a rectangular area with animation ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251105-(水)-🧠🥔Create-Zoom-Window-by-drags-a-rectangular-area-with-animation) |
+| 2025-11-04 | [🧠Fixing Smooth Interactive after SetLocalTransformation ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251104-(火)-🧠Fixing-Smooth-Interactive-after-SetLocalTransformation) |
+| 2025-11-04 | [🧠Fixing the Jump-Back Issue: Smooth 3D Rotation in Open CASCADE with C# ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251104-(火)-🧠Fixing-the-Jump-Back-Issue-Smooth-3D-Rotation-in-Open-CASCADE) |
+| 2025-11-04 | [🧠Render `3DFACE` from DXF into OCC WPF ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251104-(火)-🧠Render-`3DFACE`-from-DXF-into-OCC) |
+|------------|------------------------------------------------|
 | 2025-10-31 | [🧠LWPOLYLINE ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251031-(金)-🧠LWPOLYLINE) |
 | 2025-10-30 | [🧠🥔🥔Drawing Ellipse OCC ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔Drawing-Ellipse-OCC) |
 | 2025-10-30 | [🧠🥔OCC Dimensioning ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251030-(木)-🧠🥔OCC-Dimensioning) |
