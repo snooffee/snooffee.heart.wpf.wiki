@@ -3,6 +3,12 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-11-14 | [🧠Convert Hex To Bytes ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251114-(金)-🧠Convert-Hex-To-Bytes) |
+| 2025-11-14 | [🧠Making DataIndex Work with SQLite & EF Core ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251114-(金)-🧠Making-DataIndex-Work-with-SQLite-&-EF-Core) |
+| 2025-11-13 | [🧠🥔🥔Drawing Ellipses on Rotated Planes in Open CASCADE ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251113-(木)-🧠🥔🥔Drawing-Ellipses-on-Rotated-Planes-in-Open-CASCADE) |
+| 2025-11-11 | [🧠Migrating Beam IDs from Long to Guid and Handling Temporary Beam Names in WPF ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251111-(火)-🧠Migrating-Beam-IDs-from-Long-to-Guid-and-Handling-Temporary-Beam-Names-in-WPF) |
+| 2025-11-10 | [🧠🥔🥔Drawing and Extruding Circles on a Selected Plane (OCC Plane) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251110-(月)-🧠🥔🥔Drawing-and-Extruding-Circles-on-a-Selected-Plane-(OCC-Plane)) |
+| 2025-11-10 | [🧠Implementing UUIDv7 + Deterministic GuidFromString + Safe Shape Deserialization ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251110-(月)-🧠Implementing-UUIDv7-+-Deterministic-GuidFromString-+-Safe-Shape-Deserialization) |
 | 2025-11-07 | [🧠Refactor PotatoHelper.cs ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251107-(金)-🧠Refactor-PotatoHelper.cs) |
 | 2025-11-07 | [🧠🥔Update the PostgresUpload Code for ULID ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251107-(金)-🧠🥔Update-the-PostgresUpload-Code-for-ULID) |
 | 2025-11-06 | [🧠ULID ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251106-(木)-🧠ULID) |
