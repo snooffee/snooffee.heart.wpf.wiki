@@ -3,6 +3,11 @@
 ##### menu
 | Date       | Title |
 |------------|------------------------------------------------|
+| 2025-11-21 | [🧠🥔Detect Face (TopoDS_Shape)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251121-(金)-🧠🥔Detect-Face-(TopoDS_Shape)) |
+| 2025-11-21 | [🧠Refactor MHandler  ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251121-(金)-🧠Refactor-MHandler) |
+| 2025-11-20 | [🧠🥔Pulling PostgreSQL Tables into SQLite (Cloud → Local Sync) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251120-(木)-🧠🥔Pulling-PostgreSQL-Tables-into-SQLite) |
+| 2025-11-17 | [🧠Add Border Color to the Extruder Shape ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251117-(月)-🧠Add-Border-Color-to-the-Extruder-Shape) |
+| 2025-11-17 | [🧠Draw Lines and Close Wire in Open CASCADE with Right-Click ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251117-(月)-🧠Draw-Lines-and-Close-Wire-in-Open-CASCADE-with-Right-Click) |
 | 2025-11-14 | [🧠Convert Hex To Bytes ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251114-(金)-🧠Convert-Hex-To-Bytes) |
 | 2025-11-14 | [🧠Making DataIndex Work with SQLite & EF Core ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251114-(金)-🧠Making-DataIndex-Work-with-SQLite-&-EF-Core) |
 | 2025-11-13 | [🧠🥔🥔Drawing Ellipses on Rotated Planes in Open CASCADE ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251113-(木)-🧠🥔🥔Drawing-Ellipses-on-Rotated-Planes-in-Open-CASCADE) |
