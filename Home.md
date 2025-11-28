@@ -6,6 +6,8 @@
 | 2025-10-29 | [★🥔🥔★Create OCC Project Potacad ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251029-(水)-★🥔🥔★Create-OCC-Project-Potacad) |
 | 2025-09-03 | [★🧠🥔 Setup the OCCBridge C++ Project🥔](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
 |------------|------------------------------------------------|
+| 2025-11-27 | [🧠🥔Load DXF → Draw → Save to SQLite](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251127-(木)-🧠🥔Load-DXF-→-Draw-→-Save-to-SQLite) |
+| 2025-11-26 | [🧠🥔🥔Drawing Lines on 3D Faces and Free Space OCCT](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251126-(水)-🧠🥔🥔Drawing-Lines-on-3D-Faces-and-Free-Space-OCCT) |
 | 2025-11-21 | [🧠🥔Detect Face (TopoDS_Shape)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251121-(金)-🧠🥔Detect-Face-(TopoDS_Shape)) |
 | 2025-11-21 | [🧠Refactor MHandler  ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251121-(金)-🧠Refactor-MHandler) |
 | 2025-11-20 | [🧠🥔Pulling PostgreSQL Tables into SQLite (Cloud → Local Sync) ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251120-(木)-🧠🥔Pulling-PostgreSQL-Tables-into-SQLite) |
