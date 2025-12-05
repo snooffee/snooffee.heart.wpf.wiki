@@ -6,6 +6,10 @@
 | 2025-10-29 | [★🥔🥔★Create OCC Project Potacad ](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251029-(水)-★🥔🥔★Create-OCC-Project-Potacad) |
 | 2025-09-03 | [★🧠🥔 Setup the OCCBridge C++ Project🥔](https://github.com/snooffee/snooffee.heart.wpf/wiki/20250903-(水)-🧠-Setup-the-OCCBridge-C++-Project) |
 |------------|------------------------------------------------|
+| 2025-12-05 | [🧠🥔🥔Undo draw LINE](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251205-(金)-🧠🥔🥔Undo-draw-LINE) |
+| 2025-12-02 | [🧠🥔Plot DB data to Screen](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251202-(火)-🧠🥔-Plot-DB-data-to-Screen) |
+| 2025-12-01 | [🧠Drawing Lines in Open CASCADE C++ and Saving to C# WPF Database](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251201-(月)-🧠Drawing-Lines-in-Open-CASCADE-C++-and-Saving-to-CSharp-WPF-Database) |
+|------------|------------------------------------------------|
 | 2025-11-27 | [🧠🥔Load DXF → Draw → Save to SQLite](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251127-(木)-🧠🥔Load-DXF-→-Draw-→-Save-to-SQLite) |
 | 2025-11-26 | [🧠🥔🥔Drawing Lines on 3D Faces and Free Space OCCT](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251126-(水)-🧠🥔🥔Drawing-Lines-on-3D-Faces-and-Free-Space-OCCT) |
 | 2025-11-21 | [🧠🥔Detect Face (TopoDS_Shape)](https://github.com/snooffee/snooffee.heart.wpf/wiki/20251121-(金)-🧠🥔Detect-Face-(TopoDS_Shape)) |
